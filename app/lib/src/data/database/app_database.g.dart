@@ -2168,12 +2168,449 @@ class ReadingsCompanion extends UpdateCompanion<ReadingRow> {
   }
 }
 
+class $PhotosTable extends Photos with TableInfo<$PhotosTable, PhotoRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _expeditionIdMeta = const VerificationMeta(
+    'expeditionId',
+  );
+  @override
+  late final GeneratedColumn<String> expeditionId = GeneratedColumn<String>(
+    'expedition_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES expeditions (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _routeIdMeta = const VerificationMeta(
+    'routeId',
+  );
+  @override
+  late final GeneratedColumn<String> routeId = GeneratedColumn<String>(
+    'route_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES routes (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _filePathMeta = const VerificationMeta(
+    'filePath',
+  );
+  @override
+  late final GeneratedColumn<String> filePath = GeneratedColumn<String>(
+    'file_path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _takenAtMeta = const VerificationMeta(
+    'takenAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> takenAt = GeneratedColumn<DateTime>(
+    'taken_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _captionMeta = const VerificationMeta(
+    'caption',
+  );
+  @override
+  late final GeneratedColumn<String> caption = GeneratedColumn<String>(
+    'caption',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    expeditionId,
+    routeId,
+    filePath,
+    takenAt,
+    caption,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PhotoRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('expedition_id')) {
+      context.handle(
+        _expeditionIdMeta,
+        expeditionId.isAcceptableOrUnknown(
+          data['expedition_id']!,
+          _expeditionIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_expeditionIdMeta);
+    }
+    if (data.containsKey('route_id')) {
+      context.handle(
+        _routeIdMeta,
+        routeId.isAcceptableOrUnknown(data['route_id']!, _routeIdMeta),
+      );
+    }
+    if (data.containsKey('file_path')) {
+      context.handle(
+        _filePathMeta,
+        filePath.isAcceptableOrUnknown(data['file_path']!, _filePathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_filePathMeta);
+    }
+    if (data.containsKey('taken_at')) {
+      context.handle(
+        _takenAtMeta,
+        takenAt.isAcceptableOrUnknown(data['taken_at']!, _takenAtMeta),
+      );
+    }
+    if (data.containsKey('caption')) {
+      context.handle(
+        _captionMeta,
+        caption.isAcceptableOrUnknown(data['caption']!, _captionMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PhotoRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PhotoRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      expeditionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}expedition_id'],
+      )!,
+      routeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}route_id'],
+      ),
+      filePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_path'],
+      )!,
+      takenAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}taken_at'],
+      ),
+      caption: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}caption'],
+      ),
+    );
+  }
+
+  @override
+  $PhotosTable createAlias(String alias) {
+    return $PhotosTable(attachedDatabase, alias);
+  }
+}
+
+class PhotoRow extends DataClass implements Insertable<PhotoRow> {
+  /// Client-generated UUID, supplied by the caller.
+  final String id;
+
+  /// Deleting the expedition deletes its photos.
+  final String expeditionId;
+
+  /// Null means an expedition-level photo. Deleting the route keeps the photo
+  /// and clears this column, so the photo moves up to the expedition.
+  final String? routeId;
+
+  /// Path relative to the app's photo folder, not an absolute path, so it
+  /// survives a restore or a changed storage location.
+  final String filePath;
+
+  /// Stored as UTC ISO-8601 text (see `build.yaml`).
+  final DateTime? takenAt;
+
+  /// Unused in v1.
+  final String? caption;
+  const PhotoRow({
+    required this.id,
+    required this.expeditionId,
+    this.routeId,
+    required this.filePath,
+    this.takenAt,
+    this.caption,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['expedition_id'] = Variable<String>(expeditionId);
+    if (!nullToAbsent || routeId != null) {
+      map['route_id'] = Variable<String>(routeId);
+    }
+    map['file_path'] = Variable<String>(filePath);
+    if (!nullToAbsent || takenAt != null) {
+      map['taken_at'] = Variable<DateTime>(takenAt);
+    }
+    if (!nullToAbsent || caption != null) {
+      map['caption'] = Variable<String>(caption);
+    }
+    return map;
+  }
+
+  PhotosCompanion toCompanion(bool nullToAbsent) {
+    return PhotosCompanion(
+      id: Value(id),
+      expeditionId: Value(expeditionId),
+      routeId: routeId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(routeId),
+      filePath: Value(filePath),
+      takenAt: takenAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(takenAt),
+      caption: caption == null && nullToAbsent
+          ? const Value.absent()
+          : Value(caption),
+    );
+  }
+
+  factory PhotoRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PhotoRow(
+      id: serializer.fromJson<String>(json['id']),
+      expeditionId: serializer.fromJson<String>(json['expeditionId']),
+      routeId: serializer.fromJson<String?>(json['routeId']),
+      filePath: serializer.fromJson<String>(json['filePath']),
+      takenAt: serializer.fromJson<DateTime?>(json['takenAt']),
+      caption: serializer.fromJson<String?>(json['caption']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'expeditionId': serializer.toJson<String>(expeditionId),
+      'routeId': serializer.toJson<String?>(routeId),
+      'filePath': serializer.toJson<String>(filePath),
+      'takenAt': serializer.toJson<DateTime?>(takenAt),
+      'caption': serializer.toJson<String?>(caption),
+    };
+  }
+
+  PhotoRow copyWith({
+    String? id,
+    String? expeditionId,
+    Value<String?> routeId = const Value.absent(),
+    String? filePath,
+    Value<DateTime?> takenAt = const Value.absent(),
+    Value<String?> caption = const Value.absent(),
+  }) => PhotoRow(
+    id: id ?? this.id,
+    expeditionId: expeditionId ?? this.expeditionId,
+    routeId: routeId.present ? routeId.value : this.routeId,
+    filePath: filePath ?? this.filePath,
+    takenAt: takenAt.present ? takenAt.value : this.takenAt,
+    caption: caption.present ? caption.value : this.caption,
+  );
+  PhotoRow copyWithCompanion(PhotosCompanion data) {
+    return PhotoRow(
+      id: data.id.present ? data.id.value : this.id,
+      expeditionId: data.expeditionId.present
+          ? data.expeditionId.value
+          : this.expeditionId,
+      routeId: data.routeId.present ? data.routeId.value : this.routeId,
+      filePath: data.filePath.present ? data.filePath.value : this.filePath,
+      takenAt: data.takenAt.present ? data.takenAt.value : this.takenAt,
+      caption: data.caption.present ? data.caption.value : this.caption,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PhotoRow(')
+          ..write('id: $id, ')
+          ..write('expeditionId: $expeditionId, ')
+          ..write('routeId: $routeId, ')
+          ..write('filePath: $filePath, ')
+          ..write('takenAt: $takenAt, ')
+          ..write('caption: $caption')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, expeditionId, routeId, filePath, takenAt, caption);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PhotoRow &&
+          other.id == this.id &&
+          other.expeditionId == this.expeditionId &&
+          other.routeId == this.routeId &&
+          other.filePath == this.filePath &&
+          other.takenAt == this.takenAt &&
+          other.caption == this.caption);
+}
+
+class PhotosCompanion extends UpdateCompanion<PhotoRow> {
+  final Value<String> id;
+  final Value<String> expeditionId;
+  final Value<String?> routeId;
+  final Value<String> filePath;
+  final Value<DateTime?> takenAt;
+  final Value<String?> caption;
+  final Value<int> rowid;
+  const PhotosCompanion({
+    this.id = const Value.absent(),
+    this.expeditionId = const Value.absent(),
+    this.routeId = const Value.absent(),
+    this.filePath = const Value.absent(),
+    this.takenAt = const Value.absent(),
+    this.caption = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PhotosCompanion.insert({
+    required String id,
+    required String expeditionId,
+    this.routeId = const Value.absent(),
+    required String filePath,
+    this.takenAt = const Value.absent(),
+    this.caption = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       expeditionId = Value(expeditionId),
+       filePath = Value(filePath);
+  static Insertable<PhotoRow> custom({
+    Expression<String>? id,
+    Expression<String>? expeditionId,
+    Expression<String>? routeId,
+    Expression<String>? filePath,
+    Expression<DateTime>? takenAt,
+    Expression<String>? caption,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (expeditionId != null) 'expedition_id': expeditionId,
+      if (routeId != null) 'route_id': routeId,
+      if (filePath != null) 'file_path': filePath,
+      if (takenAt != null) 'taken_at': takenAt,
+      if (caption != null) 'caption': caption,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PhotosCompanion copyWith({
+    Value<String>? id,
+    Value<String>? expeditionId,
+    Value<String?>? routeId,
+    Value<String>? filePath,
+    Value<DateTime?>? takenAt,
+    Value<String?>? caption,
+    Value<int>? rowid,
+  }) {
+    return PhotosCompanion(
+      id: id ?? this.id,
+      expeditionId: expeditionId ?? this.expeditionId,
+      routeId: routeId ?? this.routeId,
+      filePath: filePath ?? this.filePath,
+      takenAt: takenAt ?? this.takenAt,
+      caption: caption ?? this.caption,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (expeditionId.present) {
+      map['expedition_id'] = Variable<String>(expeditionId.value);
+    }
+    if (routeId.present) {
+      map['route_id'] = Variable<String>(routeId.value);
+    }
+    if (filePath.present) {
+      map['file_path'] = Variable<String>(filePath.value);
+    }
+    if (takenAt.present) {
+      map['taken_at'] = Variable<DateTime>(takenAt.value);
+    }
+    if (caption.present) {
+      map['caption'] = Variable<String>(caption.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PhotosCompanion(')
+          ..write('id: $id, ')
+          ..write('expeditionId: $expeditionId, ')
+          ..write('routeId: $routeId, ')
+          ..write('filePath: $filePath, ')
+          ..write('takenAt: $takenAt, ')
+          ..write('caption: $caption, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $ExpeditionsTable expeditions = $ExpeditionsTable(this);
   late final $RoutesTable routes = $RoutesTable(this);
   late final $ReadingsTable readings = $ReadingsTable(this);
+  late final $PhotosTable photos = $PhotosTable(this);
   late final Index routesExpeditionId = Index(
     'routes_expedition_id',
     'CREATE INDEX routes_expedition_id ON routes (expedition_id)',
@@ -2181,6 +2618,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final Index readingsRouteId = Index(
     'readings_route_id',
     'CREATE INDEX readings_route_id ON readings (route_id)',
+  );
+  late final Index photosExpeditionId = Index(
+    'photos_expedition_id',
+    'CREATE INDEX photos_expedition_id ON photos (expedition_id)',
+  );
+  late final Index photosRouteId = Index(
+    'photos_route_id',
+    'CREATE INDEX photos_route_id ON photos (route_id)',
   );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -2190,8 +2635,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     expeditions,
     routes,
     readings,
+    photos,
     routesExpeditionId,
     readingsRouteId,
+    photosExpeditionId,
+    photosRouteId,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -2208,6 +2656,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('readings', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'expeditions',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('photos', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'routes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('photos', kind: UpdateKind.update)],
     ),
   ]);
   @override
@@ -2252,6 +2714,25 @@ final class $$ExpeditionsTableReferences
     ).filter((f) => f.expeditionId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_routesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PhotosTable, List<PhotoRow>> _photosRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.photos,
+    aliasName: 'expeditions__id__photos__expedition_id',
+  );
+
+  $$PhotosTableProcessedTableManager get photosRefs {
+    final manager = $$PhotosTableTableManager(
+      $_db,
+      $_db.photos,
+    ).filter((f) => f.expeditionId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_photosRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -2308,6 +2789,31 @@ class $$ExpeditionsTableFilterComposer
           }) => $$RoutesTableFilterComposer(
             $db: $db,
             $table: $db.routes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> photosRefs(
+    Expression<bool> Function($$PhotosTableFilterComposer f) f,
+  ) {
+    final $$PhotosTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.expeditionId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableFilterComposer(
+            $db: $db,
+            $table: $db.photos,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -2403,6 +2909,31 @@ class $$ExpeditionsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> photosRefs<T extends Object>(
+    Expression<T> Function($$PhotosTableAnnotationComposer a) f,
+  ) {
+    final $$PhotosTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.expeditionId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableAnnotationComposer(
+            $db: $db,
+            $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ExpeditionsTableTableManager
@@ -2418,7 +2949,7 @@ class $$ExpeditionsTableTableManager
           $$ExpeditionsTableUpdateCompanionBuilder,
           (ExpeditionRow, $$ExpeditionsTableReferences),
           ExpeditionRow,
-          PrefetchHooks Function({bool routesRefs})
+          PrefetchHooks Function({bool routesRefs, bool photosRefs})
         > {
   $$ExpeditionsTableTableManager(_$AppDatabase db, $ExpeditionsTable table)
     : super(
@@ -2471,10 +3002,13 @@ class $$ExpeditionsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({routesRefs = false}) {
+          prefetchHooksCallback: ({routesRefs = false, photosRefs = false}) {
             return PrefetchHooks(
               db: db,
-              explicitlyWatchedTables: [if (routesRefs) db.routes],
+              explicitlyWatchedTables: [
+                if (routesRefs) db.routes,
+                if (photosRefs) db.photos,
+              ],
               addJoins: null,
               getPrefetchedDataCallback: (items) async {
                 return [
@@ -2494,6 +3028,26 @@ class $$ExpeditionsTableTableManager
                             table,
                             p0,
                           ).routesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'expedition_id',
+                      typedResults: items,
+                    ),
+                  if (photosRefs)
+                    await $_getPrefetchedDataByColumns<
+                      ExpeditionRow,
+                      $ExpeditionsTable,
+                      PhotoRow,
+                      $PhotosTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$ExpeditionsTableReferences
+                          ._photosRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$ExpeditionsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).photosRefs,
                       currentColumn: 'id',
                       referencedColumn: 'expedition_id',
                       typedResults: items,
@@ -2518,7 +3072,7 @@ typedef $$ExpeditionsTableProcessedTableManager =
       $$ExpeditionsTableUpdateCompanionBuilder,
       (ExpeditionRow, $$ExpeditionsTableReferences),
       ExpeditionRow,
-      PrefetchHooks Function({bool routesRefs})
+      PrefetchHooks Function({bool routesRefs, bool photosRefs})
     >;
 typedef $$RoutesTableCreateCompanionBuilder = RoutesCompanion Function({
   required String id,
@@ -2607,6 +3161,25 @@ final class $$RoutesTableReferences
     ).filter((f) => f.routeId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_readingsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PhotosTable, List<PhotoRow>> _photosRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.photos,
+    aliasName: 'routes__id__photos__route_id',
+  );
+
+  $$PhotosTableProcessedTableManager get photosRefs {
+    final manager = $$PhotosTableTableManager(
+      $_db,
+      $_db.photos,
+    ).filter((f) => f.routeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_photosRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -2774,6 +3347,31 @@ class $$RoutesTableFilterComposer
           }) => $$ReadingsTableFilterComposer(
             $db: $db,
             $table: $db.readings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> photosRefs(
+    Expression<bool> Function($$PhotosTableFilterComposer f) f,
+  ) {
+    final $$PhotosTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.routeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableFilterComposer(
+            $db: $db,
+            $table: $db.photos,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -3064,6 +3662,31 @@ class $$RoutesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> photosRefs<T extends Object>(
+    Expression<T> Function($$PhotosTableAnnotationComposer a) f,
+  ) {
+    final $$PhotosTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.routeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableAnnotationComposer(
+            $db: $db,
+            $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$RoutesTableTableManager
@@ -3079,7 +3702,11 @@ class $$RoutesTableTableManager
           $$RoutesTableUpdateCompanionBuilder,
           (RouteRow, $$RoutesTableReferences),
           RouteRow,
-          PrefetchHooks Function({bool expeditionId, bool readingsRefs})
+          PrefetchHooks Function({
+            bool expeditionId,
+            bool readingsRefs,
+            bool photosRefs,
+          })
         > {
   $$RoutesTableTableManager(_$AppDatabase db, $RoutesTable table)
     : super(
@@ -3207,10 +3834,17 @@ class $$RoutesTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({expeditionId = false, readingsRefs = false}) {
+              ({
+                expeditionId = false,
+                readingsRefs = false,
+                photosRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
-                  explicitlyWatchedTables: [if (readingsRefs) db.readings],
+                  explicitlyWatchedTables: [
+                    if (readingsRefs) db.readings,
+                    if (photosRefs) db.photos,
+                  ],
                   addJoins:
                       <
                         T extends TableManagerState<
@@ -3263,6 +3897,22 @@ class $$RoutesTableTableManager
                           referencedColumn: 'route_id',
                           typedResults: items,
                         ),
+                      if (photosRefs)
+                        await $_getPrefetchedDataByColumns<
+                          RouteRow,
+                          $RoutesTable,
+                          PhotoRow,
+                          $PhotosTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$RoutesTableReferences
+                              ._photosRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$RoutesTableReferences(db, table, p0).photosRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'route_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -3283,7 +3933,11 @@ typedef $$RoutesTableProcessedTableManager =
       $$RoutesTableUpdateCompanionBuilder,
       (RouteRow, $$RoutesTableReferences),
       RouteRow,
-      PrefetchHooks Function({bool expeditionId, bool readingsRefs})
+      PrefetchHooks Function({
+        bool expeditionId,
+        bool readingsRefs,
+        bool photosRefs,
+      })
     >;
 typedef $$ReadingsTableCreateCompanionBuilder = ReadingsCompanion Function({
   required String id,
@@ -3638,6 +4292,423 @@ typedef $$ReadingsTableProcessedTableManager =
       ReadingRow,
       PrefetchHooks Function({bool routeId})
     >;
+typedef $$PhotosTableCreateCompanionBuilder = PhotosCompanion Function({
+  required String id,
+  required String expeditionId,
+  Value<String?> routeId,
+  required String filePath,
+  Value<DateTime?> takenAt,
+  Value<String?> caption,
+  Value<int> rowid,
+});
+typedef $$PhotosTableUpdateCompanionBuilder = PhotosCompanion Function({
+  Value<String> id,
+  Value<String> expeditionId,
+  Value<String?> routeId,
+  Value<String> filePath,
+  Value<DateTime?> takenAt,
+  Value<String?> caption,
+  Value<int> rowid,
+});
+
+final class $$PhotosTableReferences
+    extends BaseReferences<_$AppDatabase, $PhotosTable, PhotoRow> {
+  $$PhotosTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ExpeditionsTable _expeditionIdTable(_$AppDatabase db) =>
+      db.expeditions.createAlias('photos__expedition_id__expeditions__id');
+
+  $$ExpeditionsTableProcessedTableManager get expeditionId {
+    final $_column = $_itemColumn<String>('expedition_id')!;
+
+    final manager = $$ExpeditionsTableTableManager(
+      $_db,
+      $_db.expeditions,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_expeditionIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $RoutesTable _routeIdTable(_$AppDatabase db) =>
+      db.routes.createAlias('photos__route_id__routes__id');
+
+  $$RoutesTableProcessedTableManager? get routeId {
+    final $_column = $_itemColumn<String>('route_id');
+    if ($_column == null) return null;
+    final manager = $$RoutesTableTableManager(
+      $_db,
+      $_db.routes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_routeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PhotosTableFilterComposer
+    extends Composer<_$AppDatabase, $PhotosTable> {
+  $$PhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get filePath => $composableBuilder(
+    column: $table.filePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get caption => $composableBuilder(
+    column: $table.caption,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ExpeditionsTableFilterComposer get expeditionId {
+    final $$ExpeditionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.expeditionId,
+      referencedTable: $db.expeditions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpeditionsTableFilterComposer(
+            $db: $db,
+            $table: $db.expeditions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$RoutesTableFilterComposer get routeId {
+    final $$RoutesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.routeId,
+      referencedTable: $db.routes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RoutesTableFilterComposer(
+            $db: $db,
+            $table: $db.routes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PhotosTableOrderingComposer
+    extends Composer<_$AppDatabase, $PhotosTable> {
+  $$PhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get filePath => $composableBuilder(
+    column: $table.filePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get caption => $composableBuilder(
+    column: $table.caption,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ExpeditionsTableOrderingComposer get expeditionId {
+    final $$ExpeditionsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.expeditionId,
+      referencedTable: $db.expeditions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpeditionsTableOrderingComposer(
+            $db: $db,
+            $table: $db.expeditions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$RoutesTableOrderingComposer get routeId {
+    final $$RoutesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.routeId,
+      referencedTable: $db.routes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RoutesTableOrderingComposer(
+            $db: $db,
+            $table: $db.routes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PhotosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PhotosTable> {
+  $$PhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get filePath =>
+      $composableBuilder(column: $table.filePath, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get takenAt =>
+      $composableBuilder(column: $table.takenAt, builder: (column) => column);
+
+  GeneratedColumn<String> get caption =>
+      $composableBuilder(column: $table.caption, builder: (column) => column);
+
+  $$ExpeditionsTableAnnotationComposer get expeditionId {
+    final $$ExpeditionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.expeditionId,
+      referencedTable: $db.expeditions,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExpeditionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.expeditions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$RoutesTableAnnotationComposer get routeId {
+    final $$RoutesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.routeId,
+      referencedTable: $db.routes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RoutesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.routes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PhotosTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PhotosTable,
+          PhotoRow,
+          $$PhotosTableFilterComposer,
+          $$PhotosTableOrderingComposer,
+          $$PhotosTableAnnotationComposer,
+          $$PhotosTableCreateCompanionBuilder,
+          $$PhotosTableUpdateCompanionBuilder,
+          (PhotoRow, $$PhotosTableReferences),
+          PhotoRow,
+          PrefetchHooks Function({bool expeditionId, bool routeId})
+        > {
+  $$PhotosTableTableManager(_$AppDatabase db, $PhotosTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PhotosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> expeditionId = const Value.absent(),
+                Value<String?> routeId = const Value.absent(),
+                Value<String> filePath = const Value.absent(),
+                Value<DateTime?> takenAt = const Value.absent(),
+                Value<String?> caption = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PhotosCompanion(
+                id: id,
+                expeditionId: expeditionId,
+                routeId: routeId,
+                filePath: filePath,
+                takenAt: takenAt,
+                caption: caption,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String expeditionId,
+                Value<String?> routeId = const Value.absent(),
+                required String filePath,
+                Value<DateTime?> takenAt = const Value.absent(),
+                Value<String?> caption = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PhotosCompanion.insert(
+                id: id,
+                expeditionId: expeditionId,
+                routeId: routeId,
+                filePath: filePath,
+                takenAt: takenAt,
+                caption: caption,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PhotosTable, PhotoRow>(table),
+                  $$PhotosTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({expeditionId = false, routeId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (expeditionId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.expeditionId,
+                        referencedTable: $$PhotosTableReferences
+                            ._expeditionIdTable(db),
+                        referencedColumn: $$PhotosTableReferences
+                            ._expeditionIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+                    if (routeId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.routeId,
+                        referencedTable: $$PhotosTableReferences._routeIdTable(
+                          db,
+                        ),
+                        referencedColumn: $$PhotosTableReferences
+                            ._routeIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PhotosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PhotosTable,
+      PhotoRow,
+      $$PhotosTableFilterComposer,
+      $$PhotosTableOrderingComposer,
+      $$PhotosTableAnnotationComposer,
+      $$PhotosTableCreateCompanionBuilder,
+      $$PhotosTableUpdateCompanionBuilder,
+      (PhotoRow, $$PhotosTableReferences),
+      PhotoRow,
+      PrefetchHooks Function({bool expeditionId, bool routeId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3648,4 +4719,6 @@ class $AppDatabaseManager {
       $$RoutesTableTableManager(_db, _db.routes);
   $$ReadingsTableTableManager get readings =>
       $$ReadingsTableTableManager(_db, _db.readings);
+  $$PhotosTableTableManager get photos =>
+      $$PhotosTableTableManager(_db, _db.photos);
 }
