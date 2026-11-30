@@ -1696,14 +1696,491 @@ class RoutesCompanion extends UpdateCompanion<RouteRow> {
   }
 }
 
+class $ReadingsTable extends Readings
+    with TableInfo<$ReadingsTable, ReadingRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReadingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _routeIdMeta = const VerificationMeta(
+    'routeId',
+  );
+  @override
+  late final GeneratedColumn<String> routeId = GeneratedColumn<String>(
+    'route_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES routes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _attemptIdMeta = const VerificationMeta(
+    'attemptId',
+  );
+  @override
+  late final GeneratedColumn<String> attemptId = GeneratedColumn<String>(
+    'attempt_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _latMeta = const VerificationMeta('lat');
+  @override
+  late final GeneratedColumn<double> lat = GeneratedColumn<double>(
+    'lat',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lonMeta = const VerificationMeta('lon');
+  @override
+  late final GeneratedColumn<double> lon = GeneratedColumn<double>(
+    'lon',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accuracyMMeta = const VerificationMeta(
+    'accuracyM',
+  );
+  @override
+  late final GeneratedColumn<double> accuracyM = GeneratedColumn<double>(
+    'accuracy_m',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _gpsTimestampMeta = const VerificationMeta(
+    'gpsTimestamp',
+  );
+  @override
+  late final GeneratedColumn<DateTime> gpsTimestamp = GeneratedColumn<DateTime>(
+    'gps_timestamp',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    routeId,
+    attemptId,
+    lat,
+    lon,
+    accuracyM,
+    gpsTimestamp,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'readings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReadingRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('route_id')) {
+      context.handle(
+        _routeIdMeta,
+        routeId.isAcceptableOrUnknown(data['route_id']!, _routeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_routeIdMeta);
+    }
+    if (data.containsKey('attempt_id')) {
+      context.handle(
+        _attemptIdMeta,
+        attemptId.isAcceptableOrUnknown(data['attempt_id']!, _attemptIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_attemptIdMeta);
+    }
+    if (data.containsKey('lat')) {
+      context.handle(
+        _latMeta,
+        lat.isAcceptableOrUnknown(data['lat']!, _latMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_latMeta);
+    }
+    if (data.containsKey('lon')) {
+      context.handle(
+        _lonMeta,
+        lon.isAcceptableOrUnknown(data['lon']!, _lonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lonMeta);
+    }
+    if (data.containsKey('accuracy_m')) {
+      context.handle(
+        _accuracyMMeta,
+        accuracyM.isAcceptableOrUnknown(data['accuracy_m']!, _accuracyMMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accuracyMMeta);
+    }
+    if (data.containsKey('gps_timestamp')) {
+      context.handle(
+        _gpsTimestampMeta,
+        gpsTimestamp.isAcceptableOrUnknown(
+          data['gps_timestamp']!,
+          _gpsTimestampMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_gpsTimestampMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReadingRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReadingRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      routeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}route_id'],
+      )!,
+      attemptId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}attempt_id'],
+      )!,
+      lat: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}lat'],
+      )!,
+      lon: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}lon'],
+      )!,
+      accuracyM: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}accuracy_m'],
+      )!,
+      gpsTimestamp: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}gps_timestamp'],
+      )!,
+    );
+  }
+
+  @override
+  $ReadingsTable createAlias(String alias) {
+    return $ReadingsTable(attachedDatabase, alias);
+  }
+}
+
+class ReadingRow extends DataClass implements Insertable<ReadingRow> {
+  /// Client-generated UUID, supplied by the caller.
+  final String id;
+
+  /// Deleting the route deletes its readings.
+  final String routeId;
+
+  /// Groups the readings from one Detect tap (a UUID). Not unique per route,
+  /// since several attempts can exist for one route.
+  final String attemptId;
+  final double lat;
+  final double lon;
+
+  /// The accuracy radius reported by the GPS fix.
+  final double accuracyM;
+
+  /// The time from the GPS fix, not the device clock. Stored as UTC
+  /// ISO-8601 text (see `build.yaml`).
+  final DateTime gpsTimestamp;
+  const ReadingRow({
+    required this.id,
+    required this.routeId,
+    required this.attemptId,
+    required this.lat,
+    required this.lon,
+    required this.accuracyM,
+    required this.gpsTimestamp,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['route_id'] = Variable<String>(routeId);
+    map['attempt_id'] = Variable<String>(attemptId);
+    map['lat'] = Variable<double>(lat);
+    map['lon'] = Variable<double>(lon);
+    map['accuracy_m'] = Variable<double>(accuracyM);
+    map['gps_timestamp'] = Variable<DateTime>(gpsTimestamp);
+    return map;
+  }
+
+  ReadingsCompanion toCompanion(bool nullToAbsent) {
+    return ReadingsCompanion(
+      id: Value(id),
+      routeId: Value(routeId),
+      attemptId: Value(attemptId),
+      lat: Value(lat),
+      lon: Value(lon),
+      accuracyM: Value(accuracyM),
+      gpsTimestamp: Value(gpsTimestamp),
+    );
+  }
+
+  factory ReadingRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReadingRow(
+      id: serializer.fromJson<String>(json['id']),
+      routeId: serializer.fromJson<String>(json['routeId']),
+      attemptId: serializer.fromJson<String>(json['attemptId']),
+      lat: serializer.fromJson<double>(json['lat']),
+      lon: serializer.fromJson<double>(json['lon']),
+      accuracyM: serializer.fromJson<double>(json['accuracyM']),
+      gpsTimestamp: serializer.fromJson<DateTime>(json['gpsTimestamp']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'routeId': serializer.toJson<String>(routeId),
+      'attemptId': serializer.toJson<String>(attemptId),
+      'lat': serializer.toJson<double>(lat),
+      'lon': serializer.toJson<double>(lon),
+      'accuracyM': serializer.toJson<double>(accuracyM),
+      'gpsTimestamp': serializer.toJson<DateTime>(gpsTimestamp),
+    };
+  }
+
+  ReadingRow copyWith({
+    String? id,
+    String? routeId,
+    String? attemptId,
+    double? lat,
+    double? lon,
+    double? accuracyM,
+    DateTime? gpsTimestamp,
+  }) => ReadingRow(
+    id: id ?? this.id,
+    routeId: routeId ?? this.routeId,
+    attemptId: attemptId ?? this.attemptId,
+    lat: lat ?? this.lat,
+    lon: lon ?? this.lon,
+    accuracyM: accuracyM ?? this.accuracyM,
+    gpsTimestamp: gpsTimestamp ?? this.gpsTimestamp,
+  );
+  ReadingRow copyWithCompanion(ReadingsCompanion data) {
+    return ReadingRow(
+      id: data.id.present ? data.id.value : this.id,
+      routeId: data.routeId.present ? data.routeId.value : this.routeId,
+      attemptId: data.attemptId.present ? data.attemptId.value : this.attemptId,
+      lat: data.lat.present ? data.lat.value : this.lat,
+      lon: data.lon.present ? data.lon.value : this.lon,
+      accuracyM: data.accuracyM.present ? data.accuracyM.value : this.accuracyM,
+      gpsTimestamp: data.gpsTimestamp.present
+          ? data.gpsTimestamp.value
+          : this.gpsTimestamp,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReadingRow(')
+          ..write('id: $id, ')
+          ..write('routeId: $routeId, ')
+          ..write('attemptId: $attemptId, ')
+          ..write('lat: $lat, ')
+          ..write('lon: $lon, ')
+          ..write('accuracyM: $accuracyM, ')
+          ..write('gpsTimestamp: $gpsTimestamp')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, routeId, attemptId, lat, lon, accuracyM, gpsTimestamp);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReadingRow &&
+          other.id == this.id &&
+          other.routeId == this.routeId &&
+          other.attemptId == this.attemptId &&
+          other.lat == this.lat &&
+          other.lon == this.lon &&
+          other.accuracyM == this.accuracyM &&
+          other.gpsTimestamp == this.gpsTimestamp);
+}
+
+class ReadingsCompanion extends UpdateCompanion<ReadingRow> {
+  final Value<String> id;
+  final Value<String> routeId;
+  final Value<String> attemptId;
+  final Value<double> lat;
+  final Value<double> lon;
+  final Value<double> accuracyM;
+  final Value<DateTime> gpsTimestamp;
+  final Value<int> rowid;
+  const ReadingsCompanion({
+    this.id = const Value.absent(),
+    this.routeId = const Value.absent(),
+    this.attemptId = const Value.absent(),
+    this.lat = const Value.absent(),
+    this.lon = const Value.absent(),
+    this.accuracyM = const Value.absent(),
+    this.gpsTimestamp = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ReadingsCompanion.insert({
+    required String id,
+    required String routeId,
+    required String attemptId,
+    required double lat,
+    required double lon,
+    required double accuracyM,
+    required DateTime gpsTimestamp,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       routeId = Value(routeId),
+       attemptId = Value(attemptId),
+       lat = Value(lat),
+       lon = Value(lon),
+       accuracyM = Value(accuracyM),
+       gpsTimestamp = Value(gpsTimestamp);
+  static Insertable<ReadingRow> custom({
+    Expression<String>? id,
+    Expression<String>? routeId,
+    Expression<String>? attemptId,
+    Expression<double>? lat,
+    Expression<double>? lon,
+    Expression<double>? accuracyM,
+    Expression<DateTime>? gpsTimestamp,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (routeId != null) 'route_id': routeId,
+      if (attemptId != null) 'attempt_id': attemptId,
+      if (lat != null) 'lat': lat,
+      if (lon != null) 'lon': lon,
+      if (accuracyM != null) 'accuracy_m': accuracyM,
+      if (gpsTimestamp != null) 'gps_timestamp': gpsTimestamp,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ReadingsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? routeId,
+    Value<String>? attemptId,
+    Value<double>? lat,
+    Value<double>? lon,
+    Value<double>? accuracyM,
+    Value<DateTime>? gpsTimestamp,
+    Value<int>? rowid,
+  }) {
+    return ReadingsCompanion(
+      id: id ?? this.id,
+      routeId: routeId ?? this.routeId,
+      attemptId: attemptId ?? this.attemptId,
+      lat: lat ?? this.lat,
+      lon: lon ?? this.lon,
+      accuracyM: accuracyM ?? this.accuracyM,
+      gpsTimestamp: gpsTimestamp ?? this.gpsTimestamp,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (routeId.present) {
+      map['route_id'] = Variable<String>(routeId.value);
+    }
+    if (attemptId.present) {
+      map['attempt_id'] = Variable<String>(attemptId.value);
+    }
+    if (lat.present) {
+      map['lat'] = Variable<double>(lat.value);
+    }
+    if (lon.present) {
+      map['lon'] = Variable<double>(lon.value);
+    }
+    if (accuracyM.present) {
+      map['accuracy_m'] = Variable<double>(accuracyM.value);
+    }
+    if (gpsTimestamp.present) {
+      map['gps_timestamp'] = Variable<DateTime>(gpsTimestamp.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReadingsCompanion(')
+          ..write('id: $id, ')
+          ..write('routeId: $routeId, ')
+          ..write('attemptId: $attemptId, ')
+          ..write('lat: $lat, ')
+          ..write('lon: $lon, ')
+          ..write('accuracyM: $accuracyM, ')
+          ..write('gpsTimestamp: $gpsTimestamp, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $ExpeditionsTable expeditions = $ExpeditionsTable(this);
   late final $RoutesTable routes = $RoutesTable(this);
+  late final $ReadingsTable readings = $ReadingsTable(this);
   late final Index routesExpeditionId = Index(
     'routes_expedition_id',
     'CREATE INDEX routes_expedition_id ON routes (expedition_id)',
+  );
+  late final Index readingsRouteId = Index(
+    'readings_route_id',
+    'CREATE INDEX readings_route_id ON readings (route_id)',
   );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -1712,7 +2189,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     expeditions,
     routes,
+    readings,
     routesExpeditionId,
+    readingsRouteId,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -1722,6 +2201,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('routes', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'routes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('readings', kind: UpdateKind.delete)],
     ),
   ]);
   @override
@@ -2107,6 +2593,24 @@ final class $$RoutesTableReferences
       manager.$state.copyWith(prefetchedData: [item]),
     );
   }
+
+  static MultiTypedResultKey<$ReadingsTable, List<ReadingRow>>
+  _readingsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.readings,
+    aliasName: 'routes__id__readings__route_id',
+  );
+
+  $$ReadingsTableProcessedTableManager get readingsRefs {
+    final manager = $$ReadingsTableTableManager(
+      $_db,
+      $_db.readings,
+    ).filter((f) => f.routeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_readingsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$RoutesTableFilterComposer
@@ -2252,6 +2756,31 @@ class $$RoutesTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> readingsRefs(
+    Expression<bool> Function($$ReadingsTableFilterComposer f) f,
+  ) {
+    final $$ReadingsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.readings,
+      getReferencedColumn: (t) => t.routeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReadingsTableFilterComposer(
+            $db: $db,
+            $table: $db.readings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -2510,6 +3039,31 @@ class $$RoutesTableAnnotationComposer
     );
     return composer;
   }
+
+  Expression<T> readingsRefs<T extends Object>(
+    Expression<T> Function($$ReadingsTableAnnotationComposer a) f,
+  ) {
+    final $$ReadingsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.readings,
+      getReferencedColumn: (t) => t.routeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReadingsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.readings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$RoutesTableTableManager
@@ -2525,7 +3079,7 @@ class $$RoutesTableTableManager
           $$RoutesTableUpdateCompanionBuilder,
           (RouteRow, $$RoutesTableReferences),
           RouteRow,
-          PrefetchHooks Function({bool expeditionId})
+          PrefetchHooks Function({bool expeditionId, bool readingsRefs})
         > {
   $$RoutesTableTableManager(_$AppDatabase db, $RoutesTable table)
     : super(
@@ -2652,7 +3206,382 @@ class $$RoutesTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({expeditionId = false}) {
+          prefetchHooksCallback:
+              ({expeditionId = false, readingsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [if (readingsRefs) db.readings],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (expeditionId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.expeditionId,
+                            referencedTable: $$RoutesTableReferences
+                                ._expeditionIdTable(db),
+                            referencedColumn: $$RoutesTableReferences
+                                ._expeditionIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (readingsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          RouteRow,
+                          $RoutesTable,
+                          ReadingRow,
+                          $ReadingsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$RoutesTableReferences
+                              ._readingsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$RoutesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).readingsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'route_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$RoutesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RoutesTable,
+      RouteRow,
+      $$RoutesTableFilterComposer,
+      $$RoutesTableOrderingComposer,
+      $$RoutesTableAnnotationComposer,
+      $$RoutesTableCreateCompanionBuilder,
+      $$RoutesTableUpdateCompanionBuilder,
+      (RouteRow, $$RoutesTableReferences),
+      RouteRow,
+      PrefetchHooks Function({bool expeditionId, bool readingsRefs})
+    >;
+typedef $$ReadingsTableCreateCompanionBuilder = ReadingsCompanion Function({
+  required String id,
+  required String routeId,
+  required String attemptId,
+  required double lat,
+  required double lon,
+  required double accuracyM,
+  required DateTime gpsTimestamp,
+  Value<int> rowid,
+});
+typedef $$ReadingsTableUpdateCompanionBuilder = ReadingsCompanion Function({
+  Value<String> id,
+  Value<String> routeId,
+  Value<String> attemptId,
+  Value<double> lat,
+  Value<double> lon,
+  Value<double> accuracyM,
+  Value<DateTime> gpsTimestamp,
+  Value<int> rowid,
+});
+
+final class $$ReadingsTableReferences
+    extends BaseReferences<_$AppDatabase, $ReadingsTable, ReadingRow> {
+  $$ReadingsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $RoutesTable _routeIdTable(_$AppDatabase db) =>
+      db.routes.createAlias('readings__route_id__routes__id');
+
+  $$RoutesTableProcessedTableManager get routeId {
+    final $_column = $_itemColumn<String>('route_id')!;
+
+    final manager = $$RoutesTableTableManager(
+      $_db,
+      $_db.routes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_routeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ReadingsTableFilterComposer
+    extends Composer<_$AppDatabase, $ReadingsTable> {
+  $$ReadingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get attemptId => $composableBuilder(
+    column: $table.attemptId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get lat => $composableBuilder(
+    column: $table.lat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get lon => $composableBuilder(
+    column: $table.lon,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get accuracyM => $composableBuilder(
+    column: $table.accuracyM,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get gpsTimestamp => $composableBuilder(
+    column: $table.gpsTimestamp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$RoutesTableFilterComposer get routeId {
+    final $$RoutesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.routeId,
+      referencedTable: $db.routes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RoutesTableFilterComposer(
+            $db: $db,
+            $table: $db.routes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReadingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReadingsTable> {
+  $$ReadingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attemptId => $composableBuilder(
+    column: $table.attemptId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get lat => $composableBuilder(
+    column: $table.lat,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get lon => $composableBuilder(
+    column: $table.lon,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get accuracyM => $composableBuilder(
+    column: $table.accuracyM,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get gpsTimestamp => $composableBuilder(
+    column: $table.gpsTimestamp,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$RoutesTableOrderingComposer get routeId {
+    final $$RoutesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.routeId,
+      referencedTable: $db.routes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RoutesTableOrderingComposer(
+            $db: $db,
+            $table: $db.routes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReadingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReadingsTable> {
+  $$ReadingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get attemptId =>
+      $composableBuilder(column: $table.attemptId, builder: (column) => column);
+
+  GeneratedColumn<double> get lat =>
+      $composableBuilder(column: $table.lat, builder: (column) => column);
+
+  GeneratedColumn<double> get lon =>
+      $composableBuilder(column: $table.lon, builder: (column) => column);
+
+  GeneratedColumn<double> get accuracyM =>
+      $composableBuilder(column: $table.accuracyM, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get gpsTimestamp => $composableBuilder(
+    column: $table.gpsTimestamp,
+    builder: (column) => column,
+  );
+
+  $$RoutesTableAnnotationComposer get routeId {
+    final $$RoutesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.routeId,
+      referencedTable: $db.routes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RoutesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.routes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReadingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReadingsTable,
+          ReadingRow,
+          $$ReadingsTableFilterComposer,
+          $$ReadingsTableOrderingComposer,
+          $$ReadingsTableAnnotationComposer,
+          $$ReadingsTableCreateCompanionBuilder,
+          $$ReadingsTableUpdateCompanionBuilder,
+          (ReadingRow, $$ReadingsTableReferences),
+          ReadingRow,
+          PrefetchHooks Function({bool routeId})
+        > {
+  $$ReadingsTableTableManager(_$AppDatabase db, $ReadingsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReadingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReadingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReadingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> routeId = const Value.absent(),
+                Value<String> attemptId = const Value.absent(),
+                Value<double> lat = const Value.absent(),
+                Value<double> lon = const Value.absent(),
+                Value<double> accuracyM = const Value.absent(),
+                Value<DateTime> gpsTimestamp = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReadingsCompanion(
+                id: id,
+                routeId: routeId,
+                attemptId: attemptId,
+                lat: lat,
+                lon: lon,
+                accuracyM: accuracyM,
+                gpsTimestamp: gpsTimestamp,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String routeId,
+                required String attemptId,
+                required double lat,
+                required double lon,
+                required double accuracyM,
+                required DateTime gpsTimestamp,
+                Value<int> rowid = const Value.absent(),
+              }) => ReadingsCompanion.insert(
+                id: id,
+                routeId: routeId,
+                attemptId: attemptId,
+                lat: lat,
+                lon: lon,
+                accuracyM: accuracyM,
+                gpsTimestamp: gpsTimestamp,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReadingsTable, ReadingRow>(table),
+                  $$ReadingsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({routeId = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
@@ -2672,14 +3601,14 @@ class $$RoutesTableTableManager
                       dynamic
                     >
                   >(state) {
-                    if (expeditionId) {
+                    if (routeId) {
                       state = state.withJoin(
                         currentTable: table,
-                        currentColumn: table.expeditionId,
-                        referencedTable: $$RoutesTableReferences
-                            ._expeditionIdTable(db),
-                        referencedColumn: $$RoutesTableReferences
-                            ._expeditionIdTable(db)
+                        currentColumn: table.routeId,
+                        referencedTable: $$ReadingsTableReferences
+                            ._routeIdTable(db),
+                        referencedColumn: $$ReadingsTableReferences
+                            ._routeIdTable(db)
                             .id,
                       ) as T;
                     }
@@ -2695,19 +3624,19 @@ class $$RoutesTableTableManager
       );
 }
 
-typedef $$RoutesTableProcessedTableManager =
+typedef $$ReadingsTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
-      $RoutesTable,
-      RouteRow,
-      $$RoutesTableFilterComposer,
-      $$RoutesTableOrderingComposer,
-      $$RoutesTableAnnotationComposer,
-      $$RoutesTableCreateCompanionBuilder,
-      $$RoutesTableUpdateCompanionBuilder,
-      (RouteRow, $$RoutesTableReferences),
-      RouteRow,
-      PrefetchHooks Function({bool expeditionId})
+      $ReadingsTable,
+      ReadingRow,
+      $$ReadingsTableFilterComposer,
+      $$ReadingsTableOrderingComposer,
+      $$ReadingsTableAnnotationComposer,
+      $$ReadingsTableCreateCompanionBuilder,
+      $$ReadingsTableUpdateCompanionBuilder,
+      (ReadingRow, $$ReadingsTableReferences),
+      ReadingRow,
+      PrefetchHooks Function({bool routeId})
     >;
 
 class $AppDatabaseManager {
@@ -2717,4 +3646,6 @@ class $AppDatabaseManager {
       $$ExpeditionsTableTableManager(_db, _db.expeditions);
   $$RoutesTableTableManager get routes =>
       $$RoutesTableTableManager(_db, _db.routes);
+  $$ReadingsTableTableManager get readings =>
+      $$ReadingsTableTableManager(_db, _db.readings);
 }

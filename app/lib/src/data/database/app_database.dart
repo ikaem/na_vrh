@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import 'package:na_vrh/src/data/database/tables/expeditions.dart';
+import 'package:na_vrh/src/data/database/tables/readings.dart';
 import 'package:na_vrh/src/data/database/tables/routes.dart';
 // Needed here, not only in routes.dart: the generated part file sees only
 // this file's imports, and it uses the enum types.
@@ -12,7 +13,7 @@ part 'app_database.g.dart';
 ///
 /// The executor is injected so tests can pass an in-memory database and the
 /// app can pass the on-device one.
-@DriftDatabase(tables: [Expeditions, Routes])
+@DriftDatabase(tables: [Expeditions, Routes, Readings])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
