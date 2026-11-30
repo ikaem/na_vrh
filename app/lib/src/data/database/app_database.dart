@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import 'package:na_vrh/src/data/database/tables/expeditions.dart';
+import 'package:na_vrh/src/data/database/tables/photos.dart';
 import 'package:na_vrh/src/data/database/tables/readings.dart';
 import 'package:na_vrh/src/data/database/tables/routes.dart';
 // Needed here, not only in routes.dart: the generated part file sees only
@@ -13,7 +14,7 @@ part 'app_database.g.dart';
 ///
 /// The executor is injected so tests can pass an in-memory database and the
 /// app can pass the on-device one.
-@DriftDatabase(tables: [Expeditions, Routes, Readings])
+@DriftDatabase(tables: [Expeditions, Routes, Readings, Photos])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
