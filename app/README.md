@@ -86,7 +86,7 @@ State is managed with [Riverpod](https://riverpod.dev), using code generation.
   - Parameters are plain function arguments, and generate a family provider (`xyzProvider(arg)`).
   - Annotated functions take a plain `Ref ref`.
   - Each file with annotated providers has a `part 'name.g.dart';` line.
-  - Providers are disposed when nothing listens to them. Use `@Riverpod(keepAlive: true)` for anything that must live for the whole app, such as the database.
+  - Providers are disposed when nothing listens to them. Use `@Riverpod(keepAlive: true)` for anything that must live for the whole app, such as the database or the router.
   - Do not use the legacy provider types. The package keeps them behind a separate `legacy.dart` import, so do not import that.
 - **Where providers live:**
   - Repository and service providers go in the feature's `data/`. The database provider goes in `data/database/`.
@@ -99,6 +99,17 @@ State is managed with [Riverpod](https://riverpod.dev), using code generation.
   - The executor is its own provider because it needs a platform channel, which unit tests cannot use. Tests override only that one, so the real `AppDatabase` wiring still runs.
   - In tests, use `createContainer(overrides: [inMemoryExecutorOverride()])` from `test/helpers/provider_container.dart`. It disposes the container after the test. Table tests that do not need Riverpod keep using `createInMemoryDatabase()`.
   - Import `Override` from `package:flutter_riverpod/misc.dart` (`show Override`). Riverpod 3 does not export it from `flutter_riverpod.dart`.
+- **Second example, the router** (`lib/src/app_router.dart`): `appRouter` is also `@Riverpod(keepAlive: true)`, because a router must live as long as the app. A disposed router would lose the navigation stack. It returns `createAppRouter()`, and tests start the app at another location with `pumpApp(tester, initialLocation: ...)` from `test/helpers/pump_app.dart`.
+
+## Navigation
+
+Navigation uses [go_router](https://pub.dev/packages/go_router). Features navigate with the plain path strings in `lib/src/core/routing/route_paths.dart`, never by building a path by hand, and never by importing the router.
+
+To add a route:
+
+1. Add a path constant to `RoutePaths`. If the path has a parameter, also add a builder that encodes it (like `RoutePaths.expedition(id)`), and write its test first in `test/src/core/routing/route_paths_test.dart`.
+2. Add a `GoRoute` for it in `createAppRouter` (`lib/src/app_router.dart`), using the constant as its `path`.
+3. Pass IDs in the path, not whole objects. The screen reads the id from `state.pathParameters`, which is already decoded, and loads its data from the database.
 
 ## Project structure and conventions
 
@@ -109,8 +120,10 @@ app/
 │   └── src/
 │       ├── app.dart              # NaVrhApp: root widget, theme
 │       ├── home_screen.dart      # placeholder screen
-│       ├── app_router.dart       # later (ticket 1.13)
+│       ├── app_router.dart       # route table and router provider
+│       ├── not_found_screen.dart # router error page
 │       ├── core/                 # shared helpers with no feature knowledge
+│       │   └── routing/          # route path constants and builders
 │       ├── data/
 │       │   └── database/         # Drift database, tables, migrations
 │       └── features/
@@ -123,9 +136,9 @@ app/
     └── src/                      # mirrors lib/src/
 ```
 
-Folders are created by the first ticket that needs them, so `core/` does not exist yet.
+Folders are created by the first ticket that needs them.
 
-- **The app layer:** `main.dart` and the files at the top of `lib/src/` (`app.dart`, `home_screen.dart`, later `app_router.dart`). It composes features and may import them. Features and `core/` never import it.
+- **The app layer:** `main.dart` and the files at the top of `lib/src/` (`app.dart`, `home_screen.dart`, `app_router.dart`, `not_found_screen.dart`). It composes features and may import them. Features and `core/` never import it.
 - **Home is not a feature.** The current home screen is a placeholder. Its real content will come from other features, so it lives in the app layer. When the designs are decided, it either becomes one feature's screen or stays an app-level shell.
 - **Layers inside a feature:**
   - `data/`: repositories, database access, and the Riverpod providers that expose them.
