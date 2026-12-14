@@ -57,6 +57,26 @@ Dates are stored as UTC and read back as UTC.
 - Pass UTC values when writing (`DateTime.now().toUtc()`). Convert to local time only at the display edge.
 - SQL compares dates as text. UTC ISO strings sort correctly, so ordering and range queries work as expected.
 
+## Changing the database schema
+
+The schema is versioned. `drift_schemas/app_database/drift_schema_v1.json` is a snapshot of version 1, the initial schema with all four tables. Drift's migration tooling (configured in `app/build.yaml`) uses these snapshots to generate upgrade helpers and tests.
+
+After the first release, every schema change follows these steps:
+
+1. Change the table definitions.
+2. Increase `schemaVersion` in `AppDatabase`.
+3. Run `fvm dart run drift_dev make-migrations`. It writes the new schema dump (`drift_schema_vN.json`), generates `app_database.steps.dart` (a step-by-step upgrade helper), generates test helpers under `test/drift/app_database/generated/` and a `migration_test.dart`, and prints an `onUpgrade: stepByStep(from1To2: ...)` snippet. It does not regenerate the table code in `app_database.g.dart`.
+4. Add the snippet to `AppDatabase.migration`, next to the existing `beforeOpen` step, and write the step (for example `await m.addColumn(schema.expeditions, schema.expeditions.archivedAt);`). Import the generated helper with a package import (`package:na_vrh/src/data/database/app_database.steps.dart`), placed so `directives_ordering` is happy (it sorts before the `tables/` imports).
+5. Run `fvm dart run build_runner build`, which regenerates `app_database.g.dart` for the changed tables.
+6. Run the generated migration test: `fvm flutter test test/drift/app_database/migration_test.dart`. It checks every upgrade path from each recorded version to each later one.
+7. Commit all of it, generated files included.
+
+Safety net: if a table changes but `schemaVersion` does not, `make-migrations` stops with an error instead of overwriting the existing snapshot.
+
+Before the first release, there is a shorter path: delete `drift_schema_v1.json` and run the command again, without changing the version. There are no installed users yet whose data must survive.
+
+`test/drift/**` is excluded from analysis (see `analysis_options.yaml`), because the generated `migration_test.dart` triggers a `directives_ordering` info. The generated test still runs under `flutter test`.
+
 ## State management
 
 State is managed with [Riverpod](https://riverpod.dev), using code generation.
