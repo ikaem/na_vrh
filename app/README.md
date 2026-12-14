@@ -86,6 +86,7 @@ State is managed with [Riverpod](https://riverpod.dev), using code generation.
   - Parameters are plain function arguments, and generate a family provider (`xyzProvider(arg)`).
   - Annotated functions take a plain `Ref ref`.
   - Each file with annotated providers has a `part 'name.g.dart';` line.
+  - Providers are disposed when nothing listens to them. Use `@Riverpod(keepAlive: true)` for anything that must live for the whole app, such as the database.
   - Do not use the legacy provider types. The package keeps them behind a separate `legacy.dart` import, so do not import that.
 - **Where providers live:**
   - Repository and service providers go in the feature's `data/`. The database provider goes in `data/database/`.
@@ -93,6 +94,11 @@ State is managed with [Riverpod](https://riverpod.dev), using code generation.
   - `domain/` never imports Riverpod. It stays plain Dart.
 - **The root:** `main.dart` runs the app inside a `ProviderScope`.
 - **Tests:** override providers with `ProviderScope(overrides: [...])` in widget tests, and `ProviderContainer(overrides: [...])` in unit tests.
+- **Worked example, the database provider** (`lib/src/data/database/app_database_provider.dart`):
+  - Two keep-alive providers. `appDatabaseExecutor` returns the on-device executor (`driftDatabase(name: 'na_vrh')`, file `na_vrh.sqlite` in the documents folder), declared as returning `QueryExecutor`. `appDatabase` builds `AppDatabase` from it and closes it on disposal (`ref.onDispose(db.close)`).
+  - The executor is its own provider because it needs a platform channel, which unit tests cannot use. Tests override only that one, so the real `AppDatabase` wiring still runs.
+  - In tests, use `createContainer(overrides: [inMemoryExecutorOverride()])` from `test/helpers/provider_container.dart`. It disposes the container after the test. Table tests that do not need Riverpod keep using `createInMemoryDatabase()`.
+  - Import `Override` from `package:flutter_riverpod/misc.dart` (`show Override`). Riverpod 3 does not export it from `flutter_riverpod.dart`.
 
 ## Project structure and conventions
 
