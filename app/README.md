@@ -27,6 +27,8 @@ fvm flutter run
 
 In VS Code, use the `na_vrh (debug)` launch configuration instead.
 
+From the repo root, the same thing is `make app-run` (`make app-run on=dev` or `on=sim` picks a device, see the [root README](../README.md#common-commands)).
+
 ## Test and check
 
 ```bash
@@ -34,6 +36,8 @@ fvm flutter test       # run all tests
 fvm flutter analyze    # static analysis
 fvm dart format .      # format the code
 ```
+
+From the repo root, the equivalents are `make app-test`, `make app-analyze` and `make app-format`. `make check` runs the format check, analyzer and tests together, as CI does (see the [root README](../README.md#common-commands)).
 
 ## Code generation
 

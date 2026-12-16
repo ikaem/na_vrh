@@ -58,6 +58,34 @@ Then:
 1. Commit the changed `.fvmrc`, and `.vscode/settings.json` if it changed.
 2. In each package, run `fvm flutter pub get`, then its tests and `fvm flutter analyze`.
 
+## Common commands
+
+A [Makefile](Makefile) at the repository root wraps the common commands. Run them from the repo root. Plain `make` lists every target.
+
+| Target | Runs |
+|---|---|
+| `make help` (the default) | Prints every target with a one-line description |
+| `make setup` | `fvm install`, then `fvm flutter pub get` in `app/` |
+| `make app-run` | `fvm flutter run` |
+| `make app-test` | `fvm flutter test` |
+| `make app-analyze` | `fvm flutter analyze` |
+| `make app-format` | `fvm dart format .` (rewrites files) |
+| `make app-format-check` | `fvm dart format --output=none --set-exit-if-changed .` (read-only, names the files that need formatting) |
+| `make app-codegen` | `fvm dart run build_runner build` |
+| `make app-codegen-watch` | `fvm dart run build_runner watch` |
+| `make app-build-apk` | `fvm flutter build apk --debug` (needs a JDK) |
+| `make app-clean` | `fvm flutter clean`; also deletes `.dart_tool`, so run `make setup` afterwards |
+| `make check` | `app-format-check`, `app-analyze` and `app-test`, stopping at the first failure. This is the command CI runs |
+
+App targets start with `app-`, so other packages can add their own prefix later.
+
+Options:
+
+- **Device:** `make app-run on=dev` runs on the dev phone, `make app-run on=sim` on the emulator, and `make app-run DEVICE=<id>` on any device (`DEVICE` wins over `on`). Without any of them, Flutter picks the device.
+- **Build mode:** `make app-build-apk build=<debug|profile|release>`, default `debug`. Release builds are not set up for signing yet, so use them for local testing only.
+
+All commands run through `fvm`, so they use the pinned Flutter version. The Makefile needs `make` and FVM installed (see [Flutter version (FVM)](#flutter-version-fvm)).
+
 ## Getting started
 
 To run the app, see [app/README.md](app/README.md).
