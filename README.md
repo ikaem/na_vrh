@@ -73,6 +73,8 @@ A [Makefile](Makefile) at the repository root wraps the common commands. Run the
 | `make app-format-check` | `fvm dart format --output=none --set-exit-if-changed .` (read-only, names the files that need formatting) |
 | `make app-codegen` | `fvm dart run build_runner build` |
 | `make app-codegen-watch` | `fvm dart run build_runner watch` |
+| `make app-migrations` | `fvm dart run drift_dev make-migrations`: records the schema and generates the migration helpers after a schema change (see [Changing the database schema](app/README.md#changing-the-database-schema)) |
+| `make app-migration-test` | `fvm flutter test test/drift/app_database/migration_test.dart`: the generated migration test. It exists from schema version 2, and before that the target prints a message and fails |
 | `make app-build-apk` | `fvm flutter build apk --debug` (needs a JDK) |
 | `make app-clean` | `fvm flutter clean`; also deletes `.dart_tool`, so run `make setup` afterwards |
 | `make check` | `app-format-check`, `app-analyze` and `app-test`, stopping at the first failure. This is the command CI runs |
