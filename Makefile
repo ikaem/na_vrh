@@ -9,13 +9,16 @@
 #   make app-build-apk build=release  # build a release APK (also debug, profile)
 #   make app-test                     # run tests
 #   make app-format-check             # check formatting, changes nothing
+#   make app-migrations               # record the schema after a schema change
+#   make app-migration-test           # run the generated migration test
 #   make check                        # format check + analyze + test (what CI runs)
 
 
 .DEFAULT_GOAL := help
 
 .PHONY: help setup app-run app-test app-analyze app-format app-format-check \
-	app-codegen app-codegen-watch app-build-apk app-clean check
+	app-codegen app-codegen-watch app-migrations app-migration-test \
+	app-build-apk app-clean check
 
 help: ## Show this list of targets
 	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-20s %s\n", $$1, $$2}'
@@ -58,6 +61,14 @@ app-codegen: ## Run code generation once
 
 app-codegen-watch: ## Run code generation on every change
 	cd app && fvm dart run build_runner watch
+
+app-migrations: ## Record the schema and generate migration helpers (after a schema change)
+	cd app && fvm dart run drift_dev make-migrations
+
+MIGRATION_TEST := test/drift/app_database/migration_test.dart
+app-migration-test: ## Run the generated migration test (exists from schema version 2)
+	@test -f app/$(MIGRATION_TEST) || { echo "No migration test yet: it is generated once the schema reaches version 2 (see make app-migrations)."; exit 1; }
+	cd app && fvm flutter test $(MIGRATION_TEST)
 
 # build=debug|profile|release picks the app-build-apk mode (default: debug).
 build ?= debug
