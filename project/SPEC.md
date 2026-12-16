@@ -1,8 +1,10 @@
-# na_vrh - Spec (draft v0.3)
+# na_vrh - Spec (draft v0.4)
 
 A simple mobile app: the user plans a mountain trip, optionally presses Start at the trailhead, and on the summit taps a button. The app reads GPS and tells them whether they reached that peak. Photos can be attached along the way, and a history screen shows everything they have climbed.
 
 Personal tool first. Rankings or social features are out of scope, but the data model should not block them later.
+
+Screens and interaction decisions are in [design/screens.md](./design/screens.md). Where a decision there changes behavior or data, it is recorded here too.
 
 ---
 
@@ -27,19 +29,19 @@ Personal tool first. Rankings or social features are out of scope, but the data 
 
 ## 2. Terminology
 
-- **Expedition:** a trip. It holds photos and one or more routes.
+- **Expedition:** a trip. It holds photos and one or more routes, and has an optional planned date.
 - **Route:** one target to reach. In v1 a route targets a single peak. It has its own Start, Detect, tolerance, duration and photos.
 
-Planning a peak automatically creates an expedition containing that one route. A ridge traverse is one expedition with several routes.
+Creating an expedition picks one or more peaks and creates a route for each. A ridge traverse is one expedition with several routes.
 
 ---
 
 ## 3. Core flow
 
-1. **Plan:** user searches the peak list and plans a peak. This creates an expedition (named after the peak by default, editable) with one route. Can be done at home.
-2. **Add more peaks (optional):** user adds another peak to the same expedition (e.g. a ridge with several tops).
+1. **Plan:** from Home, the user chooses **New expedition**. On one screen they pick one or more peaks from the peak list (section 5), optionally set a planned date (a calendar day; the default is no date), and can edit the suggested name (see "Default name" below). Creating it makes an expedition with one route per peak, and returns to Home. Can be done at home.
+2. **Add more peaks (optional):** later, the user adds another peak to the same expedition (**Add peak**).
 3. **Photos (any time):** photos can be added to the expedition or to one of its routes from the moment it is planned, even before any top is reached (see section 9).
-4. **Start (optional):** at the trailhead, user presses Start on a route. The app records the start time and a GPS fix (see 6A).
+4. **Start (optional):** at the trailhead, the user presses **Start** on the expedition. This starts all its routes together, with the same start time and the same GPS fix (see 6A). Start never depends on the planned date.
 5. **Detect:** on the summit, user taps "Detect" next to a route.
 6. **Collect:** app waits for a good GPS fix, then collects readings (see 6).
 7. **Resolve:** app computes a position and compares it with that route's peak, using the tolerance.
@@ -50,11 +52,19 @@ Planning a peak automatically creates an expedition containing that one route. A
 
 Because detection targets a single planned peak, most peak-matching ambiguity (nearby tops, duplicate names, ridge summits) does not arise.
 
-Several routes can be started at the same time, including in v1.
+Several routes can be started at the same time, including in v1. Starting an expedition starts all its routes at once (see 6A).
 
 **Expedition UI rule:** the expedition layer is shown only when it has 2 or more routes, or has its own photos or notes. A single-route expedition with nothing extra looks like a plain climb.
 
-**Derived values:** an expedition's dates and status (planned, in progress, completed, partly completed) are computed from its routes, not stored separately.
+**Derived values:** an expedition's dates and status (planned, in progress, completed, partly completed) are computed from its routes, not stored separately. The exception is the planned date, which is the user's own input and is stored on the expedition (section 10).
+
+**Default name:** the name is suggested from the peaks picked, and the user can edit it. One peak: its name. Two peaks: "A and B". Three or more: the first peak tapped, then the count ("A and 2 more"). The date is not part of the name. While the user is picking, the field follows the suggestion until they type in it, and clearing it brings the suggestion back. Peak order does not matter: an expedition's routes show in the order they were added.
+
+**Home** shows what the user acts on, not an archive:
+- **Today:** expeditions in progress first, then those scheduled for today. Each has one main button: Start, or Detect (with the elapsed time) once it has started.
+- **Coming up:** other planned expeditions, soonest first, each with its date, and the unscheduled ones. A trip whose date has passed stays here, marked "planned for <date>". Nothing is hidden or deleted automatically.
+- A **New expedition** button is always shown.
+- **Completed expeditions are not on Home.** They are found in History (section 7).
 
 ---
 
@@ -83,7 +93,9 @@ Several routes can be started at the same time, including in v1.
 - Search ignores diacritics (typing "cakovec" matches "Čakovec"; handles č ć š ž đ).
 - Default sort: distance from the user if a location is available, otherwise alphabetical.
 - Each row shows name and elevation.
-- Selecting a peak plans it (new expedition) or adds it to an existing expedition.
+- Two modes:
+  - **Multi-select**, used when creating an expedition: a tap adds or removes a peak, and the user can pick several in one go. The first peak tapped is remembered, because it is used to suggest the expedition's name (section 3).
+  - **Single select**, used to add one peak to an existing expedition (**Add peak**) and for manual entries.
 - Later: filters by region or minimum elevation.
 
 ---
@@ -121,10 +133,10 @@ Several routes can be started at the same time, including in v1.
 ## 6A. Timed routes (Start button)
 
 - A route has a state: `planned` -> `started` -> `completed`.
-- Pressing **Start** records `started_at` (UTC) and captures a GPS fix (`start_lat`, `start_lon`, `start_accuracy`). The start location is stored for later; how it is displayed is a later problem.
+- Pressing **Start** on an expedition starts all its planned routes together: every one of them gets the same `started_at` (UTC) and the same GPS fix (`start_lat`, `start_lon`, `start_accuracy`). The start location is stored for later; how it is displayed is a later problem.
 - `started_at` is written to the database immediately, never held only in memory, so an app kill or phone restart does not lose it.
 - Several routes can be in the `started` state at once.
-- **Duration** = time of successful detection minus `started_at`. It is total elapsed time, ascent only. It includes breaks, and the UI should say so. Descent is not tracked. There is no separate expedition timer in v1.
+- **Duration** = time of successful detection minus `started_at`. It is total elapsed time, ascent only. It includes breaks, and the UI should say so. Descent is not tracked. There is no separate expedition timer in v1. Because all routes of an expedition share one `started_at`, each peak's duration is the time since the expedition started, so a later peak shows the total time to reach it. The time between two peaks can be calculated later from the stored times.
 - A failed Detect (outside tolerance) does not stop the timer.
 - A started route that never reaches the summit stays in the list, marked "awaiting summit". No automatic abandon rule. The user can remove it like any planned route.
 - Pressed Start too early or too late: `started_at` can be edited afterwards.
@@ -149,7 +161,7 @@ A list of logged routes (completed ascents).
 
 **Empty state:** a first-time user sees a friendly message pointing to "plan a climb".
 
-Routes awaiting summit (started, not yet detected) appear in a planned list, marked as such.
+Routes awaiting summit (started, not yet detected) appear on Home under their expedition (section 3), marked as such. Completed expeditions are found in History, not on Home.
 
 ---
 
@@ -188,7 +200,10 @@ Version the schema from day one, with migrations.
 - name
 - cover_photo_id (nullable)
 - notes (optional)
+- planned_date (nullable; a calendar date chosen by the user, stored as a plain date and not as a UTC instant, so "today" means the user's local day)
 - created_at
+
+`planned_date` is not in schema version 1. It is added through a real version 2 migration, on purpose, to exercise the migration workflow from ticket 1.10, and not by re-recording version 1. Any other schema change decided before then goes into the same migration.
 
 **route** (replaces the earlier separate planned and logged climb tables; one record through its whole lifecycle)
 - id (client-generated UUID, for future idempotent sync)
@@ -321,3 +336,7 @@ Rules for the pipeline and the job:
    - Import: is restore from the same zip required in v1?
    - Cadence: manual only, or a periodic reminder to export?
    - Photos: included by default, given they may be most of the file size?
+6. **Ending an expedition.** Options: derived only (it leaves Home when every route is completed); an explicit End expedition button; or both (automatic when all are done, plus End when some are unfinished). If it needs a stored `closedAt`, it goes into the same version 2 migration as `planned_date`.
+7. **Language of the app.** The peak names are Croatian. Is the app's own text English, Croatian, or both? This decides wording such as "and 2 more".
+8. **A peak added to an expedition that is already in progress:** does its route start immediately, with the expedition's start time and fix, or stay planned until the user starts it?
+9. **Navigation structure, visual style, light and dark themes, and what a Home card opens:** decided in the design work, see [design/screens.md](./design/screens.md).
