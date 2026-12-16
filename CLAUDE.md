@@ -34,7 +34,7 @@ Read `project/SPEC.md` before making product or data-model decisions. It is the 
 - Riverpod for state management, with code generation (`riverpod_generator`). Generate with `fvm dart run build_runner build` (or `watch` while developing). See `app/README.md`.
 - go_router for navigation.
 - Package ID: `xyz.imkaem.navrh`.
-- A Makefile wraps the common commands (run, test, build) once it exists.
+- A Makefile at the repo root wraps the common commands (run, test, build, codegen). `make` lists the targets, and `make check` runs the checks (format check, analyze, test) that CI runs. See the root `README.md`.
 
 ## Atomic development (always on for this project)
 
