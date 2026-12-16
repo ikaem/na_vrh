@@ -65,7 +65,8 @@ A [Makefile](Makefile) at the repository root wraps the common commands. Run the
 | Target | Runs |
 |---|---|
 | `make help` (the default) | Prints every target with a one-line description |
-| `make setup` | `fvm install`, then `fvm flutter pub get` in `app/` |
+| `make setup` | `make hooks`, then `fvm install`, then `fvm flutter pub get` in `app/` (so it also enables the git hooks) |
+| `make hooks` | `git config core.hooksPath .githooks`: enables the committed git hooks (see [Git hooks](#git-hooks)) |
 | `make app-run` | `fvm flutter run` |
 | `make app-test` | `fvm flutter test` |
 | `make app-analyze` | `fvm flutter analyze` |
@@ -87,6 +88,18 @@ Options:
 - **Build mode:** `make app-build-apk build=<debug|profile|release>`, default `debug`. Release builds are not set up for signing yet, so use them for local testing only.
 
 All commands run through `fvm`, so they use the pinned Flutter version. The Makefile needs `make` and FVM installed (see [Flutter version (FVM)](#flutter-version-fvm)).
+
+## Git hooks
+
+The repo has one hook, `pre-push`, in [.githooks/pre-push](.githooks/pre-push). Before a push it runs `make app-test`. If a test fails, the push is blocked and nothing is sent to the remote. It is a local safety net. It can be skipped, so it does not replace CI.
+
+- **What it skips:** a push that only deletes remote branches (for example `git push origin --delete my-feature`) does not run the tests.
+- **Missing tools:** if `make` or `fvm` is not on the `PATH`, the push is blocked with a message naming the missing tool, instead of silently skipping the tests.
+- **Installing:** git only uses the hooks after `core.hooksPath` is set, and that setting is per clone. Run `make setup` (or just `make hooks`) once in each fresh clone.
+- **Skipping:** `git push --no-verify` pushes without running the hook.
+- **Working tree:** the tests run against your working tree, not against the commits being pushed, so uncommitted changes can affect the result.
+- **First run:** the first test run needs network access, because Drift's SQLite binary is downloaded then.
+- **IDEs:** the hook runs in the environment that starts the push. A terminal has your shell's `PATH`, but a push from an IDE's source control panel may not include FVM's folder, and the hook then blocks with "'fvm' was not found". Push from a terminal, or add FVM's folder to the `PATH` in a file your login session reads, not only in `~/.zshrc`.
 
 ## Getting started
 

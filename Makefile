@@ -1,6 +1,7 @@
 # Example commands (run from the repo root):
 #   make                              # list all targets
-#   make setup                        # install FVM Flutter SDK + pub get
+#   make setup                        # install FVM Flutter SDK + pub get + enable git hooks
+#   make hooks                        # enable the git hooks (tests run before each push)
 #   make app-run                      # run on the default device
 #   make app-run on=dev               # run on the dev phone (ZT322S9DDL)
 #   make app-run on=sim               # run on the emulator (emulator-5554)
@@ -16,14 +17,17 @@
 
 .DEFAULT_GOAL := help
 
-.PHONY: help setup app-run app-test app-analyze app-format app-format-check \
+.PHONY: help setup hooks app-run app-test app-analyze app-format app-format-check \
 	app-codegen app-codegen-watch app-migrations app-migration-test \
 	app-build-apk app-clean check
 
 help: ## Show this list of targets
 	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-20s %s\n", $$1, $$2}'
 
-setup: ## Install the pinned Flutter SDK and fetch app dependencies
+hooks: ## Use the committed git hooks in .githooks (the tests run before each push)
+	git config core.hooksPath .githooks
+
+setup: hooks ## Install the pinned Flutter SDK, fetch app dependencies and enable the git hooks
 	fvm install
 	cd app && fvm flutter pub get
 

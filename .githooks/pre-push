@@ -1,0 +1,32 @@
+#!/bin/sh
+# Runs the tests before a push. Skip it with: git push --no-verify
+
+# Git sends one line per pushed ref on standard input:
+#   <local ref> <local hash> <remote ref> <remote hash>
+# A deletion has an all-zero local hash. If every ref is a deletion, do nothing.
+# A deletion is what this push does: git push origin --delete my-feature
+# (or the short form: git push origin :my-feature)
+only_deletes=1
+while read -r local_ref local_hash remote_ref remote_hash; do
+  case "$local_hash" in
+    *[!0]*) only_deletes=0 ;;
+  esac
+done
+if [ "$only_deletes" = 1 ]; then
+  exit 0
+fi
+
+for tool in make fvm; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "pre-push: '$tool' was not found, so the tests cannot run." >&2
+    echo "pre-push: install it, or skip this check with: git push --no-verify" >&2
+    exit 1
+  fi
+done
+
+echo "pre-push: running the tests (skip with: git push --no-verify)"
+if ! make app-test; then
+  echo "pre-push: the tests failed, so the push was blocked." >&2
+  echo "pre-push: fix them, or skip this check with: git push --no-verify" >&2
+  exit 1
+fi
