@@ -1,6 +1,6 @@
 # na_vrh - Screens (design spec)
 
-Status: in progress. Two screens are defined so far (Home, New expedition). We decide piece by piece, record the decision here, and draw the HTML mockups later in this folder (one folder per screen, numbered iterations, and an `index.html` showcase at phone width). No tickets are written for the design work yet.
+Status: in progress. Two screens are defined so far (Home, New expedition). Home is also drawn (mockup `home-v4`, approved, ticket 2.1). We decide piece by piece, record the decision here, and draw the HTML mockups later in this folder (one folder per screen, numbered iterations, and an `index.html` showcase at phone width). No tickets are written for the design work yet.
 
 This file describes what each screen shows and how it behaves. Product behavior and the data model live in [../SPEC.md](../SPEC.md), which stays the source of truth. A decision here that changes behavior or data is listed under "Spec changes these decisions imply" and applied to SPEC.md.
 
@@ -21,7 +21,7 @@ The agreed plan: the user researches design first, then design tickets are writt
 
 **Rules for design sessions** (also in `CLAUDE.md`): no atomic development, no one-file-per-commit rule and no tests. A feature branch per ticket still applies. Mockups use realistic sample data, which is mock only. A design session does not decide product behavior. If the spec or this file is silent, it lists an open question.
 
-**Where we are:** Home and New expedition are defined. We are waiting on the user's research and answers (language, themes, navigation). No design tickets exist yet.
+**Where we are:** Home and New expedition are defined. Ticket 2.1 (Home mockup and the shared design foundations) is done: `project/design/home/home-v4.html` is the approved look, with the shared `shared/tokens.css` and `shared/components.css`. The next design ticket is 2.2 (New expedition). Still open: the app's language, light or dark theme, and the navigation structure.
 
 ## Principles
 
@@ -44,7 +44,7 @@ The agreed plan: the user researches design first, then design tickets are writt
 
 | # | Screen | Status |
 |---|---|---|
-| 1 | Home: now and next | Defined |
+| 1 | Home: now and next | Defined and drawn (`home-v4`) |
 | 2 | New expedition (includes the peak picker) | Defined |
 | 3 | Expedition detail | Not started |
 | 4 | Route (climb) detail: planned, started, completed | Not started |
@@ -59,6 +59,7 @@ The agreed plan: the user researches design first, then design tickets are writt
 | 13 | Settings | Not started |
 | 14 | Export and import | Not started |
 | 15 | Navigation structure | Not decided |
+| 15a | All expeditions: every expedition that is not completed (opened from Home) | Placeholder drawn only, not designed |
 | 16 | Confirmation dialogs | Not started |
 | 17 | Empty, error and loading states | Not started |
 | 18 | App icon and splash screen | Not started |
@@ -67,38 +68,55 @@ Not in the spec, and not planned unless asked for: a peak detail screen, onboard
 
 ## 1. Home: now and next
 
-**Purpose:** what the user acts on today. It is not an archive. Everything finished, and the full list with search, is in History (screen 8).
+**Purpose:** what the user acts on today. It is not an archive. Everything finished, and the full list with search, is in History (screen 8). Home fits on one phone screen with no scrolling.
 
-**Sections**
-1. **Today:** expeditions in progress first, then those scheduled for today. Each is a card with one big button: **Start** if it has not begun, or **Detect** with the elapsed time if it has.
-2. **Coming up:** other planned expeditions, soonest first, each showing its date. Unscheduled ones are here too. A trip whose date has passed stays here, marked "planned for <date>". Nothing is hidden or deleted automatically, and every card keeps its Start button.
-3. **New expedition:** always visible.
+**Two modes**
 
-**Cards**
+1. **Normal mode (nothing in progress):**
+   - **Today** (if any): a card for the expedition scheduled for today, with one big **Start** button. It shows the name and the peaks as one line of text.
+   - **New expedition:** a big round button in the middle of the screen, always visible in this mode.
+   - **Coming up** (at the bottom of the screen): other planned expeditions, soonest first, then the unscheduled ones. Each is a compact row with just the **name, the date and a Start button**. A trip whose date has passed stays here, marked "planned for <date>". Nothing is hidden or deleted automatically, and every row keeps its Start button. At most 3 rows are shown (2 when a Today card is shown), then an "All expeditions" link.
+2. **Focus mode (an expedition is in progress):** Home shows only that expedition: its name, the elapsed time, its peaks (reached with the time, or on the way), and one big **Detect** button. Nothing else competes with it. A quiet "All expeditions" link at the bottom, and no New expedition button (it lives on All expeditions).
+
+**All expeditions** (a separate screen, opened from the top-right icon and from the links above): a plain list of every expedition that is not completed, with New expedition at the bottom. Not designed yet. It is not History.
+
+**Cards and rows**
 - A single-peak expedition shows just the peak (name, elevation), like a plain climb.
-- A multi-peak expedition shows its name and its peaks, each marked reached, started or planned.
-- An in-progress expedition shows the elapsed time and a Detect button.
+- A multi-peak expedition shows its name and its peaks. A peak is marked by shape and label, never by color alone: empty circle "Planned", half circle "On the way", check circle "Reached 08:35".
+- An in-progress expedition shows the elapsed time, a progress bar with one segment per peak, and a Detect button.
+- Many peaks: a planned card shows the first 3 names and "and N more". An in-progress card shows unreached peaks first, at most 3 rows, then "and N more (M reached)".
 
 **Not on Home:** completed expeditions.
 
 **Empty state (nothing planned or in progress):** a short message and the New expedition button.
 
 ```
-Home, trailhead morning                Home, nothing scheduled
+Normal mode                            Focus mode
 
 +--------------------------+           +--------------------------+
-| Today                    |           | Coming up                |
-| Velebit traverse         |           | Sljeme       Sat 20 Dec  |
-|   3 peaks                |           |              [ Start ]   |
-|   [      Start       ]   |           | Dinara       no date     |
-| Coming up                |           |              [ Start ]   |
-| Sljeme       Sat 20 Dec  |           |                          |
-|              [ Start ]   |           | [ New expedition ]       |
-| [ New expedition ]       |           +--------------------------+
+| na_vrh              [=]  |           | na_vrh                   |
+| Sat 19 Dec               |           | Sat 19 Dec               |
+| +----------------------+ |           | +----------------------+ |
+| | Today        3 peaks | |           | | In progress          | |
+| | Velebit traverse     | |           | | Velebit traverse     | |
+| | [       Start      ] | |           | |      2 h 41 min      | |
+| +----------------------+ |           | | [##][##][  ] 2 of 3  | |
+|                          |           | | (v) Vaganski   1757 m| |
+|          ( + )           |           | | (v) Sveto brdo 1753 m| |
+|      New expedition      |           | | (/) Dinara     1831 m| |
+|                          |           | | [      Detect      ] | |
+| +----------------------+ |           | +----------------------+ |
+| | Coming up   4 planned| |           |                          |
+| | [20 Dec] Sljeme [Start]|           |     All expeditions >    |
+| | [9 Jan]  Dinara [Start]|           +--------------------------+
+| +----------------------+ |
+|   All expeditions >      |
 +--------------------------+
 ```
 
-**Not decided:** what tapping a card opens (probably the expedition detail, screen 3), and how an expedition is ended.
+**Visual direction (decided in ticket 2.1):** light, muted and flat. A soft warm-white canvas, white cards with a hairline border, a muted sage accent, and a soft terracotta for "on the way" and missed trips. No gradients or glows. Large tap targets (48 px or more) and text contrast of at least 4.5:1. A dark theme was drawn once (`home-v3`, kept in `home/`) and is not chosen. The tokens are variables, so a dark theme can be added later.
+
+**Not decided:** what tapping a card opens (probably the expedition detail, screen 3), how an expedition is ended, which peak Detect targets, and whether more than one expedition can be in progress (see open questions).
 
 ## 2. New expedition
 
@@ -151,11 +169,21 @@ Applied to [../SPEC.md](../SPEC.md) (draft v0.4):
 6. **Section 3 (naming):** the default expedition name rule above, replacing "named after the peak".
 7. **Section 15 (open questions):** the language of the app, ending an expedition, and the navigation structure.
 
+Not yet applied to SPEC.md (decided in the Home mockup, waiting for the open questions below to be answered first):
+8. **Section 3 (Home):** Home has two modes. In normal mode it shows Today, a centered New expedition button and a short Coming up list (name, date, Start, at most 3 rows) with an All expeditions link. In focus mode, when an expedition is in progress, it shows only that expedition. This replaces "Today first, then Coming up" and "New expedition is always shown".
+9. **New screen:** All expeditions, a list of every expedition that is not completed.
+
 ## Open questions
 
 - **Ending an expedition.** Options: derived only (it leaves Home when every route is completed); an explicit End expedition button; or both (automatic when all are done, plus End when some are unfinished). Parked. If it needs a stored `closedAt`, it goes into the same version 2 migration.
 - **Language of the app.** The peak names are Croatian. Is the app's own text English, Croatian, or both? This decides wording such as "and 2 more" or "i još 2".
 - **Navigation structure.** A bottom bar (for example Home, History, Settings) or something else.
-- **Visual style, and light and dark themes.**
+- **Visual style:** light, muted and flat is drawn and approved for Home (see Home above). Whether the app also gets a dark theme is still open.
 - **Whether a single-route expedition opens the route detail directly,** skipping the expedition detail.
 - **A peak added to an expedition that is already in progress.** Start starts all routes together, so a route added later has no start. Does it start immediately, with the expedition's start time and fix, or stay planned until the user starts it? (Also recorded as open question 8 in SPEC.md.)
+- **Several expeditions in progress at once.** Focus mode shows one. Can more than one be running, and can another be started while one runs (from All expeditions)?
+- **Which peak Detect targets** in a multi-peak expedition: the next peak in the order added, or the nearest unreached peak by GPS (which fits "order of peaks does not matter").
+- **New expedition in focus mode.** Now it is only on All expeditions. Should a small "+" stay in the top bar?
+- **What "and N more" does:** expand in place, or open the expedition.
+- **Elapsed time format:** hours and minutes (drawn), or with seconds.
+- **Wording of a started, unreached peak.** The mockup says "On the way".

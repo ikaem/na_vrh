@@ -1,0 +1,93 @@
+/* Iteration v3: dark theme with a yellow accent (inspired by the dark tracker screenshot).
+   Active when <body class="v3">. It only redefines the variables, then adds
+   depth (glossy card edge, glow). Loaded after components.css. */
+
+.v3 {
+  --color-bg: #0b0b0c;
+  --color-surface: #1a1a1c;
+  --color-panel: rgba(255, 255, 255, 0.05);
+  --color-border: rgba(255, 255, 255, 0.14);
+  --color-divider: rgba(255, 255, 255, 0.09);
+
+  --color-text: #f5f5f7;
+  --color-text-muted: #a8a8ae;        /* about 7:1 on the card */
+
+  --color-accent: #ffd60a;
+  --color-on-accent: #161200;
+  --color-accent-soft: #35300d;
+  --color-on-accent-soft: #ffd60a;
+
+  --color-warm: #ff9f0a;
+  --color-warm-soft: #3d2806;
+  --color-on-warm-soft: #ffb340;
+
+  --color-focus: #7db4ff;
+  --check-color: #161200;
+
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-glow: 0 8px 24px rgba(255, 200, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+  background:
+    radial-gradient(120% 45% at 50% 0, #2b2609 0, rgba(43, 38, 9, 0) 70%),
+    var(--color-bg);
+  background-repeat: no-repeat;
+}
+
+.v3 .topbar__sub { color: var(--color-text-muted); }
+.v3 .icon-btn { background: #1a1a1c; border-color: var(--color-border); box-shadow: var(--shadow-card); color: var(--color-text); }
+
+.v3 .card { border-color: rgba(255, 255, 255, 0.08); border-radius: 28px; box-shadow: var(--shadow-card); }
+
+/* Yellow buttons with a soft glow */
+.v3 .btn--primary,
+.v3 .btn--compact {
+  background: linear-gradient(180deg, #ffe34d, #ffc800);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-glow);
+}
+.v3 .btn--secondary { background: var(--color-surface); border-color: var(--color-border); color: var(--color-text); box-shadow: var(--shadow-card); }
+.v3 .btn--text { color: var(--color-accent); }
+
+/* Elapsed time */
+.v3 .elapsed__value { color: var(--color-text); }
+
+/* Peak rows sit in an inset panel */
+.v3 .peak-row__elev { color: var(--color-text); }
+.v3 .peak-more { color: var(--color-accent); }
+.v3 .marker--reached { color: var(--color-accent); }
+
+/* Big New expedition call to action: glowing yellow disc */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-text);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+.cta__disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(160deg, #ffe34d, #ffb800);
+  color: #161200;
+  box-shadow:
+    0 14px 34px rgba(255, 190, 0, 0.4),
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 10px rgba(255, 214, 10, 0.12),
+    0 0 0 22px rgba(255, 214, 10, 0.06);
+}
+.cta__disc .icon { width: 52px; height: 52px; stroke-width: 2.75; }
+.cta-zone { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 170px; }
+.cta-zone--empty { flex-direction: column; gap: 48px; text-align: center; }
+.bottom-section { margin-top: auto; }
+
+.v3 .empty__icon { background: var(--color-accent-soft); color: var(--color-accent); box-shadow: var(--shadow-card); border-radius: 28px; }
+.v3 .note { background: var(--color-warm-soft); color: var(--color-on-warm-soft); }
+.v3 .list-row { padding: var(--space-3) var(--space-4); }
+.v3 .card--flush .card-head { padding: var(--space-4) var(--space-4) var(--space-2); }

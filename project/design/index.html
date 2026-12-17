@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>na_vrh - Design Showcase</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #ecebe6; color: #1b1f1c; }
+  header { padding: 1rem 2rem; background: #1f5a3a; color: #fff; }
+  header h1 { margin: 0; font-size: 1.3rem; }
+  .tabs { display: flex; gap: 0.5rem; padding: 1rem 2rem 0; background: #fff; border-bottom: 2px solid #ddd; }
+  .tab { padding: 0.6rem 1.2rem; cursor: pointer; border: 1px solid #ddd; border-bottom: none; border-radius: 6px 6px 0 0; background: #eee; font-size: 0.95rem; }
+  .tab.active { background: #fff; border-color: #1f5a3a; border-bottom: 2px solid #fff; margin-bottom: -2px; font-weight: bold; }
+  .layout { display: flex; height: calc(100vh - 110px); }
+  .side { width: 280px; background: #fff; border-right: 1px solid #ddd; padding: 1rem; overflow-y: auto; }
+  .side h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #666; margin: 0 0 0.75rem; }
+  .iteration { margin-bottom: 1rem; }
+  .iteration > a { display: block; padding: 0.5rem 0.6rem; border-radius: 4px; text-decoration: none; color: #1b1f1c; font-weight: bold; }
+  .iteration > a.selected { background: #1f5a3a; color: #fff; }
+  .states { margin: 0.25rem 0 0 0.6rem; padding: 0; list-style: none; }
+  .states a { display: block; padding: 0.3rem 0.6rem; border-radius: 4px; text-decoration: none; color: #333; font-size: 0.88rem; }
+  .states a:hover { background: #f0efec; }
+  .states a.selected { background: #e1eee6; color: #1f5a3a; font-weight: bold; }
+  .width-switch { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #ddd; font-size: 0.85rem; }
+  .width-switch button { margin: 0.25rem 0.25rem 0 0; padding: 0.3rem 0.6rem; border: 1px solid #aaa; border-radius: 4px; background: #fff; cursor: pointer; }
+  .width-switch button.selected { background: #1f5a3a; color: #fff; border-color: #1f5a3a; }
+  .preview { flex: 1; display: flex; justify-content: center; align-items: flex-start; overflow: auto; padding: 1rem; background: #dcdcd6; }
+  .preview iframe { height: 844px; flex: none; border: 1px solid #b9b9b2; border-radius: 24px; background: #fff; }
+</style>
+</head>
+<body>
+
+<header><h1>na_vrh - Design Showcase</h1></header>
+<div class="tabs" id="tabs"></div>
+<div class="layout">
+  <div class="side" id="side"></div>
+  <div class="preview"><iframe id="frame" name="preview" title="Preview" style="width:430px"></iframe></div>
+</div>
+
+<script>
+  // Add a tab per screen. Each iteration lists its file and the states that can be opened by hash.
+  var home = [
+    { id: "first-run", label: "1. First run" },
+    { id: "coming-up", label: "2. Only Coming up" },
+    { id: "today-planned", label: "3. Today, planned" },
+    { id: "in-progress", label: "4. In progress (multi-peak)" },
+    { id: "in-progress-single", label: "4b. In progress (single peak)" },
+    { id: "missed", label: "5. A missed trip" },
+    { id: "many-peaks", label: "Many peaks, planned" },
+    { id: "many-peaks-in-progress", label: "Many peaks, in progress" },
+    { id: "all-expeditions", label: "All expeditions (placeholder)" }
+  ];
+  var pages = {
+    home: { label: "Home", versions: [{ file: "home/home-v1.html", states: home }, { file: "home/home-v2.html", states: home }, { file: "home/home-v3.html", states: home }, { file: "home/home-v4.html", states: home }] }
+  };
+
+  var tabsEl = document.getElementById("tabs");
+  var sideEl = document.getElementById("side");
+  var frame = document.getElementById("frame");
+  var activePage = Object.keys(pages)[0];
+  var selected = null; // { file, state }
+  var width = 430;
+
+  function open(file, state) {
+    selected = { file: file, state: state };
+    frame.src = file + "#" + state;
+    render();
+  }
+
+  function render() {
+    tabsEl.innerHTML = "";
+    Object.keys(pages).forEach(function (key) {
+      var tab = document.createElement("div");
+      tab.className = "tab" + (key === activePage ? " active" : "");
+      tab.textContent = pages[key].label;
+      tab.onclick = function () { activePage = key; selected = null; render(); };
+      tabsEl.appendChild(tab);
+    });
+
+    sideEl.innerHTML = "<h2>Iterations</h2>";
+    pages[activePage].versions.forEach(function (v) {
+      var box = document.createElement("div");
+      box.className = "iteration";
+      var title = document.createElement("a");
+      title.href = v.file + "#" + v.states[0].id;
+      title.textContent = v.file.split("/").pop().replace(".html", "");
+      title.className = selected && selected.file === v.file ? "selected" : "";
+      title.onclick = function (e) { e.preventDefault(); open(v.file, v.states[0].id); };
+      box.appendChild(title);
+      var list = document.createElement("ul");
+      list.className = "states";
+      v.states.forEach(function (s) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = v.file + "#" + s.id;
+        a.textContent = s.label;
+        a.className = selected && selected.file === v.file && selected.state === s.id ? "selected" : "";
+        a.onclick = function (e) { e.preventDefault(); open(v.file, s.id); };
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      box.appendChild(list);
+      sideEl.appendChild(box);
+    });
+
+    var ws = document.createElement("div");
+    ws.className = "width-switch";
+    ws.innerHTML = "Preview width<br>";
+    [360, 390, 430].forEach(function (w) {
+      var b = document.createElement("button");
+      b.textContent = w + " px";
+      b.className = w === width ? "selected" : "";
+      b.onclick = function () { width = w; frame.style.width = w + "px"; render(); };
+      ws.appendChild(b);
+    });
+    sideEl.appendChild(ws);
+  }
+
+  var first = pages[activePage].versions[pages[activePage].versions.length - 1];
+  open(first.file, "today-planned");
+</script>
+</body>
+</html>

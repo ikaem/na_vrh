@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>na_vrh - Home v4</title>
+<link rel="stylesheet" href="../shared/tokens.css" />
+<link rel="stylesheet" href="../shared/components.css" />
+</head>
+<body>
+
+<!-- Icon sprite (inline SVG, no network) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5" style="stroke:var(--check-color,#ffffff)" stroke-width="2.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3 19l6-10 3.5 5.5L15 11l6 8z"/></symbol>
+</svg>
+
+<div class="screen" data-state="first-run">
+  <header class="topbar">
+    <div><h1 class="topbar__title">na_vrh</h1></div>
+  </header>
+  <main class="screen__body">
+    <div class="cta-zone cta-zone--empty">
+      <div class="empty" style="flex:none">
+        <div class="empty__icon"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></div>
+        <h2 class="empty__title">No expeditions yet</h2>
+        <p class="empty__text">Plan your first climb.</p>
+      </div>
+      <a class="cta" href="#first-run"><span class="cta__disc"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>New expedition</a>
+    </div>
+  </main>
+</div>
+
+<div class="screen" data-state="coming-up">
+  <header class="topbar">
+    <div><h1 class="topbar__title">na_vrh</h1><div class="topbar__sub">Sat 19 Dec</div></div>
+    <a class="icon-btn" href="#all-expeditions" aria-label="All expeditions"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <div class="cta-zone">
+      <a class="cta" href="#coming-up"><span class="cta__disc"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>New expedition</a>
+    </div>
+    <section class="bottom-section">
+      <div class="card card--flush">
+        <header class="card-head"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><h2 class="card-head__title">Coming up</h2><span class="card-head__summary">3 planned</span></header>
+        <ul>
+        <li class="list-row">
+          <span class="date-tile"><span class="date-tile__day">20</span><span class="date-tile__month">Dec</span></span>
+          <div class="list-row__main"><span class="list-row__name">Sljeme <span class="list-row__elev">1033 m</span></span><span class="list-row__sub">Sunday</span></div>
+          <a class="btn btn--compact" href="#coming-up">Start</a>
+        </li>
+        <li class="list-row">
+          <span class="date-tile"><span class="date-tile__day">9</span><span class="date-tile__month">Jan</span></span>
+          <div class="list-row__main"><span class="list-row__name">Dinara <span class="list-row__elev">1831 m</span></span><span class="list-row__sub">Saturday</span></div>
+          <a class="btn btn--compact" href="#coming-up">Start</a>
+        </li>
+        <li class="list-row">
+          <span class="date-tile date-tile--muted"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+          <div class="list-row__main"><span class="list-row__name">Vaganski vrh and Sveto brdo</span><span class="list-row__sub">No date</span></div>
+          <a class="btn btn--compact" href="#coming-up">Start</a>
+        </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="screen" data-state="today-planned">
+  <header class="topbar">
+    <div><h1 class="topbar__title">na_vrh</h1><div class="topbar__sub">Sat 19 Dec</div></div>
+    <a class="icon-btn" href="#all-expeditions" aria-label="All expeditions"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <section>
+      <article class="card">
+        <header class="card-head"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></span><h2 class="card-head__title">Today</h2><span class="card-head__summary">3 peaks</span></header>
+        <div>
+          <h3 class="card__title">Velebit traverse</h3>
+          <p class="peaks-inline">Vaganski vrh · Sveto brdo · Dinara</p>
+        </div>
+        <a class="btn btn--primary" href="#today-planned">Start</a>
+      </article>
+    </section>
+    <div class="cta-zone">
+      <a class="cta" href="#today-planned"><span class="cta__disc"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>New expedition</a>
+    </div>
+    <section class="bottom-section">
+      <div class="card card--flush">
+        <header class="card-head"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><h2 class="card-head__title">Coming up</h2><span class="card-head__summary">4 planned</span></header>
+        <ul>
+        <li class="list-row">
+          <span class="date-tile"><span class="date-tile__day">20</span><span class="date-tile__month">Dec</span></span>
+          <div class="list-row__main"><span class="list-row__name">Sljeme <span class="list-row__elev">1033 m</span></span><span class="list-row__sub">Sunday</span></div>
+          <a class="btn btn--compact" href="#today-planned">Start</a>
+        </li>
+        <li class="list-row">
+          <span class="date-tile"><span class="date-tile__day">9</span><span class="date-tile__month">Jan</span></span>
+          <div class="list-row__main"><span class="list-row__name">Dinara <span class="list-row__elev">1831 m</span></span><span class="list-row__sub">Saturday</span></div>
+          <a class="btn btn--compact" href="#today-planned">Start</a>
+        </li>
+        </ul>
+      </div>
+      <a class="btn btn--text btn--block" href="#all-expeditions">All expeditions<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+    </section>
+  </main>
+</div>
+
+<div class="screen" data-state="in-progress">
+  <header class="topbar">
+    <div><h1 class="topbar__title">na_vrh</h1><div class="topbar__sub">Sat 19 Dec</div></div>
+  </header>
+  <main class="screen__body">
+    <section>
+      <article class="card">
+        <header class="card-head"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><h2 class="card-head__title">In progress</h2><span class="card-head__summary">Started 07:12</span></header>
+        <h3 class="card__title">Velebit traverse</h3>
+        <div class="elapsed"><span class="elapsed__value">2 h 41 min</span><span class="elapsed__label">Elapsed</span></div>
+        <div class="segments"><div class="segments__bar" role="img" aria-label="2 of 3 reached"><span class="segments__seg segments__seg--done"></span><span class="segments__seg segments__seg--done"></span><span class="segments__seg"></span></div><span class="segments__label">2 of 3 reached</span></div>
+        <div class="panel"><ul class="peak-list">
+          <li class="peak-row peak-row--reached">
+            <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span class="peak-row__main"><span class="peak-row__name">Vaganski vrh</span><span class="marker marker--reached">Reached 08:35</span></span>
+            <span class="peak-row__elev">1757 m</span>
+          </li>
+          <li class="peak-row peak-row--reached">
+            <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span class="peak-row__main"><span class="peak-row__name">Sveto brdo</span><span class="marker marker--reached">Reached 09:20</span></span>
+            <span class="peak-row__elev">1753 m</span>
+          </li>
+          <li class="peak-row peak-row--started">
+            <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg></span>
+            <span class="peak-row__main"><span class="peak-row__name">Dinara</span><span class="marker marker--started">On the way</span></span>
+            <span class="peak-row__elev">1831 m</span>
+          </li>
+        </ul></div>
+        <a class="btn btn--primary" href="#in-progress">Detect</a>
+      </article>
+    </section>
+  </main>
+  <footer class="screen__footer">
+    <a class="btn btn--text btn--block" href="#all-expeditions">All expeditions<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+  </footer>
+</div>
+
+<div class="screen" data-state="in-progress-single">
+  <header class="topbar">
+    <div><h1 class="topbar__title">na_vrh</h1><div class="topbar__sub">Sat 19 Dec</div></div>
+  </header>
+  <main class="screen__body">
+    <section>
+      <article class="card">
+        <header class="card-head"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><h2 class="card-head__title">In progress</h2><span class="card-head__summary">Started 09:05</span></header>
+        <div class="card__heading"><h3 class="card__title">Vojak</h3><span class="peak-row__elev">1401 m</span></div>
+        <div class="elapsed"><span class="elapsed__value">0 h 48 min</span><span class="elapsed__label">Elapsed</span></div>
+        <span class="marker marker--started"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg>On the way</span>
+        <a class="btn btn--primary" href="#in-progress-single">Detect</a>
+      </article>
+    </section>
+  </main>
+  <footer class="screen__footer">
+    <a class="btn btn--text btn--block" href="#all-expeditions">All expeditions<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+  </footer>
+</div>
+
+<div class="screen" data-state="missed">
+  <header class="topbar">
+    <div><h1 class="topbar__title">na_vrh</h1><div class="topbar__sub">Sat 19 Dec</div></div>
+    <a class="icon-btn" href="#all-expeditions" aria-label="All expeditions"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <div class="cta-zone">
+      <a class="cta" href="#missed"><span class="cta__disc"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>New expedition</a>
+    </div>
+    <section class="bottom-section">
+      <div class="card card--flush">
+        <header class="card-head"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><h2 class="card-head__title">Coming up</h2><span class="card-head__summary">4 planned</span></header>
+        <ul>
+        <li class="list-row">
+          <span class="date-tile date-tile--warm"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <div class="list-row__main"><span class="list-row__name">Sljeme <span class="list-row__elev">1033 m</span></span><span class="list-row__sub list-row__sub--missed">Planned Sat 12 Dec</span></div>
+          <a class="btn btn--compact" href="#missed">Start</a>
+        </li>
+        <li class="list-row">
+          <span class="date-tile"><span class="date-tile__day">20</span><span class="date-tile__month">Dec</span></span>
+          <div class="list-row__main"><span class="list-row__name">Vojak <span class="list-row__elev">1401 m</span></span><span class="list-row__sub">Sunday</span></div>
+          <a class="btn btn--compact" href="#missed">Start</a>
+        </li>
+        <li class="list-row">
+          <span class="date-tile"><span class="date-tile__day">9</span><span class="date-tile__month">Jan</span></span>
+          <div class="list-row__main"><span class="list-row__name">Dinara <span class="list-row__elev">1831 m</span></span><span class="list-row__sub">Saturday</span></div>
+          <a class="btn btn--compact" href="#missed">Start</a>
+        </li>
+        </ul>
+      </div>
+      <a class="btn btn--text btn--block" href="#all-expeditions">All expeditions<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+    </section>
+  </main>
+</div>
+
+<div class="screen" data-state="many-peaks">
+  <header class="topbar">
+    <div><h1 class="topbar__title">na_vrh</h1><div class="topbar__sub">Sat 19 Dec</div></div>
+    <a class="icon-btn" href="#all-expeditions" aria-label="All expeditions"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <section>
+      <article class="card">
+        <header class="card-head"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></span><h2 class="card-head__title">Today</h2><span class="card-head__summary">6 peaks</span></header>
+        <div>
+          <h3 class="card__title">Velebit and Biokovo grand traverse</h3>
+          <p class="peaks-inline">Vaganski vrh · Sveto brdo · Sveti Juraj (Biokovo), eastern summit and 3 more</p>
+        </div>
+        <a class="btn btn--primary" href="#many-peaks">Start</a>
+      </article>
+    </section>
+    <div class="cta-zone">
+      <a class="cta" href="#many-peaks"><span class="cta__disc"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span>New expedition</a>
+    </div>
+    <section class="bottom-section">
+      <div class="card card--flush">
+        <header class="card-head"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><h2 class="card-head__title">Coming up</h2><span class="card-head__summary">1 planned</span></header>
+        <ul>
+        <li class="list-row">
+          <span class="date-tile"><span class="date-tile__day">20</span><span class="date-tile__month">Dec</span></span>
+          <div class="list-row__main"><span class="list-row__name">Sljeme <span class="list-row__elev">1033 m</span></span><span class="list-row__sub">Sunday</span></div>
+          <a class="btn btn--compact" href="#many-peaks">Start</a>
+        </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="screen" data-state="many-peaks-in-progress">
+  <header class="topbar">
+    <div><h1 class="topbar__title">na_vrh</h1><div class="topbar__sub">Sat 19 Dec</div></div>
+  </header>
+  <main class="screen__body">
+    <section>
+      <article class="card">
+        <header class="card-head"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><h2 class="card-head__title">In progress</h2><span class="card-head__summary">Started 07:12</span></header>
+        <h3 class="card__title">Velebit and Biokovo grand traverse</h3>
+        <div class="elapsed"><span class="elapsed__value">2 h 41 min</span><span class="elapsed__label">Elapsed</span></div>
+        <div class="segments"><div class="segments__bar" role="img" aria-label="2 of 6 reached"><span class="segments__seg segments__seg--done"></span><span class="segments__seg segments__seg--done"></span><span class="segments__seg"></span><span class="segments__seg"></span><span class="segments__seg"></span><span class="segments__seg"></span></div><span class="segments__label">2 of 6 reached</span></div>
+        <div class="panel"><ul class="peak-list">
+          <li class="peak-row peak-row--started">
+            <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg></span>
+            <span class="peak-row__main"><span class="peak-row__name">Veliki Zavižan</span><span class="marker marker--started">On the way</span></span>
+            <span class="peak-row__elev">1676 m</span>
+          </li>
+          <li class="peak-row peak-row--started">
+            <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg></span>
+            <span class="peak-row__main"><span class="peak-row__name">Sveti Juraj (Biokovo), eastern summit</span><span class="marker marker--started">On the way</span></span>
+            <span class="peak-row__elev">1762 m</span>
+          </li>
+          <li class="peak-row peak-row--started">
+            <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg></span>
+            <span class="peak-row__main"><span class="peak-row__name">Dinara</span><span class="marker marker--started">On the way</span></span>
+            <span class="peak-row__elev">1831 m</span>
+          </li>
+          <li><button class="btn btn--text peak-more" type="button">and 3 more (2 reached)<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></li>
+        </ul></div>
+        <a class="btn btn--primary" href="#many-peaks-in-progress">Detect</a>
+      </article>
+    </section>
+  </main>
+  <footer class="screen__footer">
+    <a class="btn btn--text btn--block" href="#all-expeditions">All expeditions<svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+  </footer>
+</div>
+
+<div class="screen" data-state="all-expeditions">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <a class="icon-btn" href="#today-planned" data-back aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <h1 class="topbar__title">All expeditions</h1>
+    </div>
+  </header>
+  <main class="screen__body">
+    <p class="note">Placeholder, not designed. A plain list of every expedition that is not completed.</p>
+    <div class="card card--flush"><ul>
+        <li class="list-row">
+          <span class="date-tile date-tile--muted"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+          <div class="list-row__main"><span class="list-row__name">Velebit traverse</span><span class="list-row__sub">Today</span></div>
+          <a class="btn btn--compact" href="#all-expeditions">Start</a>
+        </li>
+        <li class="list-row">
+          <span class="date-tile"><span class="date-tile__day">20</span><span class="date-tile__month">Dec</span></span>
+          <div class="list-row__main"><span class="list-row__name">Sljeme <span class="list-row__elev">1033 m</span></span><span class="list-row__sub">Sunday</span></div>
+          <a class="btn btn--compact" href="#all-expeditions">Start</a>
+        </li>
+        <li class="list-row">
+          <span class="date-tile"><span class="date-tile__day">9</span><span class="date-tile__month">Jan</span></span>
+          <div class="list-row__main"><span class="list-row__name">Dinara <span class="list-row__elev">1831 m</span></span><span class="list-row__sub">Saturday</span></div>
+          <a class="btn btn--compact" href="#all-expeditions">Start</a>
+        </li>
+        <li class="list-row">
+          <span class="date-tile date-tile--muted"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+          <div class="list-row__main"><span class="list-row__name">Vojak <span class="list-row__elev">1401 m</span></span><span class="list-row__sub">No date</span></div>
+          <a class="btn btn--compact" href="#all-expeditions">Start</a>
+        </li>
+    </ul></div>
+  </main>
+  <footer class="screen__footer">
+    <a class="btn btn--secondary" href="#all-expeditions"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New expedition</a>
+  </footer>
+</div>
+
+<script>
+  // Show the screen named in the URL hash (home-v1.html#in-progress).
+  // The all-expeditions placeholder's back arrow returns to the previous state.
+  var DEFAULT_STATE = "today-planned";
+  var lastHome = DEFAULT_STATE;
+  function show() {
+    var state = location.hash.slice(1) || DEFAULT_STATE;
+    if (state !== "all-expeditions") lastHome = state;
+    document.querySelectorAll("[data-state]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-state") !== state;
+    });
+    document.querySelectorAll("[data-back]").forEach(function (a) { a.setAttribute("href", "#" + lastHome); });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>
