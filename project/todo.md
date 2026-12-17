@@ -7,6 +7,7 @@ Items that are not scheduled into an epic yet. Moved here from [SPEC.md](./SPEC.
 - [ ] **Decide designs.**
   - [ ] Decide the screens of the app (which screens exist and how they connect).
   - [ ] Design those screens as HTML mockups in `project/design/`, iterating until happy. Same approach as the budget_always design showcase: one folder per screen type, numbered iterations, and an `index.html` showcase that previews them at phone width.
+  - Progress and the plan: see [project/design/screens.md](./design/screens.md). Home and New expedition are defined. The user is researching references, and design tickets for those two screens come next.
 
 ## Later
 

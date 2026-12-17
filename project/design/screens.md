@@ -4,6 +4,25 @@ Status: in progress. Two screens are defined so far (Home, New expedition). We d
 
 This file describes what each screen shows and how it behaves. Product behavior and the data model live in [../SPEC.md](../SPEC.md), which stays the source of truth. A decision here that changes behavior or data is listed under "Spec changes these decisions imply" and applied to SPEC.md.
 
+## How the design work runs
+
+The agreed plan: the user researches design first, then design tickets are written, and a separate session builds the mockups for each ticket.
+
+1. **Research (the user).** Look at design references and decide what fits. Bring back:
+   - References (screenshots or links), each with a line on what is liked or disliked. Two or three dislikes help as much as the likes.
+   - A direction in a sentence or two (for example calm and minimal, or bold and outdoorsy).
+   - Answers to: the app's language, light only or light and dark themes, and whether the top level is a bottom bar.
+
+   Design needs specific to this app: it is used outdoors (glare, cold hands, maybe gloves), so large tap targets, high contrast and very little reading. The main action is one thumb tap. Battery matters, which is one reason for a dark theme.
+2. **Tickets (Claude).** After the research, write design tickets for the two defined screens, Home and New expedition. Proposed, not yet confirmed: a small first ticket, **design foundations**. It holds the shared colors, type and spacing in one stylesheet, a basic set of components (the big primary button, a card, a date-chip row, a list row), and the `index.html` showcase shell. Then both screens share one style, and two sessions do not collide on the showcase. If it is skipped, the first screen ticket includes the foundations and the screens run one after the other.
+3. **Mockups (a separate session per ticket).** Each session produces HTML under `project/design/`. The layout follows the budget_always showcase: one folder per screen, numbered iterations (`home-v1.html`, `home-v2.html`), and an `index.html` that previews them at phone width. The session also reports which states it drew and which questions it could not answer.
+4. **Review.** The HTML is checked against the spec and the decisions in this file (states, wording, vocabulary, behavior). How it looks is the user's judgment. Iterations continue until the user is happy.
+5. **Next screens.** Only after the first two are done: plan the next screens one piece at a time, as for Home and New expedition, with the same flow and fresh sessions.
+
+**Rules for design sessions** (also in `CLAUDE.md`): no atomic development, no one-file-per-commit rule and no tests. A feature branch per ticket still applies. Mockups use realistic sample data, which is mock only. A design session does not decide product behavior. If the spec or this file is silent, it lists an open question.
+
+**Where we are:** Home and New expedition are defined. We are waiting on the user's research and answers (language, themes, navigation). No design tickets exist yet.
+
 ## Principles
 
 - **Easy to use, little thinking.** The user plans at home, and at the trailhead they press one button.
