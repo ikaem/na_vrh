@@ -13,7 +13,7 @@ Items that are not scheduled into an epic yet. Moved here from [SPEC.md](./SPEC.
 
 - [ ] Statistics on the history screen (totals, unique peaks, highest peak).
 - [ ] Pause button for timed routes, to separate moving time from total time.
-- [ ] Notifications, e.g. a reminder for a route started many hours ago.
+- [ ] Notifications, e.g. a reminder for a route started many hours ago. Not wanted for the "not reached" reminder: the app must not be annoying, so that reminder is a quiet line inside the app. System notifications only if a clear need appears.
 - [ ] Showing the start location (stored in v1, display is not designed yet).
 - [ ] Photo captions.
 - [ ] Handling EXIF location data in exported or shared photos (strip or warn), once sharing exists.

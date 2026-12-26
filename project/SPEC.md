@@ -1,4 +1,4 @@
-# na_vrh - Spec (draft v0.5)
+# na_vrh - Spec (draft v0.6)
 
 A simple mobile app: the user plans a mountain trip, optionally presses Start at the trailhead, and on the summit taps a button. The app reads GPS and tells them whether they reached that peak. Photos can be attached along the way, and a history screen shows everything they have climbed.
 
@@ -31,7 +31,9 @@ Screens and interaction decisions are in [design/screens.md](./design/screens.md
 
 - **Expedition:** a trip. It holds photos and one or more routes, and has an optional planned date.
 - **Route:** one target to reach. In v1 a route targets a single peak. It has its own Start, Detect, tolerance, duration and photos.
-- **All expeditions:** a screen listing every expedition that is not completed, opened from Home. It is not History.
+- **Active expedition:** planned (nothing started yet) or in progress.
+- **Ended expedition:** an expedition that is over. It is **completed** (every route reached) or **partly completed** (it ended with at least one route not reached).
+- **All expeditions:** a screen listing every active expedition, opened from Home. Ended expeditions are in History (section 7).
 
 Creating an expedition picks one or more peaks and creates a route for each. A ridge traverse is one expedition with several routes.
 
@@ -42,16 +44,16 @@ Creating an expedition picks one or more peaks and creates a route for each. A r
 1. **Plan:** from Home, the user chooses **New expedition**. On one screen they pick one or more peaks from the peak list (section 5), optionally set a planned date (a calendar day; the default is no date), and can edit the suggested name (see "Default name" below). Creating it makes an expedition with one route per peak, and returns to Home. Can be done at home.
 2. **Add more peaks (optional):** later, the user adds another peak to the same expedition (**Add peak**).
 3. **Photos (any time):** photos can be added to the expedition or to one of its routes from the moment it is planned, even before any top is reached (see section 9).
-4. **Start (optional):** at the trailhead, the user presses **Start** on the expedition. This starts all its routes together, with the same start time and the same GPS fix (see 6A). Start never depends on the planned date.
-5. **Detect:** on the summit, user taps "Detect" next to a route.
+4. **Start (optional):** at the trailhead, the user presses **Start** on the expedition. A confirmation opens first, so it never starts by accident. Once confirmed, it starts all the expedition's routes together, with the same start time and the same GPS fix (see 6A). Start never depends on the planned date. If another expedition is in progress, the same confirmation says that it will end (see 6A).
+5. **Detect:** on the summit, the user taps **Detect** on the expedition. A confirmation opens first. It is also the "getting ready" screen: it tells the user to stand still for about 10 seconds.
 6. **Collect:** app waits for a good GPS fix, then collects readings (see 6).
-7. **Resolve:** app computes a position and compares it with that route's peak, using the tolerance.
+7. **Resolve:** the app computes a position and compares it with the expedition's unreached peaks, using the tolerance (see 6.4).
 8. **Result:**
-   - Within tolerance: route is marked completed, logged with the date (and duration, if it was started).
-   - Outside tolerance: "You are N m away from <peak>", route is not completed. A started route keeps running.
+   - A peak is within tolerance: the app shows which one, and the user confirms. Only then is the route marked completed, logged with the date (and duration, if it was started). A small "Not correct" option lets the user choose another peak. That flow is future work.
+   - No peak is within tolerance: "You are N m away from <nearest peak>", nothing is completed, and the expedition keeps running.
 9. Repeat climbs of the same peak are new expeditions on different dates.
 
-Because detection targets a single planned peak, most peak-matching ambiguity (nearby tops, duplicate names, ridge summits) does not arise.
+Detection only compares against the unreached peaks of the expedition in progress, a handful of known peaks, so most peak-matching ambiguity (nearby tops, duplicate names, ridge summits) does not arise.
 
 Several routes can be started at the same time, including in v1. Starting an expedition starts all its routes at once (see 6A).
 
@@ -66,8 +68,10 @@ Several routes can be started at the same time, including in v1. Starting an exp
   - **Today:** a card for the expedition scheduled for today, with one big Start button.
   - **New expedition:** a big round button in the middle of the screen.
   - **Coming up:** the other planned expeditions, soonest first, then the unscheduled ones, as compact rows (name, date, Start). A trip whose date has passed stays here, marked "Planned <date>". Nothing is hidden or deleted automatically, and every row keeps its Start button. At most 3 rows are shown (2 when there is a Today card), then an **All expeditions** link.
-- **Focus mode (an expedition is in progress):** Home shows only that expedition: its name, the elapsed time, its peaks (reached with the time, or on the way) and one big Detect button. A quiet All expeditions link sits at the bottom. New expedition is not on Home in this mode. It is on the All expeditions screen.
-- **Completed expeditions are not on Home.** They are found in History (section 7).
+  - **Not reached reminder:** when an expedition has ended with peaks not reached, a quiet line (for example "2 peaks not reached") shows here (see 6A).
+- **Focus mode (an expedition is in progress):** Home shows only that expedition: its name, the elapsed time, its peaks (reached with the time, or on the way) and one big Detect button. A quiet All expeditions link sits at the bottom, and a quiet **End expedition** action ends the expedition (see 6A). New expedition is not on Home in this mode. It is on the All expeditions screen, and starting another expedition from there ends this one after a confirmation. The not reached reminder is not shown in this mode.
+- **Ended expeditions are not on Home.** Completed and partly completed expeditions are found in History (section 7).
+- Tapping a card or a row opens the expedition screen. Buttons such as Start and Detect act in place and do not navigate.
 
 ---
 
@@ -119,8 +123,11 @@ Several routes can be started at the same time, including in v1. Starting an exp
 - Raw readings are always stored, so both methods can be run on the same check-ins and compared, including on old data. The final choice is deferred until tested.
 
 **6.4 Matching**
-- Compute distance from the estimated position to the route's peak using the haversine formula (never raw lat/lon subtraction).
-- Reached if distance <= tolerance.
+- Compute the distance from the estimated position to each unreached peak of the expedition in progress, using the haversine formula (never raw lat/lon subtraction).
+- The nearest unreached peak is the candidate. It is reached if its distance <= tolerance. If no peak is within tolerance, the result reports the distance to the nearest one.
+- The readings of an attempt are stored against the candidate's route, including a failed attempt, because readings belong to a route.
+- Detect never completes a route by itself: the user confirms the found peak first.
+- Two peaks closer together than the tolerance are the case where the nearest could be the wrong one. It is rare, and the user's confirmation is the safeguard.
 
 **6.5 Tolerance**
 - User-configurable, with a sensible default (e.g. 50 m).
@@ -138,13 +145,23 @@ Several routes can be started at the same time, including in v1. Starting an exp
 - A route has a state: `planned` -> `started` -> `completed`.
 - Pressing **Start** on an expedition starts all its planned routes together: every one of them gets the same `started_at` (UTC) and the same GPS fix (`start_lat`, `start_lon`, `start_accuracy`). The start location is stored for later; how it is displayed is a later problem.
 - `started_at` is written to the database immediately, never held only in memory, so an app kill or phone restart does not lose it.
-- Several routes can be in the `started` state at once.
+- Several routes can be in the `started` state at once: the routes of the one expedition in progress.
 - **Duration** = time of successful detection minus `started_at`. It is total elapsed time, ascent only. It includes breaks, and the UI should say so. Descent is not tracked. There is no separate expedition timer in v1. Because all routes of an expedition share one `started_at`, each peak's duration is the time since the expedition started, so a later peak shows the total time to reach it. The time between two peaks can be calculated later from the stored times.
 - A failed Detect (outside tolerance) does not stop the timer.
-- A started route that never reaches the summit stays in the list, marked "awaiting summit". No automatic abandon rule. The user can remove it like any planned route.
+- A started route that has not been reached is "awaiting summit" while its expedition is in progress. The user can still remove it like any planned route. When the expedition ends, it becomes "not reached" (see below).
 - Pressed Start too early or too late: `started_at` can be edited afterwards.
 - Forgot to press Start: the route is still valid, with no duration. It can be set by editing afterwards.
 - Durations can exceed 24 hours (hut overnight), so display days and hours when needed.
+
+**One expedition in progress at a time.** Starting another expedition opens a confirmation that says the current one will end (for example "Velebit traverse ends with 1 peak not reached"). The user can cancel. If confirmed, the current expedition ends and the new one starts.
+
+**Ending an expedition.** An expedition ends in three ways: automatically when every route is completed; when another expedition is started (after the confirmation above); or with an **End expedition** action, a quiet action in focus mode. The end time is stored (`closed_at`, section 10). An ended expedition is completed (every route reached) or partly completed (at least one route not reached).
+
+**Not reached** is derived: it is a route that is not completed in an ended expedition. It is not a route state. The expedition keeps the peak in its record, marked as not reached.
+
+**Mark as reached (manual).** The user can open an ended expedition, from History or from the reminder, and mark a not reached peak as reached. The route becomes completed with source `manual`, no GPS data, a time the user enters, and a manual badge. It never counts toward rankings. When every route is completed, the expedition becomes completed.
+
+**Not reached reminder.** When an expedition has ended with not reached peaks, Home (normal mode) shows a quiet line inside the app, for example "2 peaks not reached", which opens the expedition or expeditions concerned. There is no system notification: the app must not be annoying. The line goes away when the user dismisses it for that expedition ("Leave as not reached", stored as `reminder_dismissed_at`), when every peak of it has been marked reached, or N days after the expedition ended (default **7 days**, a proposal to tune). In focus mode the line is not shown, so nothing competes with the expedition in progress.
 
 ---
 
@@ -164,7 +181,7 @@ A list of logged routes (completed ascents).
 
 **Empty state:** a first-time user sees a friendly message pointing to "plan a climb".
 
-Routes awaiting summit (started, not yet detected) appear on Home under their expedition (section 3), marked as such. Completed expeditions are found in History, not on Home.
+Routes awaiting summit (started, not yet detected) appear on Home under their expedition (section 3), marked as such. **Ended expeditions are found here, not on Home:** completed ones, and partly completed ones with their not reached peaks marked. Opening a partly completed expedition lets the user mark a not reached peak as reached (section 6A).
 
 ---
 
@@ -204,9 +221,11 @@ Version the schema from day one, with migrations.
 - cover_photo_id (nullable)
 - notes (optional)
 - planned_date (nullable; a calendar date chosen by the user, stored as a plain date and not as a UTC instant, so "today" means the user's local day)
+- closed_at (nullable; a UTC instant, set when the expedition ends, see 6A)
+- reminder_dismissed_at (nullable; a UTC instant, set when the user dismisses the not reached reminder for this expedition)
 - created_at
 
-`planned_date` is not in schema version 1. It is added through a real version 2 migration, on purpose, to exercise the migration workflow from ticket 1.10, and not by re-recording version 1. Any other schema change decided before then goes into the same migration.
+`planned_date`, `closed_at` and `reminder_dismissed_at` are not in schema version 1. They are added through a real version 2 migration, on purpose, to exercise the migration workflow from ticket 1.10, and not by re-recording version 1. Any other schema change decided before then goes into the same migration.
 
 **route** (replaces the earlier separate planned and logged climb tables; one record through its whole lifecycle)
 - id (client-generated UUID, for future idempotent sync)
@@ -339,9 +358,12 @@ Rules for the pipeline and the job:
    - Import: is restore from the same zip required in v1?
    - Cadence: manual only, or a periodic reminder to export?
    - Photos: included by default, given they may be most of the file size?
-6. **Ending an expedition.** Options: derived only (it leaves Home when every route is completed); an explicit End expedition button; or both (automatic when all are done, plus End when some are unfinished). If it needs a stored `closedAt`, it goes into the same version 2 migration as `planned_date`.
+6. **Ending an expedition.** Decided, see section 6A: automatic when every route is completed, when another expedition is started (after a confirmation), or with a quiet End expedition action in focus mode. It stores `closed_at` in the version 2 migration.
 7. **Language of the app.** The peak names are Croatian. Is the app's own text English, Croatian, or both? This decides wording such as "and 2 more".
 8. **A peak added to an expedition that is already in progress:** does its route start immediately, with the expedition's start time and fix, or stay planned until the user starts it?
-9. **Navigation structure, a dark theme, and what a Home card opens:** decided in the design work, see [design/screens.md](./design/screens.md). The visual style (light, muted, flat) is decided for Home, in ticket 2.1.
-10. **Several expeditions in progress at once.** Focus mode shows one. Can more than one be running, and can another be started while one is running (from All expeditions)?
-11. **Which peak Detect targets** in a multi-peak expedition: the next peak in the order added, or the nearest unreached peak by GPS (which fits "order of peaks does not matter").
+9. **Navigation structure and a dark theme:** decided in the design work, see [design/screens.md](./design/screens.md). The visual style (light, muted, flat) is decided in ticket 2.1, and tapping a card opens the expedition screen.
+10. **Several expeditions in progress at once.** Decided: only one at a time (section 6A). Starting another ends the current one after a confirmation.
+11. **Which peak Detect targets** in a multi-peak expedition. Decided: the nearest unreached peak, confirmed by the user (sections 3 and 6.4). A "Not correct" option to choose another peak is future work.
+12. **How long the not reached reminder stays:** the default is 7 days after the expedition ended, a proposal. Is 7 right?
+13. **Marking a not reached peak as reached by hand:** which time does the form offer by default (the expedition's start, or now), and is the duration left empty or calculated from the entered time?
+14. **"Not correct" after a peak is found:** the flow to choose another peak is future work.

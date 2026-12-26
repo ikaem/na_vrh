@@ -21,7 +21,7 @@ The agreed plan: the user researches design first, then design tickets are writt
 
 **Rules for design sessions** (also in `CLAUDE.md`): no atomic development, no one-file-per-commit rule and no tests. A feature branch per ticket still applies. Mockups use realistic sample data, which is mock only. A design session does not decide product behavior. If the spec or this file is silent, it lists an open question.
 
-**Where we are:** Home and New expedition are defined. Ticket 2.1 (Home mockup and the shared design foundations) is done: `project/design/home/home-v4.html` is the approved look, with the shared `shared/tokens.css` and `shared/components.css`. Ticket 2.2 (New expedition mockup) is done: `project/design/new-expedition/new-expedition-v1.html` is approved, and added the form components (text field, date chips, search field, selectable peak row, action bar) to `shared/components.css`. Still open: the app's language, a dark theme, and the navigation structure.
+**Where we are:** Home and New expedition are defined. Ticket 2.1 (Home mockup and the shared design foundations) is done: `project/design/home/home-v4.html` is the approved look, with the shared `shared/tokens.css` and `shared/components.css`. Ticket 2.2 (New expedition mockup) is done: `project/design/new-expedition/new-expedition-v1.html` is approved, and added the form components (text field, date chips, search field, selectable peak row, action bar) to `shared/components.css`. The cross-cutting behavior (one expedition at a time, how expeditions end, which peak Detect checks, confirmations, the not reached reminder) is decided and recorded below and in SPEC.md draft v0.6. The Home mockup (`home-v4`) predates those decisions (see "Mockup follow-ups"). Still open: the app's language, a dark theme, and the navigation structure.
 
 ## Principles
 
@@ -29,6 +29,8 @@ The agreed plan: the user researches design first, then design tickets are writt
 - **Start never depends on the date.** A date can help Home decide what to show first, but every planned expedition can be started with one tap whatever its date is.
 - **Order of peaks does not matter.** An expedition's routes show in the order they were added. Later, the app can sort by when each was reached.
 - **Dates the user picks are calendar days,** not UTC instants. "Today" means the user's local day.
+- **Confirm before anything that starts something.** Start and Detect always open a confirmation first, so nothing begins by accident. Buttons are big and Cancel is as easy to hit as Confirm.
+- **The app must not be annoying.** No system notifications. A reminder is a quiet line inside the app.
 
 ## Button vocabulary
 
@@ -36,9 +38,11 @@ The agreed plan: the user researches design first, then design tickets are writt
 |---|---|
 | **New expedition** | Create an expedition (the user picks its peaks) |
 | **Add peak** | Plan another peak within an expedition |
-| **Start** | Begin an expedition at the trailhead. It starts all its routes together |
-| **Detect** | Check that the user is at a peak's summit |
-| **End expedition** | Close an expedition. Not decided yet (see open questions) |
+| **Start** | Begin an expedition at the trailhead (after a confirmation). It starts all its routes together |
+| **Detect** | Check that the user is at a peak's summit (after a confirmation). It checks the expedition's unreached peaks |
+| **End expedition** | Close an expedition. A quiet action in focus mode. It also happens automatically (see "Cross-cutting decisions") |
+| **Mark as reached** | On a not reached peak of an ended expedition: record it as reached by hand |
+| **Leave as not reached** | Dismiss the not reached reminder for one expedition |
 
 ## Screen inventory
 
@@ -46,11 +50,11 @@ The agreed plan: the user researches design first, then design tickets are writt
 |---|---|---|
 | 1 | Home: now and next | Defined and drawn (`home-v4`) |
 | 2 | New expedition (includes the peak picker) | Defined and drawn (`new-expedition-v1`) |
-| 3 | Expedition detail | Not started |
-| 4 | Route (climb) detail: planned, started, completed | Not started |
-| 5 | Start at the trailhead, and the in-progress view | Not started (next) |
-| 6 | Detect: getting ready (location permission, finding a fix, hold still) | Not started |
-| 7 | Detect: result (reached, not reached, no fix) | Not started |
+| 3 | Expedition screen: what a card or row opens. It adapts to one peak (a plain climb) or several | Not started |
+| 4 | Route (peak) screen, opened from a peak row of a multi-peak expedition: planned, started, completed, not reached | Not started |
+| 5 | Start: the confirmation (with the "ends the current expedition" warning) | Not started |
+| 6 | Detect: the confirmation, which is also the "getting ready" screen (stand still about 10 seconds), plus location permission and finding a fix | Not started |
+| 7 | Detect: the result (a peak found and confirmed with a small "Not correct", nothing within tolerance, no fix) | Not started |
 | 8 | History: all expeditions and ascents, with search | Not started |
 | 9 | Add a past climb (manual entry) | Not started |
 | 10 | Edit forms (expedition, climb) | Not started |
@@ -59,7 +63,8 @@ The agreed plan: the user researches design first, then design tickets are writt
 | 13 | Settings | Not started |
 | 14 | Export and import | Not started |
 | 15 | Navigation structure | Not decided |
-| 15a | All expeditions: every expedition that is not completed (opened from Home) | Placeholder drawn only, not designed |
+| 15a | All expeditions: every active expedition, planned or in progress (opened from Home) | Placeholder drawn only, not designed |
+| 15b | Not reached: the ended expeditions behind the reminder line, with Mark as reached and Leave as not reached | Not started |
 | 16 | Confirmation dialogs | Not started |
 | 17 | Empty, error and loading states | Not started |
 | 18 | App icon and splash screen | Not started |
@@ -76,9 +81,12 @@ Not in the spec, and not planned unless asked for: a peak detail screen, onboard
    - **Today** (if any): a card for the expedition scheduled for today, with one big **Start** button. It shows the name and the peaks as one line of text.
    - **New expedition:** a big round button in the middle of the screen, always visible in this mode.
    - **Coming up** (at the bottom of the screen): other planned expeditions, soonest first, then the unscheduled ones. Each is a compact row with just the **name, the date and a Start button**. A trip whose date has passed stays here, marked "planned for <date>". Nothing is hidden or deleted automatically, and every row keeps its Start button. At most 3 rows are shown (2 when a Today card is shown), then an "All expeditions" link.
-2. **Focus mode (an expedition is in progress):** Home shows only that expedition: its name, the elapsed time, its peaks (reached with the time, or on the way), and one big **Detect** button. Nothing else competes with it. A quiet "All expeditions" link at the bottom, and no New expedition button (it lives on All expeditions).
+   - **Not reached reminder:** one quiet line, for example "2 peaks not reached", when an expedition has ended with peaks not reached. It opens the expedition or expeditions concerned (screen 15b).
+2. **Focus mode (an expedition is in progress):** Home shows only that expedition: its name, the elapsed time, its peaks (reached with the time, or on the way), and one big **Detect** button. Nothing else competes with it, so the reminder line is not shown here. A quiet "All expeditions" link at the bottom, a quiet **End expedition** action, and no New expedition button (it lives on All expeditions).
 
-**All expeditions** (a separate screen, opened from the top-right icon and from the links above): a plain list of every expedition that is not completed, with New expedition at the bottom. Not designed yet. It is not History.
+**Taps:** Start and Detect open a confirmation and act in place. Tapping a card or a row opens the expedition screen (screen 3).
+
+**All expeditions** (a separate screen, opened from the top-right icon and from the links above): a plain list of every active expedition (planned or in progress), with New expedition at the bottom. Starting another expedition from here, while one is in progress, ends the current one after a confirmation. Not designed yet. It is not History: ended expeditions are there.
 
 **Cards and rows**
 - A single-peak expedition shows just the peak (name, elevation), like a plain climb.
@@ -86,7 +94,7 @@ Not in the spec, and not planned unless asked for: a peak detail screen, onboard
 - An in-progress expedition shows the elapsed time, a progress bar with one segment per peak, and a Detect button.
 - Many peaks: a planned card shows the first 3 names and "and N more". An in-progress card shows unreached peaks first, at most 3 rows, then "and N more (M reached)".
 
-**Not on Home:** completed expeditions.
+**Not on Home:** ended expeditions (completed or partly completed). They are in History.
 
 **Empty state (nothing planned or in progress):** a short message and the New expedition button.
 
@@ -116,7 +124,7 @@ Normal mode                            Focus mode
 
 **Visual direction (decided in ticket 2.1):** light, muted and flat. A soft warm-white canvas, white cards with a hairline border, a muted sage accent, and a soft terracotta for "on the way" and missed trips. No gradients or glows. Large tap targets (48 px or more) and text contrast of at least 4.5:1. A dark theme was drawn once (`home-v3`, kept in `home/`) and is not chosen. The tokens are variables, so a dark theme can be added later.
 
-**Not decided:** what tapping a card opens (probably the expedition detail, screen 3), how an expedition is ended, which peak Detect targets, and whether more than one expedition can be in progress (see open questions).
+**Decided since the mockup was drawn:** see "Cross-cutting decisions" and "Mockup follow-ups" below.
 
 ## 2. New expedition
 
@@ -158,6 +166,29 @@ Normal mode                            Focus mode
 - No regional names (such as "Velebit traverse"): the peak data has no mountain range. The user can type one.
 - This is a small pure function from a list of peak names to a name, so it gets unit tests first when implemented.
 
+## Cross-cutting decisions
+
+Behavior shared by several screens. The spec has the full text: SPEC.md sections 3, 6.4 and 6A.
+
+1. **One expedition in progress at a time.** Starting another opens one confirmation that says the current one will end, for example "Velebit traverse ends with 1 peak not reached". The user can cancel. If confirmed, the current expedition ends and the new one starts.
+2. **An expedition ends in three ways:** automatically when every peak is reached; when another expedition is started (after the confirmation); or with a quiet **End expedition** action in focus mode. A peak not reached in an ended expedition is simply marked **not reached**. There is no new peak state.
+3. **Mark as reached.** The user can open an ended expedition (from History, or from the reminder line) and mark a not reached peak as reached by hand. It is recorded as manual, with a time the user enters, and never counts toward rankings.
+4. **The not reached reminder** is a quiet line inside the app, on Home in normal mode only. No system notification, because the app must not be annoying. It goes away when the user dismisses it for that expedition ("Leave as not reached"), when every peak has been marked reached, or after N days (default 7).
+5. **Active and ended.** Home and All expeditions show active expeditions (planned or in progress). History shows ended ones, completed or partly completed.
+6. **Detect checks the nearest unreached peak** of the expedition in progress. The user confirms the peak found. A small "Not correct" option lets them choose another peak (future work, not drawn yet).
+7. **Start and Detect ask first.** The Detect confirmation is also the "getting ready" screen, telling the user to stand still for about 10 seconds.
+8. **Taps:** Start and Detect act in place. Tapping a card or a row opens the expedition screen, which adapts to one peak (a plain climb) or several. A peak row in a multi-peak expedition opens that peak's own screen.
+
+## Mockup follow-ups
+
+The Home mockup (`home-v4`) was drawn before the decisions above. A later design ticket needs to add:
+- the **Start** and **Detect** confirmations (screens 5 and 6), including the "ends the current expedition" warning in the Start confirmation;
+- the quiet **End expedition** action in focus mode;
+- the **not reached reminder line** in normal mode, and a state that shows it;
+- the **Not reached** screen the line opens (screen 15b).
+
+The New expedition mockup is not affected.
+
 ## Spec changes these decisions imply
 
 Applied to [../SPEC.md](../SPEC.md) (draft v0.4):
@@ -171,19 +202,26 @@ Applied to [../SPEC.md](../SPEC.md) (draft v0.4):
 
 Applied to [../SPEC.md](../SPEC.md) (draft v0.5), decided in the Home mockup. The parts still open are listed as questions 10 and 11 in SPEC.md section 15 and in the open questions below:
 8. **Section 3 (Home):** Home has two modes. In normal mode it shows Today, a centered New expedition button and a short Coming up list (name, date, Start, at most 3 rows) with an All expeditions link. In focus mode, when an expedition is in progress, it shows only that expedition. This replaces "Today first, then Coming up" and "New expedition is always shown".
-9. **New screen:** All expeditions, a list of every expedition that is not completed.
+9. **New screen:** All expeditions, a list of every active expedition (planned or in progress).
+
+Applied to [../SPEC.md](../SPEC.md) (draft v0.6), the cross-cutting decisions:
+10. **Section 2:** the terms active expedition, ended expedition (completed or partly completed), and All expeditions as the active ones.
+11. **Section 3:** Start and Detect open a confirmation. Detect compares with the unreached peaks and the user confirms the peak found. Home gets the not reached reminder line, a quiet End expedition action in focus mode, and ended expeditions are not on Home. Tapping a card opens the expedition screen.
+12. **Section 6.4:** matching against the expedition's unreached peaks, the nearest is the candidate, readings of a failed attempt attach to the candidate's route, and the user confirms.
+13. **Section 6A:** one expedition in progress at a time, the three ways to end, "not reached" as a derived status, Mark as reached (manual), and the not reached reminder with its dismissal and 7 day default.
+14. **Section 7:** ended expeditions, including partly completed ones, are in History.
+15. **Section 10:** the expedition gets `closed_at` and `reminder_dismissed_at`, added in the same version 2 migration as `planned_date`.
 
 ## Open questions
 
-- **Ending an expedition.** Options: derived only (it leaves Home when every route is completed); an explicit End expedition button; or both (automatic when all are done, plus End when some are unfinished). Parked. If it needs a stored `closedAt`, it goes into the same version 2 migration.
 - **Language of the app.** The peak names are Croatian. Is the app's own text English, Croatian, or both? This decides wording such as "and 2 more" or "i još 2".
 - **Navigation structure.** A bottom bar (for example Home, History, Settings) or something else.
 - **Visual style:** light, muted and flat is drawn and approved for Home (see Home above). Whether the app also gets a dark theme is still open.
-- **Whether a single-route expedition opens the route detail directly,** skipping the expedition detail.
+- **How long the not reached reminder stays:** 7 days is a proposal. Is it right?
+- **Marking a peak as reached by hand:** which time does the form offer by default, and is the duration left empty or calculated?
+- **"Not correct" after a peak is found:** choosing another peak is future work.
 - **A peak added to an expedition that is already in progress.** Start starts all routes together, so a route added later has no start. Does it start immediately, with the expedition's start time and fix, or stay planned until the user starts it? (Also recorded as open question 8 in SPEC.md.)
-- **Several expeditions in progress at once.** Focus mode shows one. Can more than one be running, and can another be started while one runs (from All expeditions)?
-- **Which peak Detect targets** in a multi-peak expedition: the next peak in the order added, or the nearest unreached peak by GPS (which fits "order of peaks does not matter").
-- **New expedition in focus mode.** Now it is only on All expeditions. Should a small "+" stay in the top bar?
+- **New expedition in focus mode.** Now it is only on All expeditions, and starting another ends the current one after a confirmation. Should a small "+" stay in the top bar?
 - **What "and N more" does:** expand in place, or open the expedition.
 - **Elapsed time format:** hours and minutes (drawn), or with seconds.
 - **Wording of a started, unreached peak.** The mockup says "On the way".
