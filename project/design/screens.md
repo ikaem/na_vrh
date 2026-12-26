@@ -1,6 +1,6 @@
 # na_vrh - Screens (design spec)
 
-Status: in progress. Four screens are defined so far (Home, New expedition, Detect, Expedition). The first two are drawn (Detect is ticket 2.3 and Expedition is ticket 2.4): Home (`home-v4`, ticket 2.1) and New expedition (`new-expedition-v1`, ticket 2.2), each approved. We decide piece by piece, record the decision here, and draw the HTML mockups later in this folder (one folder per screen, numbered iterations, and an `index.html` showcase at phone width). No tickets are written for the design work yet.
+Status: in progress. Five screens are defined so far (Home, New expedition, Detect, Expedition, All expeditions). The first two are drawn (Detect is ticket 2.3, Expedition is ticket 2.4, and All expeditions is ticket 2.5): Home (`home-v4`, ticket 2.1) and New expedition (`new-expedition-v1`, ticket 2.2), each approved. We decide piece by piece, record the decision here, and draw the HTML mockups later in this folder (one folder per screen, numbered iterations, and an `index.html` showcase at phone width). No tickets are written for the design work yet.
 
 This file describes what each screen shows and how it behaves. Product behavior and the data model live in [../SPEC.md](../SPEC.md), which stays the source of truth. A decision here that changes behavior or data is listed under "Spec changes these decisions imply" and applied to SPEC.md.
 
@@ -52,7 +52,7 @@ The agreed plan: the user researches design first, then design tickets are writt
 | 2 | New expedition (includes the peak picker) | Defined and drawn (`new-expedition-v1`) |
 | 3 | Expedition screen: what a card or row opens. It adapts to one peak (a plain climb) or several, and to the expedition's status | Defined, ticket 2.4 |
 | 4 | Route (peak) screen, opened from a peak row of a multi-peak expedition: planned, started, completed, not reached | Not started |
-| 5 | Start: the confirmation sheet (with the "ends the current expedition" warning). Part of the Home follow-ups | Not started |
+| 5 | Start: the confirmation sheet, in two variants (plain, and with the "ends the current expedition" warning). Drawn with All expeditions | Defined, ticket 2.5 |
 | 6 | Detect: one screen that steps through states: confirmation, location permission, finding a fix, collecting ("stand still about 10 seconds") | Defined, ticket 2.3 |
 | 7 | Detect: the result states on the same screen (a peak found and confirmed with a small "Not correct", reached, nothing within tolerance, no fix) | Defined, ticket 2.3 |
 | 8 | History: all expeditions and ascents, with search | Not started |
@@ -63,7 +63,7 @@ The agreed plan: the user researches design first, then design tickets are writt
 | 13 | Settings | Not started |
 | 14 | Export and import | Not started |
 | 15 | Navigation structure | Not decided |
-| 15a | All expeditions: every active expedition, planned or in progress (opened from Home) | Placeholder drawn only, not designed |
+| 15a | All expeditions: every active expedition, planned or in progress (opened from Home) | Defined, ticket 2.5 |
 | 15b | Not reached: the ended expeditions behind the reminder line, with Mark as reached and Leave as not reached | Not started |
 | 16 | Confirmation dialogs | Not started |
 | 17 | Empty, error and loading states | Not started |
@@ -80,13 +80,13 @@ Not in the spec, and not planned unless asked for: a peak detail screen, onboard
 1. **Normal mode (nothing in progress):**
    - **Today** (if any): a card for the expedition scheduled for today, with one big **Start** button. It shows the name and the peaks as one line of text.
    - **New expedition:** a big round button in the middle of the screen, always visible in this mode.
-   - **Coming up** (at the bottom of the screen): other planned expeditions, soonest first, then the unscheduled ones. Each is a compact row with just the **name, the date and a Start button**. A trip whose date has passed stays here, marked "planned for <date>". Nothing is hidden or deleted automatically, and every row keeps its Start button. At most 3 rows are shown (2 when a Today card is shown), then an "All expeditions" link.
+   - **Coming up** (at the bottom of the screen): other planned expeditions, soonest first, then the unscheduled ones, then the trips whose date has passed. Each is a compact row with just the **name, the date and a Start button**. A trip whose date has passed stays here, at the end of the list, marked "planned for <date>" and with a small "Past date" label. Because of the 3 row limit, past trips usually sit behind the All expeditions link. Nothing is hidden or deleted automatically, and every row keeps its Start button. At most 3 rows are shown (2 when a Today card is shown), then an "All expeditions" link.
    - **Not reached reminder:** one quiet line, for example "2 peaks not reached", when an expedition has ended with peaks not reached. It opens the expedition or expeditions concerned (screen 15b).
 2. **Focus mode (an expedition is in progress):** Home shows only that expedition: its name, the elapsed time, its peaks (reached with the time, or on the way), and one big **Detect** button. Nothing else competes with it, so the reminder line is not shown here. A quiet "All expeditions" link at the bottom, a quiet **End expedition** action, and no New expedition button (it lives on All expeditions).
 
 **Taps:** Start and Detect open a confirmation and act in place. Tapping a card or a row opens the expedition screen (screen 3).
 
-**All expeditions** (a separate screen, opened from the top-right icon and from the links above): a plain list of every active expedition (planned or in progress), with New expedition at the bottom. Starting another expedition from here, while one is in progress, ends the current one after a confirmation. Not designed yet. It is not History: ended expeditions are there.
+**All expeditions** (a separate screen, opened from the top-right icon and from the links above): a plain list of every active expedition (planned or in progress), with New expedition at the bottom. Starting another expedition from here, while one is in progress, ends the current one after a confirmation. See "5. All expeditions" below. It is not History: ended expeditions are there.
 
 **Cards and rows**
 - A single-peak expedition shows just the peak (name, elevation), like a plain climb.
@@ -224,6 +224,28 @@ Screen 3 of the inventory. What a card or row opens, from Home, All expeditions 
 - **Home focus mode.** It already shows the expedition in progress, so the in-progress version of this screen is reached from All expeditions. Whether Home's focus card links here is decided when Home v5 is planned.
 - **The Mark as reached sheet** is drawn in a simple version. The default time and the duration stay open questions.
 
+## 5. All expeditions
+
+Screen 15a of the inventory. Opened from the top-right icon on Home and from its "All expeditions" links. The full list of active expeditions (planned or in progress), where Home only shows a sample. It is also where **New expedition** lives when an expedition is in progress, and where another expedition is started while one is running. It is not History: ended expeditions are not here.
+
+**Layout**
+
+| Part | Content |
+|---|---|
+| Top bar | Back and the title "All expeditions" |
+| In progress | At most one row, pinned on top: name, elapsed time, a progress bar, and a compact **Detect** |
+| Planned | One list in Home's order: soonest date first, then the undated ones, then the past dated ones. A row has the name, the date (or "No date"), the peaks on one line, and a compact **Start**. A past date reads "Planned for 12 Dec" in words with a small "Past date" label, stays in the list, and sits at the very end, below the upcoming and the undated ones. A row scheduled for today is marked "Today" |
+| Bottom bar | **New expedition** (primary), fixed in place so it is always visible |
+
+**Behavior**
+- Tapping a row opens the Expedition screen. Start and Detect act in place, with the same confirmations as on Home. The list scrolls and the bottom bar does not.
+- **Start sheet, two variants, both drawn with this screen.** The plain one asks "Start Sljeme?". The other adds the warning that the expedition in progress ends, for example "Velebit traverse ends with 1 peak not reached". The warning variant can only appear here, because Home shows only the expedition in progress in focus mode. It never appears on Home. In both, Cancel is as easy to hit as Start.
+- After the user confirms Start, the app goes back to Home, which is now in focus mode on the new expedition.
+- The row buttons (Start, Detect) use a compact, quieter style, so that New expedition is the only primary button.
+- **No search or filter,** because the list is short. This can change if it turns out to be needed.
+- **No delete here.** Delete is behind the "more" menu on the Expedition screen.
+- **Empty state:** a short message and New expedition.
+
 ## Cross-cutting decisions
 
 Behavior shared by several screens. The spec has the full text: SPEC.md sections 3, 6.4 and 6A.
@@ -241,7 +263,6 @@ Behavior shared by several screens. The spec has the full text: SPEC.md sections
 ## Mockup follow-ups
 
 The Home mockup (`home-v4`) was drawn before the decisions above. A later design ticket needs to add:
-- the **Start** confirmation sheet (screen 5), including the "ends the current expedition" warning (the Detect confirmation is part of ticket 2.3, the Detect flow);
 - the quiet **End expedition** action in focus mode;
 - the **not reached reminder line** in normal mode, and a state that shows it;
 - the **Not reached** screen the line opens (screen 15b).
