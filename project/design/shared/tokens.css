@@ -21,7 +21,7 @@
   --color-accent-soft: #e4ebe5;       /* tiles, tonal buttons */
   --color-on-accent-soft: #3a5646;    /* 6.7:1 on soft */
 
-  /* Warm: "on the way" and missed trips. Muted terracotta, 5.2:1 on surface, 4.7:1 on panel */
+  /* Warm: "on the way" and missed trips. Muted terracotta, 5.2:1 on surface, 4.7:1 on panel, 4.6:1 on the canvas (the lowest pair) */
   --color-warm: #a35a2e;
   --color-warm-soft: #f4e6dc;
   --color-on-warm-soft: #7b4222;      /* 6.5:1 on warm soft */

@@ -13,7 +13,7 @@ na_vrh/
 ├── CLAUDE.md          # This file
 ├── app/               # Flutter app (Android target, iOS folder generated)
 ├── tools/
-│   └── peak_pipeline/ # Dart script that builds the bundled peaks file (epic 2)
+│   └── peak_pipeline/ # Dart script that builds the bundled peaks file (epic 3)
 └── project/
     ├── SPEC.md        # Product spec and decisions (source of truth)
     ├── epics.md       # Epic list with dependencies

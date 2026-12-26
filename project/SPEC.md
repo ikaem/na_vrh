@@ -1,4 +1,4 @@
-# na_vrh - Spec (draft v0.4)
+# na_vrh - Spec (draft v0.5)
 
 A simple mobile app: the user plans a mountain trip, optionally presses Start at the trailhead, and on the summit taps a button. The app reads GPS and tells them whether they reached that peak. Photos can be attached along the way, and a history screen shows everything they have climbed.
 
@@ -31,6 +31,7 @@ Screens and interaction decisions are in [design/screens.md](./design/screens.md
 
 - **Expedition:** a trip. It holds photos and one or more routes, and has an optional planned date.
 - **Route:** one target to reach. In v1 a route targets a single peak. It has its own Start, Detect, tolerance, duration and photos.
+- **All expeditions:** a screen listing every expedition that is not completed, opened from Home. It is not History.
 
 Creating an expedition picks one or more peaks and creates a route for each. A ridge traverse is one expedition with several routes.
 
@@ -60,10 +61,12 @@ Several routes can be started at the same time, including in v1. Starting an exp
 
 **Default name:** the name is suggested from the peaks picked, and the user can edit it. One peak: its name. Two peaks: "A and B". Three or more: the first peak tapped, then the count ("A and 2 more"). The date is not part of the name. While the user is picking, the field follows the suggestion until they type in it, and clearing it brings the suggestion back. Peak order does not matter: an expedition's routes show in the order they were added.
 
-**Home** shows what the user acts on, not an archive:
-- **Today:** expeditions in progress first, then those scheduled for today. Each has one main button: Start, or Detect (with the elapsed time) once it has started.
-- **Coming up:** other planned expeditions, soonest first, each with its date, and the unscheduled ones. A trip whose date has passed stays here, marked "planned for <date>". Nothing is hidden or deleted automatically.
-- A **New expedition** button is always shown.
+**Home** shows what the user acts on, not an archive. It fits on one phone screen without scrolling, and has two modes:
+- **Normal mode (nothing in progress):**
+  - **Today:** a card for the expedition scheduled for today, with one big Start button.
+  - **New expedition:** a big round button in the middle of the screen.
+  - **Coming up:** the other planned expeditions, soonest first, then the unscheduled ones, as compact rows (name, date, Start). A trip whose date has passed stays here, marked "Planned <date>". Nothing is hidden or deleted automatically, and every row keeps its Start button. At most 3 rows are shown (2 when there is a Today card), then an **All expeditions** link.
+- **Focus mode (an expedition is in progress):** Home shows only that expedition: its name, the elapsed time, its peaks (reached with the time, or on the way) and one big Detect button. A quiet All expeditions link sits at the bottom. New expedition is not on Home in this mode. It is on the All expeditions screen.
 - **Completed expeditions are not on Home.** They are found in History (section 7).
 
 ---
@@ -339,4 +342,6 @@ Rules for the pipeline and the job:
 6. **Ending an expedition.** Options: derived only (it leaves Home when every route is completed); an explicit End expedition button; or both (automatic when all are done, plus End when some are unfinished). If it needs a stored `closedAt`, it goes into the same version 2 migration as `planned_date`.
 7. **Language of the app.** The peak names are Croatian. Is the app's own text English, Croatian, or both? This decides wording such as "and 2 more".
 8. **A peak added to an expedition that is already in progress:** does its route start immediately, with the expedition's start time and fix, or stay planned until the user starts it?
-9. **Navigation structure, visual style, light and dark themes, and what a Home card opens:** decided in the design work, see [design/screens.md](./design/screens.md).
+9. **Navigation structure, a dark theme, and what a Home card opens:** decided in the design work, see [design/screens.md](./design/screens.md). The visual style (light, muted, flat) is decided for Home, in ticket 2.1.
+10. **Several expeditions in progress at once.** Focus mode shows one. Can more than one be running, and can another be started while one is running (from All expeditions)?
+11. **Which peak Detect targets** in a multi-peak expedition: the next peak in the order added, or the nearest unreached peak by GPS (which fits "order of peaks does not matter").

@@ -21,7 +21,7 @@ The agreed plan: the user researches design first, then design tickets are writt
 
 **Rules for design sessions** (also in `CLAUDE.md`): no atomic development, no one-file-per-commit rule and no tests. A feature branch per ticket still applies. Mockups use realistic sample data, which is mock only. A design session does not decide product behavior. If the spec or this file is silent, it lists an open question.
 
-**Where we are:** Home and New expedition are defined. Ticket 2.1 (Home mockup and the shared design foundations) is done: `project/design/home/home-v4.html` is the approved look, with the shared `shared/tokens.css` and `shared/components.css`. The next design ticket is 2.2 (New expedition). Still open: the app's language, light or dark theme, and the navigation structure.
+**Where we are:** Home and New expedition are defined. Ticket 2.1 (Home mockup and the shared design foundations) is done: `project/design/home/home-v4.html` is the approved look, with the shared `shared/tokens.css` and `shared/components.css`. Ticket 2.2 (New expedition mockup) is written and ready for a session. Still open: the app's language, a dark theme, and the navigation structure.
 
 ## Principles
 
@@ -169,7 +169,7 @@ Applied to [../SPEC.md](../SPEC.md) (draft v0.4):
 6. **Section 3 (naming):** the default expedition name rule above, replacing "named after the peak".
 7. **Section 15 (open questions):** the language of the app, ending an expedition, and the navigation structure.
 
-Not yet applied to SPEC.md (decided in the Home mockup, waiting for the open questions below to be answered first):
+Applied to [../SPEC.md](../SPEC.md) (draft v0.5), decided in the Home mockup. The parts still open are listed as questions 10 and 11 in SPEC.md section 15 and in the open questions below:
 8. **Section 3 (Home):** Home has two modes. In normal mode it shows Today, a centered New expedition button and a short Coming up list (name, date, Start, at most 3 rows) with an All expeditions link. In focus mode, when an expedition is in progress, it shows only that expedition. This replaces "Today first, then Coming up" and "New expedition is always shown".
 9. **New screen:** All expeditions, a list of every expedition that is not completed.
 
