@@ -1,0 +1,80 @@
+/* na_vrh design tokens. Light theme only for now.
+   Every color is a variable, so a dark theme can later be added by
+   redefining these under a selector (for example [data-theme="dark"]),
+   without touching any screen. */
+
+:root {
+  /* Surfaces */
+  --color-bg: #f6f3ec;            /* warm off-white canvas */
+  --color-surface: #ffffff;       /* cards, buttons */
+  --color-border: #d6d0c2;
+  --color-divider: #e6e1d5;
+
+  /* Text (contrast measured against --color-surface and --color-bg) */
+  --color-text: #1b1f1c;          /* about 16:1 */
+  --color-text-muted: #4f574f;    /* about 7:1 */
+
+  /* Accent: forest green, used for Start, Detect and "reached" */
+  --color-accent: #1f5a3a;        /* white on it: about 8:1 */
+  --color-on-accent: #ffffff;
+  --color-accent-soft: #e1eee6;
+  --color-on-accent-soft: #1f5a3a;
+
+  /* Warm: "on the way" and missed trips */
+  --color-warm: #a34100;          /* on white: about 5.9:1 */
+  --color-warm-soft: #fbe9da;
+  --color-on-warm-soft: #7a3000;
+
+  --color-focus: #0b57d0;
+
+  /* Type */
+  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fs-sm: 0.9375rem;    /* 15px, smallest text used */
+  --fs-md: 1.0625rem;    /* 17px, body */
+  --fs-lg: 1.25rem;      /* 20px */
+  --fs-xl: 1.625rem;     /* 26px */
+  --fs-display: 2.5rem;  /* 40px, elapsed time */
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --lh-tight: 1.2;
+  --lh-body: 1.4;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Corners */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(27, 31, 28, 0.06), 0 6px 18px rgba(27, 31, 28, 0.06);
+
+  /* Sizes */
+  --tap-min: 48px;
+  --btn-primary-h: 60px;
+}
+
+/* Added for iteration v2 (richer color and depth) */
+:root {
+  --color-bg-top: #d6e9dd;           /* canvas tint at the top of the screen */
+  --color-hero-from: #25704a;        /* dark green gradient for hero cards (white text: about 6:1) */
+  --color-hero-to: #15412a;
+  --color-amber: #f5a524;            /* vivid action color on dark cards */
+  --color-amber-light: #ffc266;
+  --color-on-amber: #1b1f1c;
+  --color-reached-on-dark: #a6e8bf;
+  --color-accent-bright: #2f8a58;    /* top of green gradients */
+  --shadow-raised: 0 2px 4px rgba(20, 50, 33, 0.08), 0 14px 32px rgba(20, 50, 33, 0.16);
+  --shadow-hero: 0 4px 8px rgba(15, 45, 28, 0.2), 0 22px 44px rgba(15, 45, 28, 0.35);
+  --shadow-button: 0 3px 0 rgba(10, 40, 24, 0.35), 0 8px 16px rgba(31, 90, 58, 0.3);
+  --shadow-cta: 0 14px 30px rgba(31, 90, 58, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.28);
+}

@@ -1,0 +1,318 @@
+/* na_vrh shared components. Uses only variables from tokens.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+/* ---------- Icons (inline SVG via <use>) ---------- */
+.icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon--lg { width: 40px; height: 40px; }
+
+/* ---------- Screen frame ---------- */
+.screen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4) var(--space-6);
+}
+.screen__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-3);
+}
+.screen__footer { padding-top: var(--space-4); }
+
+/* Top area: a title, and room for one secondary action */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 56px;
+}
+.topbar__title { font-size: var(--fs-xl); font-weight: var(--fw-bold); line-height: var(--lh-tight); }
+.topbar__sub { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-5);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+/* Big full-width primary: Start, Detect, New expedition on empty state */
+.btn--primary {
+  width: 100%;
+  min-height: var(--btn-primary-h);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--fs-lg);
+}
+/* Outlined: New expedition when a Start is on screen */
+.btn--secondary {
+  width: 100%;
+  min-height: 56px;
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  font-size: var(--fs-md);
+}
+/* Compact filled: Start inside a list row */
+.btn--compact {
+  min-width: 96px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--fs-md);
+}
+/* Text button: links such as All expeditions, and and-N-more */
+.btn--text {
+  background: none;
+  color: var(--color-accent);
+  font-size: var(--fs-md);
+  padding: 0 var(--space-2);
+}
+.btn--block { width: 100%; }
+
+/* ---------- Section header ---------- */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 var(--space-1) var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Card ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.card--flush { padding: 0; gap: 0; overflow: hidden; }
+.card__title { font-size: var(--fs-lg); font-weight: var(--fw-bold); line-height: var(--lh-tight); }
+.card__meta { color: var(--color-text-muted); font-size: var(--fs-md); }
+.card__heading { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+
+/* ---------- Date chip ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+.chip .icon { width: 18px; height: 18px; }
+.chip--missed { color: var(--color-warm); font-weight: var(--fw-semibold); }
+
+/* ---------- List row (Coming up) ---------- */
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 72px;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-divider);
+}
+.list-row:first-child { border-top: 0; }
+.list-row__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.list-row__name { font-weight: var(--fw-bold); line-height: var(--lh-tight); }
+.list-row__elev { color: var(--color-text-muted); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+
+/* ---------- State marker: planned, started, reached ----------
+   Shape and label differ, so state never depends on color alone:
+   planned = empty circle, started = half circle, reached = check circle. */
+.marker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+.marker .icon { width: 20px; height: 20px; }
+.marker--planned { color: var(--color-text-muted); }
+.marker--started { color: var(--color-warm); }
+.marker--reached { color: var(--color-accent); }
+
+/* ---------- Peak row ---------- */
+.peak-list { display: flex; flex-direction: column; }
+.peak-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-divider);
+}
+.peak-row:first-child { border-top: 0; }
+.peak-row__icon { padding-top: 2px; }
+.peak-row__icon .icon { width: 26px; height: 26px; }
+.peak-row__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.peak-row__name { font-weight: var(--fw-semibold); line-height: var(--lh-tight); }
+.peak-row__elev { font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.peak-row--planned .peak-row__icon { color: var(--color-text-muted); }
+.peak-row--started .peak-row__icon { color: var(--color-warm); }
+.peak-row--reached .peak-row__icon { color: var(--color-accent); }
+
+/* "and N more" row */
+.peak-more { width: 100%; justify-content: flex-start; padding: 0; border-top: 1px solid var(--color-divider); border-radius: 0; }
+
+/* Peaks of a planned expedition as one wrapped line of text */
+.peaks-inline { color: var(--color-text-muted); }
+
+/* ---------- Elapsed time (in progress) ---------- */
+.elapsed { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.elapsed__value { font-size: var(--fs-display); font-weight: var(--fw-bold); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.elapsed__label { color: var(--color-text-muted); font-size: var(--fs-sm); }
+
+/* ---------- Empty state ---------- */
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+.empty__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.empty__icon .icon { width: 48px; height: 48px; }
+.empty__title { font-size: var(--fs-xl); font-weight: var(--fw-bold); }
+.empty__text { color: var(--color-text-muted); }
+
+/* ---------- Placeholder note (mockup only) ---------- */
+.note {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-warm-soft);
+  color: var(--color-on-warm-soft);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Added for iteration v3: card header, tiles, segments, panel ---------- */
+
+/* Card header: icon tile, title, and a short summary on the right */
+.card-head { display: flex; align-items: center; gap: var(--space-3); }
+.card-head__title { flex: 1; min-width: 0; font-size: var(--fs-lg); font-weight: var(--fw-bold); line-height: var(--lh-tight); }
+.card-head__summary { color: var(--color-text-muted); font-size: var(--fs-sm); text-align: right; }
+
+/* Rounded icon tile */
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--color-accent-soft);
+  color: var(--color-on-accent-soft);
+}
+.tile--warm { background: var(--color-warm-soft); color: var(--color-on-warm-soft); }
+.tile--muted { background: transparent; color: var(--color-text-muted); border: 1px dashed var(--color-border); }
+
+/* Date tile: day number over month, or an icon (missed, no date) */
+.date-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 52px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--color-accent-soft);
+  color: var(--color-on-accent-soft);
+  line-height: 1;
+}
+.date-tile__day { font-size: var(--fs-lg); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
+.date-tile__month { margin-top: 3px; font-size: 0.8125rem; font-weight: var(--fw-semibold); text-transform: uppercase; letter-spacing: 0.04em; }
+.date-tile--warm { background: var(--color-warm-soft); color: var(--color-on-warm-soft); }
+.date-tile--muted { background: transparent; color: var(--color-text-muted); border: 1px dashed var(--color-border); }
+.list-row__sub { color: var(--color-text-muted); font-size: var(--fs-sm); }
+.list-row__sub--missed { color: var(--color-warm); font-weight: var(--fw-semibold); }
+
+/* Progress segments: one per peak, filled when reached */
+.segments { display: flex; align-items: center; gap: var(--space-3); }
+.segments__bar { flex: 1; display: flex; gap: 6px; }
+.segments__seg { flex: 1; height: 12px; border-radius: 4px; background: transparent; border: 2px solid var(--color-border); }
+.segments__seg--done { background: var(--color-accent); border-color: var(--color-accent); }
+.segments__label { color: var(--color-text-muted); font-size: var(--fs-sm); white-space: nowrap; }
+
+/* Inset panel inside a card */
+.panel { padding: 0 var(--space-4); border-radius: var(--radius-md); background: var(--color-panel, transparent); }
+
+/* ---------- Home layout helpers (from v2 on) ---------- */
+.cta { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); color: var(--color-text); font-size: var(--fs-lg); font-weight: var(--fw-semibold); text-decoration: none; }
+.cta__disc { display: flex; align-items: center; justify-content: center; width: 104px; height: 104px; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-on-accent); }
+.cta__disc .icon { width: 48px; height: 48px; }
+.cta-zone { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 170px; }
+.cta-zone--empty { flex-direction: column; gap: 48px; text-align: center; }
+.bottom-section { margin-top: auto; }
+.card--flush .card-head { padding: var(--space-4) var(--space-4) var(--space-2); }

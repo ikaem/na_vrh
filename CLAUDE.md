@@ -38,7 +38,7 @@ Read `project/SPEC.md` before making product or data-model decisions. It is the 
 
 ## Atomic development (always on for this project)
 
-Work is done in atomic units, not in whole tickets.
+Work is done in atomic units, not in whole tickets. This applies to code. Design mockup tickets are the exception (see "Design work (HTML mockups)" below).
 
 **The loop:**
 1. Write one atomic unit: a single self-contained, reviewable piece (one function, component, module, or one layer of a feature), plus its matching test, TDD-style, scoped to just that unit.
@@ -77,6 +77,19 @@ Rules:
 - Always branch from `master`, not from another ticket's branch.
 - Creating and checking out the approved branch is the one git write operation Claude may do without being asked again. Committing, pushing, merging, and PRs still follow the atomic development rules above: the user does them.
 - Docs and planning files (spec, epics, tickets, todo, this file) that are not part of implementing a ticket can be edited without a ticket branch.
+
+## Design work (HTML mockups)
+
+Tickets whose output is design mockups (HTML files under `project/design/`) are an exception to the atomic development rules above. Mockups are not production code.
+
+- **No atomic units, no one-production-file limit, no TDD and no tests.**
+- **A feature branch per ticket still applies** (see Branching): propose the name, wait for approval, then create it from `master`.
+- **Commits:** suggest a commit message at each natural stop, for example once per iteration (`home-v1`, `home-v2`). Claude still never commits. The user does.
+- **Read `project/design/screens.md` first.** The design process and the screen decisions live there. `project/SPEC.md` stays the source of truth for behavior and data.
+- **Do not decide product behavior in a mockup.** If the spec or the design spec is silent on something a screen needs, list it as an open question in the report instead of choosing silently.
+- **Sample data** (peak names, heights, dates) is mock data, not authoritative.
+- **The result of a design ticket** is the HTML file or files, plus a short report: what was drawn, which states, and the open questions.
+- **Review:** the HTML is checked against the spec and the recorded decisions (states, wording, behavior). How it looks is the user's judgment.
 
 ## Testing
 

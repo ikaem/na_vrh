@@ -1,0 +1,118 @@
+/* Iteration v2 look: more color and depth. Active when <body class="v2">.
+   Loaded after components.css. Once v2 is approved, fold into the base files. */
+
+.v2 {
+  background:
+    linear-gradient(180deg, var(--color-bg-top) 0, var(--color-bg) 340px),
+    var(--color-bg);
+  background-repeat: no-repeat;
+}
+/* Decorative ridge line behind the top area (inline data URI, no network) */
+.v2 .screen { position: relative; isolation: isolate; }
+.v2 .screen::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 200px;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 430 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V78l46-34 38 26 62-56 66 58 46-32 62 44 52-30 58 32v34z' fill='%231f5a3a' fill-opacity='0.10'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+.v2 .topbar__title { letter-spacing: -0.01em; }
+.v2 .icon-btn { box-shadow: var(--shadow-raised); border-color: transparent; }
+
+/* Cards: more depth */
+.v2 .card { border-color: rgba(31, 90, 58, 0.12); box-shadow: var(--shadow-raised); }
+
+/* Hero card: dark green gradient with white text (Today, In progress) */
+.v2 .card--hero {
+  background: linear-gradient(155deg, var(--color-hero-from), var(--color-hero-to));
+  border-color: transparent;
+  box-shadow: var(--shadow-hero);
+  color: #fff;
+}
+.v2 .card--hero .card__title { color: #fff; }
+.v2 .card--hero .peaks-inline,
+.v2 .card--hero .elapsed__label { color: rgba(255, 255, 255, 0.88); }
+.v2 .card--hero .elapsed__value { color: #fff; }
+.v2 .card--hero .peak-row { border-top-color: rgba(255, 255, 255, 0.18); }
+.v2 .card--hero .peak-row__elev { color: #fff; }
+.v2 .card--hero .peak-row__name { color: #fff; }
+.v2 .card--hero .peak-row--reached .peak-row__icon,
+.v2 .card--hero .marker--reached { color: var(--color-reached-on-dark); }
+.v2 .card--hero .peak-row--started .peak-row__icon,
+.v2 .card--hero .marker--started { color: var(--color-amber-light); }
+.v2 .card--hero .peak-row--planned .peak-row__icon,
+.v2 .card--hero .marker--planned { color: rgba(255, 255, 255, 0.85); }
+.v2 .card--hero .peak-more { color: var(--color-amber-light); border-top-color: rgba(255, 255, 255, 0.18); }
+.v2 .card--hero { --check-color: var(--color-hero-to); }
+
+/* Amber action button for use on hero cards */
+.v2 .btn--amber {
+  width: 100%;
+  min-height: var(--btn-primary-h);
+  background: linear-gradient(180deg, #ffbd4a, var(--color-amber));
+  color: var(--color-on-amber);
+  font-size: var(--fs-lg);
+  box-shadow: 0 3px 0 rgba(120, 70, 0, 0.45), 0 10px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Buttons: gradient plus a small lip, so they look pressable */
+.v2 .btn--primary,
+.v2 .btn--compact {
+  background: linear-gradient(180deg, var(--color-accent-bright), var(--color-accent));
+  box-shadow: var(--shadow-button);
+}
+.v2 .btn--secondary { box-shadow: var(--shadow-raised); border-color: transparent; }
+
+/* The big New expedition call to action: a glowing disc with a label */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: var(--tap-min);
+  color: var(--color-text);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+.cta__disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(160deg, var(--color-accent-bright), var(--color-hero-to));
+  color: #fff;
+  box-shadow: var(--shadow-cta), 0 0 0 10px rgba(47, 138, 88, 0.14), 0 0 0 22px rgba(47, 138, 88, 0.07);
+}
+.cta__disc .icon { width: 52px; height: 52px; stroke-width: 2.5; }
+.cta-zone {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+}
+.cta-zone--empty { flex-direction: column; gap: 48px; text-align: center; }
+
+/* Coming up is anchored to the bottom of the screen */
+.bottom-section { margin-top: auto; }
+
+/* Chips as small pills */
+.v2 .chip {
+  align-self: flex-start;
+  padding: 2px 10px 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-on-accent-soft);
+  font-weight: var(--fw-semibold);
+}
+.v2 .chip--missed { background: var(--color-warm-soft); color: var(--color-on-warm-soft); }
+
+.v2 .section-header { color: var(--color-accent); }
+.v2 .empty__icon { box-shadow: var(--shadow-raised); background: #fff; }
