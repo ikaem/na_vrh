@@ -9,6 +9,10 @@ Items that are not scheduled into an epic yet. Moved here from [SPEC.md](./SPEC.
   - [ ] Design those screens as HTML mockups in `project/design/`, iterating until happy. Same approach as the budget_always design showcase: one folder per screen type, numbered iterations, and an `index.html` showcase that previews them at phone width.
   - Progress and the plan: see [project/design/screens.md](./design/screens.md). Home and New expedition are defined. The user is researching references, and design tickets for those two screens come next.
 
+## After the MVP (relatively high priority)
+
+- [ ] **Test mode: recognize anything as any peak.** A mode where Detect can be made to succeed as any peak, so the app can be tried and demoed away from the mountains. Not thought through yet. Questions for when it is picked up: how it is switched on (a debug build flag, a hidden Settings toggle, or a fake location the user picks), whether the user picks the peak or Detect resolves a chosen one, how to keep its readings and reached peaks clearly marked and out of rankings (like manual entries), and how to keep test data out of the real History or let the user wipe it.
+
 ## Later
 
 - [ ] Statistics on the history screen (totals, unique peaks, highest peak).
