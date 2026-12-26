@@ -7,13 +7,21 @@ Items that are not scheduled into an epic yet. Moved here from [SPEC.md](./SPEC.
 - [ ] **Decide designs.**
   - [ ] Decide the screens of the app (which screens exist and how they connect).
   - [ ] Design those screens as HTML mockups in `project/design/`, iterating until happy. Same approach as the budget_always design showcase: one folder per screen type, numbered iterations, and an `index.html` showcase that previews them at phone width.
-  - Progress and the plan: see [project/design/screens.md](./design/screens.md). Home and New expedition are defined. The user is researching references, and design tickets for those two screens come next.
+  - Progress and the plan: see [project/design/screens.md](./design/screens.md). Six screens are defined (Home, New expedition, Detect, Expedition, All expeditions, History), with design tickets 2.1 to 2.6 in `project/tickets/epic_2/`.
 
 ## After the MVP (relatively high priority)
+
+- [ ] **Design work deferred from the MVP screens.** Not needed for a working app, drawn later:
+  - The not reached reminder line on Home (normal mode), and the Not reached screen it opens (screen 15b).
+  - The quiet End expedition action on Home in focus mode (it already exists on the Expedition screen).
+  - The rest of History: search, filters, sort controls, statistics, the per-peak view, grouping by expedition, edit and delete from the list.
+  - Add a past climb (manual entry), edit forms, Settings, Export and import, photos, empty, error and loading states, app icon and splash.
 
 - [ ] **Test mode: recognize anything as any peak.** A mode where Detect can be made to succeed as any peak, so the app can be tried and demoed away from the mountains. Not thought through yet. Questions for when it is picked up: how it is switched on (a debug build flag, a hidden Settings toggle, or a fake location the user picks), whether the user picks the peak or Detect resolves a chosen one, how to keep its readings and reached peaks clearly marked and out of rankings (like manual entries), and how to keep test data out of the real History or let the user wipe it.
 
 ## Later
+
+- [ ] Localization (translating the app into other languages). Not thought through yet, only captured. Questions for when it is picked up: which languages, whether the app follows the phone's language or has its own setting, how peak names are shown (the data has several name tags, see SPEC.md section 15 item 2), and how wording such as "and 2 more" is handled per language. The app's text is English for now.
 
 - [ ] Statistics on the history screen (totals, unique peaks, highest peak).
 - [ ] Pause button for timed routes, to separate moving time from total time.

@@ -1,6 +1,6 @@
 # na_vrh - Screens (design spec)
 
-Status: in progress. Five screens are defined so far (Home, New expedition, Detect, Expedition, All expeditions). The first two are drawn (Detect is ticket 2.3, Expedition is ticket 2.4, and All expeditions is ticket 2.5): Home (`home-v4`, ticket 2.1) and New expedition (`new-expedition-v1`, ticket 2.2), each approved. We decide piece by piece, record the decision here, and draw the HTML mockups later in this folder (one folder per screen, numbered iterations, and an `index.html` showcase at phone width). No tickets are written for the design work yet.
+Status: in progress. Six screens are defined so far (Home, New expedition, Detect, Expedition, All expeditions, History). The first two are drawn (Detect is ticket 2.3, Expedition is ticket 2.4, All expeditions is ticket 2.5, and History with Home v5 is ticket 2.6): Home (`home-v4`, ticket 2.1) and New expedition (`new-expedition-v1`, ticket 2.2), each approved. We decide piece by piece, record the decision here, and draw the HTML mockups later in this folder (one folder per screen, numbered iterations, and an `index.html` showcase at phone width). No tickets are written for the design work yet.
 
 This file describes what each screen shows and how it behaves. Product behavior and the data model live in [../SPEC.md](../SPEC.md), which stays the source of truth. A decision here that changes behavior or data is listed under "Spec changes these decisions imply" and applied to SPEC.md.
 
@@ -31,6 +31,7 @@ The agreed plan: the user researches design first, then design tickets are writt
 - **Dates the user picks are calendar days,** not UTC instants. "Today" means the user's local day.
 - **Confirm before anything that starts something.** Start and Detect always open a confirmation first, so nothing begins by accident. Buttons are big and Cancel is as easy to hit as Confirm.
 - **The app must not be annoying.** No system notifications. A reminder is a quiet line inside the app.
+- **Not reaching a peak is normal.** It is common on an expedition, so no screen makes a fuss about it: no alarm wording, no warning styling, just a plain word such as "Not reached".
 
 ## Button vocabulary
 
@@ -55,14 +56,14 @@ The agreed plan: the user researches design first, then design tickets are writt
 | 5 | Start: the confirmation sheet, in two variants (plain, and with the "ends the current expedition" warning). Drawn with All expeditions | Defined, ticket 2.5 |
 | 6 | Detect: one screen that steps through states: confirmation, location permission, finding a fix, collecting ("stand still about 10 seconds") | Defined, ticket 2.3 |
 | 7 | Detect: the result states on the same screen (a peak found and confirmed with a small "Not correct", reached, nothing within tolerance, no fix) | Defined, ticket 2.3 |
-| 8 | History: all expeditions and ascents, with search | Not started |
+| 8 | History: first version is a plain list of ended expeditions (search, stats and per-peak views come later) | Defined, ticket 2.6 |
 | 9 | Add a past climb (manual entry) | Not started |
 | 10 | Edit forms (expedition, climb) | Not started |
 | 11 | Adding a photo | Not started |
 | 12 | Photo gallery and viewer | Not started |
 | 13 | Settings | Not started |
 | 14 | Export and import | Not started |
-| 15 | Navigation structure | Not decided |
+| 15 | Navigation structure | Partly decided: two labeled entries in Home's top bar (All expeditions, History), no bottom bar for now |
 | 15a | All expeditions: every active expedition, planned or in progress (opened from Home) | Defined, ticket 2.5 |
 | 15b | Not reached: the ended expeditions behind the reminder line, with Mark as reached and Leave as not reached | Not started |
 | 16 | Confirmation dialogs | Not started |
@@ -246,6 +247,28 @@ Screen 15a of the inventory. Opened from the top-right icon on Home and from its
 - **No delete here.** Delete is behind the "more" menu on the Expedition screen.
 - **Empty state:** a short message and New expedition.
 
+## 6. History
+
+Screen 8 of the inventory. Opened from the History entry in Home's top bar. The first version is deliberately small: a plain list of ended expeditions (completed or partly completed). It is the only place a finished trip can be found again, opened, and (for a missed peak) marked as reached from its Expedition screen. It has no primary button, because it only lists.
+
+**Layout**
+
+| Part | Content |
+|---|---|
+| Top bar | Back and the title "History" |
+| List | Newest first, by the date the expedition started, with a month header ("December 2026") above each month |
+| Row | The name, the date, "3 of 3 peaks reached", and a status word with a marker: **Completed**, or **Partly completed** with "1 not reached". A single-peak expedition looks like a plain climb: the peak name and elevation, and the date. A manual entry carries a "Manual" label in words |
+| Tap | Opens the Expedition screen |
+| Empty state | A friendly message pointing to planning a climb, with a link back to Home |
+
+**Decisions**
+- **Quiet wording.** A partly completed row says "Partly completed" and "1 not reached" in the same calm style as the rest. No alarm color, icon or wording.
+- **Left out of the first version:** search, filters, sort controls, statistics, the per-peak view, grouping by expedition, duration, photo thumbnails, and edit or delete from the list. They are listed in SPEC.md section 7 and the todo, and can be added as they are needed.
+- **Back goes to Home** for now.
+- **Manual entries** are shown ("Manual" label), but the screen for adding a past climb is not designed yet.
+
+**Home gets a History entry.** The top bar of Home carries two entries, **All expeditions** and **History**, each an icon with a small text label under it, at least 48 px tall. They appear in every Home state, including focus mode and the first-run state, so the top bar stays stable. The quiet "All expeditions" link at the bottom of focus mode stays as it is. Whether the labels fit is checked in the mockup.
+
 ## Cross-cutting decisions
 
 Behavior shared by several screens. The spec has the full text: SPEC.md sections 3, 6.4 and 6A.
@@ -262,7 +285,7 @@ Behavior shared by several screens. The spec has the full text: SPEC.md sections
 
 ## Mockup follow-ups
 
-The Home mockup (`home-v4`) was drawn before the decisions above. A later design ticket needs to add:
+The Home mockup (`home-v4`) was drawn before the decisions above. Ticket 2.6 (Home v5) adds the History entry in the top bar and moves the past-dated row to the end with its label. Later, after the MVP, a design ticket needs to add:
 - the quiet **End expedition** action in focus mode;
 - the **not reached reminder line** in normal mode, and a state that shows it;
 - the **Not reached** screen the line opens (screen 15b).
@@ -295,7 +318,7 @@ Applied to [../SPEC.md](../SPEC.md) (draft v0.6), the cross-cutting decisions:
 ## Open questions
 
 - **Language of the app.** The peak names are Croatian. Is the app's own text English, Croatian, or both? This decides wording such as "and 2 more" or "i još 2".
-- **Navigation structure.** A bottom bar (for example Home, History, Settings) or something else.
+- **Navigation structure.** For now Home's top bar has two labeled entries (All expeditions and History) and there is no bottom bar. Where Settings goes, and whether Back from History should sometimes go straight Home, is decided as we go.
 - **Visual style:** light, muted and flat is drawn and approved for Home (see Home above). Whether the app also gets a dark theme is still open.
 - **How long the not reached reminder stays:** 7 days is a proposal. Is it right?
 - **Marking a peak as reached by hand:** which time does the form offer by default, and is the duration left empty or calculated?

@@ -70,7 +70,7 @@ Several routes can be started at the same time, including in v1. Starting an exp
   - **Coming up:** the other planned expeditions, soonest first, then the unscheduled ones, then the trips whose date has passed, as compact rows (name, date, Start). A trip whose date has passed stays here, at the end of the list, marked "Planned <date>" and with a small "Past date" label. Nothing is hidden or deleted automatically, and every row keeps its Start button. At most 3 rows are shown (2 when there is a Today card), then an **All expeditions** link.
   - **Not reached reminder:** when an expedition has ended with peaks not reached, a quiet line (for example "2 peaks not reached") shows here (see 6A).
 - **Focus mode (an expedition is in progress):** Home shows only that expedition: its name, the elapsed time, its peaks (reached with the time, or on the way) and one big Detect button. A quiet All expeditions link sits at the bottom, and a quiet **End expedition** action ends the expedition (see 6A). New expedition is not on Home in this mode. It is on the All expeditions screen, and starting another expedition from there ends this one after a confirmation. The not reached reminder is not shown in this mode.
-- **Ended expeditions are not on Home.** Completed and partly completed expeditions are found in History (section 7).
+- **Ended expeditions are not on Home.** Completed and partly completed expeditions are found in History (section 7). Home's top bar has two entries, **All expeditions** and **History**, each with a small text label. There is no bottom bar for now.
 - Tapping a card or a row opens the expedition screen. Buttons such as Start and Detect act in place and do not navigate.
 
 ---
@@ -171,6 +171,8 @@ Several routes can be started at the same time, including in v1. Starting an exp
 ## 7. History screen
 
 A list of logged routes (completed ascents).
+
+**First version (decided in the design work):** a plain list of ended expeditions, newest first, with month headers. Each row shows the name, the date, how many peaks were reached out of the total, and a status (completed, or partly completed with how many were not reached), and opens the expedition screen. Manual entries are marked "Manual". No search, filter, sort controls, statistics or per-peak view yet. Not reaching a peak is a normal part of an expedition, so a partly completed row is worded and styled quietly, with no alarm.
 
 **Fields shown:** date, peak name, elevation (or "n/a" if missing), duration (empty if not timed or manual), tolerance used, source (`gps` or `manual`), and the route's cover photo thumbnail if there is one.
 
