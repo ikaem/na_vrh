@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>na_vrh - Detect v1</title>
+<link rel="stylesheet" href="../shared/tokens.css" />
+<link rel="stylesheet" href="../shared/components.css" />
+</head>
+<body>
+
+<!-- Icon sprite (inline SVG, no network) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3 19l6-10 3.5 5.5L15 11l6 8z"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-pin-off" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-sky" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+  <symbol id="i-signal-off" viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 3-2M2 8.5A15 15 0 0 1 8 5M12 19.5h.01M8.5 16a5 5 0 0 1 7 0M3 3l18 18"/></symbol>
+</svg>
+
+<!-- Mock data: today is Sat 19 Dec. Expedition "Velebit traverse": Vaganski vrh 1757 m (reached 08:35), Sveto brdo 1753 m, Dinara 1831 m. The user stands at Sveto brdo.
+     Every state is opened by the URL hash (detect-v1.html#found). Cancel, Close and Done go back to Home. -->
+<div class="screen" data-state="confirm">
+  <header class="topbar"><h1 class="topbar__title">Detect</h1></header>
+  <main class="screen__body screen__body--center">
+    <div class="status">
+      <span class="status__icon"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></span>
+      <h2 class="status__title">Detect your summit?</h2>
+      <p class="status__sub">Velebit traverse</p>
+      <p class="status__text">2 peaks left</p>
+      <p class="status__fact"><svg class="icon" aria-hidden="true"><use href="#i-signal-off"/></svg>No signal needed</p>
+    </div>
+  </main>
+  <footer class="screen__footer stack">
+    <a class="btn btn--primary" href="#finding">Detect</a>
+    <a class="btn btn--secondary btn--xl" href="../home/home-v4.html#in-progress">Cancel</a>
+  </footer>
+</div>
+<div class="screen" data-state="confirm-last">
+  <header class="topbar"><h1 class="topbar__title">Detect</h1></header>
+  <main class="screen__body screen__body--center">
+    <div class="status">
+      <span class="status__icon"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></span>
+      <h2 class="status__title">Detect your summit?</h2>
+      <p class="status__sub">Velebit traverse</p>
+      <p class="status__text">1 peak left</p>
+      <p class="status__fact"><svg class="icon" aria-hidden="true"><use href="#i-signal-off"/></svg>No signal needed</p>
+    </div>
+  </main>
+  <footer class="screen__footer stack">
+    <a class="btn btn--primary" href="#finding">Detect</a>
+    <a class="btn btn--secondary btn--xl" href="../home/home-v4.html#in-progress">Cancel</a>
+  </footer>
+</div>
+<div class="screen" data-state="permission">
+  <header class="topbar"><h1 class="topbar__title">Detect</h1></header>
+  <main class="screen__body screen__body--center">
+    <div class="status">
+      <span class="status__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+      <h2 class="status__title">Precise location is off</h2>
+      <p class="status__text">Detect needs your exact position to check the summit. It stays on your phone.</p>
+    </div>
+  </main>
+  <footer class="screen__footer stack">
+    <a class="btn btn--primary" href="#finding">Allow</a>
+    <a class="btn btn--secondary btn--xl" href="../home/home-v4.html#in-progress">Cancel</a>
+  </footer>
+</div>
+<div class="screen" data-state="permission-denied">
+  <header class="topbar"><h1 class="topbar__title">Detect</h1></header>
+  <main class="screen__body screen__body--center">
+    <div class="status">
+      <span class="status__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin-off"/></svg></span>
+      <h2 class="status__title">Precise location is needed</h2>
+      <p class="status__text">Location is denied or only approximate. Turn on precise location in settings.</p>
+    </div>
+  </main>
+  <footer class="screen__footer stack">
+    <a class="btn btn--primary" href="#confirm">Open settings</a>
+    <a class="btn btn--secondary btn--xl" href="../home/home-v4.html#in-progress">Cancel</a>
+  </footer>
+</div>
+<div class="screen" data-state="finding">
+  <header class="topbar"><h1 class="topbar__title">Detect</h1></header>
+  <main class="screen__body screen__body--center">
+    <div class="activity" role="img" aria-label="Working">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="activity__track" cx="60" cy="60" r="50"/><circle class="activity__arc" cx="60" cy="60" r="50" pathLength="100"/></svg>
+      <span class="activity__mark"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+    </div>
+    <div class="status" style="margin-top:var(--space-5)">
+      <h2 class="status__title">Finding your location...</h2>
+      <p class="status__fact"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>Accuracy about 35 m</p>
+    </div>
+  </main>
+  <footer class="screen__footer stack">
+    <a class="btn btn--quiet btn--block" href="../home/home-v4.html#in-progress">Cancel</a>
+  </footer>
+</div>
+<div class="screen" data-state="finding-slow">
+  <header class="topbar"><h1 class="topbar__title">Detect</h1></header>
+  <main class="screen__body screen__body--center">
+    <div class="activity" role="img" aria-label="Working">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="activity__track" cx="60" cy="60" r="50"/><circle class="activity__arc" cx="60" cy="60" r="50" pathLength="100"/></svg>
+      <span class="activity__mark"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+    </div>
+    <div class="status" style="margin-top:var(--space-5)">
+      <h2 class="status__title">Finding your location...</h2>
+      <p class="status__fact"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>Accuracy about 80 m</p>
+      <div class="hint"><svg class="icon" aria-hidden="true"><use href="#i-sky"/></svg><span>A clear view of the sky helps</span></div>
+    </div>
+  </main>
+  <footer class="screen__footer stack">
+    <a class="btn btn--quiet btn--block" href="../home/home-v4.html#in-progress">Cancel</a>
+  </footer>
+</div>
+<div class="screen" data-state="collecting">
+  <header class="topbar"><h1 class="topbar__title">Detect</h1></header>
+  <main class="screen__body screen__body--center">
+    <div class="ring" role="img" aria-label="6 of 10 readings collected">
+      <svg viewBox="0 0 184 184" aria-hidden="true"><circle class="ring__track" cx="92" cy="92" r="82" pathLength="100"/><circle class="ring__fill" cx="92" cy="92" r="82" pathLength="100" style="--ring-pct: 60"/></svg>
+      <div class="ring__center"><span class="ring__value">6</span><span class="ring__label">readings</span></div>
+    </div>
+    <div class="status" style="margin-top:var(--space-5)">
+      <h2 class="status__title">Stand still for about 10 seconds</h2>
+      <p class="status__text">6 of 10 readings</p>
+    </div>
+  </main>
+  <footer class="screen__footer stack">
+    <a class="btn btn--quiet btn--block" href="../home/home-v4.html#in-progress">Cancel</a>
+  </footer>
+</div>
+<div class="screen" data-state="found">
+  <header class="topbar"><h1 class="topbar__title">Detect</h1></header>
+  <main class="screen__body screen__body--center">
+    <div class="status">
+      <span class="status__icon"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></span>
+      <h2 class="status__title">Sveto brdo</h2>
+      <p class="status__sub">1753 m</p>
+      <p class="status__text">12 m from the summit</p>
+      <p class="status__fact"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>Accuracy about 8 m</p>
+    </div>
+  </main>
+  <footer class="screen__footer stack">
+    <a class="btn btn--primary" href="#reached">Confirm</a>
+    <a class="btn btn--quiet btn--block btn--small" href="#found">Not correct</a>
+  </footer>
+</div>
+<div class="screen" data-state="reached">
+  <header class="topbar"><h1 class="topbar__title">Detect</h1></header>
+  <main class="screen__body screen__body--center">
+    <div class="status">
+      <span class="status__icon status__icon--done"><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg></span>
+      <h2 class="status__title">Sveto brdo reached</h2>
+      <p class="status__sub">Velebit traverse</p>
+      <p class="status__fact"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Reached at 10:42</p>
+      <div class="segments"><div class="segments__bar"><span class="segments__seg segments__seg--done"></span><span class="segments__seg segments__seg--done"></span><span class="segments__seg"></span></div><span class="segments__label">2 of 3 reached</span></div>
+    </div>
+  </main>
+  <footer class="screen__footer stack">
+    <a class="btn btn--primary" href="../home/home-v4.html#in-progress">Done</a>
+  </footer>
+</div>
+<div class="screen" data-state="reached-last">
+  <header class="topbar"><h1 class="topbar__title">Detect</h1></header>
+  <main class="screen__body screen__body--center">
+    <div class="status">
+      <span class="status__icon status__icon--done"><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg></span>
+      <h2 class="status__title">Velebit traverse complete</h2>
+      <p class="status__sub">Dinara reached</p>
+      <p class="status__fact"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Reached at 13:05</p>
+      <div class="segments"><div class="segments__bar"><span class="segments__seg segments__seg--done"></span><span class="segments__seg segments__seg--done"></span><span class="segments__seg segments__seg--done"></span></div><span class="segments__label">3 of 3 reached</span></div>
+    </div>
+  </main>
+  <footer class="screen__footer stack">
+    <a class="btn btn--primary" href="../home/home-v4.html#in-progress">Done</a>
+  </footer>
+</div>
+<div class="screen" data-state="not-found">
+  <header class="topbar"><h1 class="topbar__title">Detect</h1></header>
+  <main class="screen__body screen__body--center">
+    <div class="status">
+      <span class="status__icon status__icon--neutral"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+      <h2 class="status__title">You are 85 m from Sveto brdo</h2>
+      <p class="status__sub">Needed: within 50 m</p>
+      <p class="status__text">Velebit traverse keeps running. Nothing is lost.</p>
+    </div>
+  </main>
+  <footer class="screen__footer stack">
+    <a class="btn btn--primary" href="#finding">Try again</a>
+    <a class="btn btn--quiet btn--block" href="../home/home-v4.html#in-progress">Close</a>
+  </footer>
+</div>
+<div class="screen" data-state="no-fix">
+  <header class="topbar"><h1 class="topbar__title">Detect</h1></header>
+  <main class="screen__body screen__body--center">
+    <div class="status">
+      <span class="status__icon status__icon--neutral"><svg class="icon" aria-hidden="true"><use href="#i-pin-off"/></svg></span>
+      <h2 class="status__title">Couldn't get a good location</h2>
+      <p class="status__text">Velebit traverse keeps running. Nothing is lost.</p>
+      <div class="hint"><svg class="icon" aria-hidden="true"><use href="#i-sky"/></svg><span>Try again with a clear view of the sky</span></div>
+    </div>
+  </main>
+  <footer class="screen__footer stack">
+    <a class="btn btn--primary" href="#finding">Try again</a>
+    <a class="btn btn--quiet btn--block" href="../home/home-v4.html#in-progress">Close</a>
+  </footer>
+</div>
+
+<script>
+  // Show the state named in the URL hash (detect-v1.html#found).
+  var DEFAULT_STATE = "confirm";
+  function show() {
+    var state = location.hash.slice(1) || DEFAULT_STATE;
+    document.querySelectorAll("[data-state]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-state") !== state;
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>

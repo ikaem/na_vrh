@@ -542,3 +542,101 @@ ul { list-style: none; }
 }
 .cal__day--today { box-shadow: inset 0 0 0 2px var(--color-text-muted); }
 .cal__day[aria-pressed="true"] { background: var(--color-accent); color: var(--color-on-accent); font-weight: var(--fw-bold); }
+
+
+/* =====================================================================
+   Added in ticket 2.3 (Detect flow). Additions only: nothing above this
+   line changed. Reusable by later screens (the result and error states,
+   a waiting state, a quiet cancel).
+   ===================================================================== */
+
+/* ---------- Layout helpers ---------- */
+/* Vertical group of buttons. Footer of a screen with two actions */
+.stack { display: flex; flex-direction: column; gap: var(--space-3); }
+/* Centers the main content of a screen between the top bar and the footer */
+.screen__body--center { justify-content: center; align-items: center; text-align: center; }
+
+/* ---------- Large secondary button ----------
+   Modifier for .btn--secondary: as tall as the primary button, so Cancel is as
+   easy to hit as the main action in confirmation states. */
+.btn--xl { min-height: var(--btn-primary-h); font-size: var(--fs-lg); }
+
+/* ---------- Quiet text button ----------
+   No fill, no border: Cancel while waiting, Close, Done-less exits, "Not correct".
+   At least 48 px tall. Underlined so it still reads as a button without color. */
+.btn--quiet {
+  background: none;
+  color: var(--color-text);
+  font-size: var(--fs-md);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+.btn--quiet.btn--block { min-height: var(--tap-min); }
+/* Smaller, for a secondary link under a primary button ("Not correct") */
+.btn--quiet.btn--small { font-size: var(--fs-sm); font-weight: var(--fw-regular); }
+
+/* ---------- Status block ----------
+   Large mark, headline, short text, centered. For permission, result and error states.
+   Modifiers on .status__icon: --done (filled, reached), --neutral (calm, not a warning). */
+.status { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; width: 100%; }
+.status__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  background: var(--color-accent-soft);
+  color: var(--color-on-accent-soft);
+}
+.status__icon .icon { width: 48px; height: 48px; }
+.status__icon--done { background: var(--color-accent); color: var(--color-on-accent); }
+.status__icon--neutral { background: var(--color-divider); color: var(--color-text); }
+.status__title { font-size: var(--fs-xl); font-weight: var(--fw-bold); line-height: var(--lh-tight); }
+.status__sub { font-size: var(--fs-lg); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+.status__text { color: var(--color-text-muted); }
+/* A fact under the headline, with a small icon (time, accuracy) */
+.status__fact { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.status__fact .icon { width: 20px; height: 20px; }
+/* Progress under the headline: reuses .segments */
+.status .segments { width: 100%; margin-top: var(--space-2); }
+
+/* ---------- Progress ring (determinate) ----------
+   Set the fill with style="--ring-pct: 60" (0 to 100). The middle holds a value and a label,
+   so the count is readable without seeing the ring. */
+.ring { position: relative; width: 184px; height: 184px; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring__track, .ring__fill { fill: none; stroke-width: 12; }
+.ring__track { stroke: var(--color-border); }
+.ring__fill { stroke: var(--color-accent); stroke-linecap: round; stroke-dasharray: var(--ring-pct, 0) 100; }
+.ring__center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.ring__value { font-size: var(--fs-display); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+.ring__label { margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--fs-sm); }
+
+/* ---------- Activity indicator (indeterminate) ----------
+   A three quarter arc with a round end and a dot in the middle. Reads as "working" when static.
+   It only turns for people who have not asked for reduced motion. */
+.activity { position: relative; display: flex; align-items: center; justify-content: center; width: 120px; height: 120px; flex: none; color: var(--color-accent); }
+.activity svg { width: 100%; height: 100%; }
+.activity__track { fill: none; stroke: var(--color-border); stroke-width: 10; }
+.activity__arc { fill: none; stroke: var(--color-accent); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 70 30; transform-origin: center; }
+.activity__mark { position: absolute; }
+.activity__mark .icon { width: 40px; height: 40px; }
+@media (prefers-reduced-motion: no-preference) {
+  .activity__arc { animation: activity-turn 1.4s linear infinite; }
+}
+@keyframes activity-turn { to { transform: rotate(360deg); } }
+
+/* ---------- Hint: a short tip in a quiet panel, with an icon ---------- */
+.hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+  color: var(--color-text);
+  text-align: left;
+}
+.hint .icon { color: var(--color-accent); }
