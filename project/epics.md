@@ -10,7 +10,7 @@ Epic numbers changed when Design was added as epic 2: the epics that were number
    Flutter project, folder structure, navigation setup, a Makefile for common commands (run, test, build), Riverpod and Drift setup, linting, a basic CI job that runs tests, and schema v1 with the migration setup.
 
 2. **Design** (design/screens.md)
-   The screens of the app, drawn as HTML mockups before the epics that build them. It starts with the shared style and components, then one ticket per screen, built and reviewed one piece at a time (the process is in `project/design/screens.md`). Done: 2.1 Home. Next: 2.2 New expedition. The other screens are listed in `screens.md` and are planned after those two.
+   The screens of the app, drawn as HTML mockups before the epics that build them. It starts with the shared style and components, then one ticket per screen, built and reviewed one piece at a time (the process is in `project/design/screens.md`). Done: 2.1 Home, 2.2 New expedition. The other screens are listed in `screens.md` and are planned one at a time.
    Depends on: nothing. The epics that build screens use the approved mockups.
 
 3. **Peak data pipeline** (sec 4, 14)

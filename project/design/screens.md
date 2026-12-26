@@ -1,6 +1,6 @@
 # na_vrh - Screens (design spec)
 
-Status: in progress. Two screens are defined so far (Home, New expedition). Home is also drawn (mockup `home-v4`, approved, ticket 2.1). We decide piece by piece, record the decision here, and draw the HTML mockups later in this folder (one folder per screen, numbered iterations, and an `index.html` showcase at phone width). No tickets are written for the design work yet.
+Status: in progress. Two screens are defined so far (Home, New expedition). Both are drawn: Home (`home-v4`, ticket 2.1) and New expedition (`new-expedition-v1`, ticket 2.2), each approved. We decide piece by piece, record the decision here, and draw the HTML mockups later in this folder (one folder per screen, numbered iterations, and an `index.html` showcase at phone width). No tickets are written for the design work yet.
 
 This file describes what each screen shows and how it behaves. Product behavior and the data model live in [../SPEC.md](../SPEC.md), which stays the source of truth. A decision here that changes behavior or data is listed under "Spec changes these decisions imply" and applied to SPEC.md.
 
@@ -21,7 +21,7 @@ The agreed plan: the user researches design first, then design tickets are writt
 
 **Rules for design sessions** (also in `CLAUDE.md`): no atomic development, no one-file-per-commit rule and no tests. A feature branch per ticket still applies. Mockups use realistic sample data, which is mock only. A design session does not decide product behavior. If the spec or this file is silent, it lists an open question.
 
-**Where we are:** Home and New expedition are defined. Ticket 2.1 (Home mockup and the shared design foundations) is done: `project/design/home/home-v4.html` is the approved look, with the shared `shared/tokens.css` and `shared/components.css`. Ticket 2.2 (New expedition mockup) is written and ready for a session. Still open: the app's language, a dark theme, and the navigation structure.
+**Where we are:** Home and New expedition are defined. Ticket 2.1 (Home mockup and the shared design foundations) is done: `project/design/home/home-v4.html` is the approved look, with the shared `shared/tokens.css` and `shared/components.css`. Ticket 2.2 (New expedition mockup) is done: `project/design/new-expedition/new-expedition-v1.html` is approved, and added the form components (text field, date chips, search field, selectable peak row, action bar) to `shared/components.css`. Still open: the app's language, a dark theme, and the navigation structure.
 
 ## Principles
 
@@ -45,7 +45,7 @@ The agreed plan: the user researches design first, then design tickets are writt
 | # | Screen | Status |
 |---|---|---|
 | 1 | Home: now and next | Defined and drawn (`home-v4`) |
-| 2 | New expedition (includes the peak picker) | Defined |
+| 2 | New expedition (includes the peak picker) | Defined and drawn (`new-expedition-v1`) |
 | 3 | Expedition detail | Not started |
 | 4 | Route (climb) detail: planned, started, completed | Not started |
 | 5 | Start at the trailhead, and the in-progress view | Not started (next) |
