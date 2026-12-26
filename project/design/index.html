@@ -51,8 +51,24 @@
     { id: "many-peaks-in-progress", label: "Many peaks, in progress" },
     { id: "all-expeditions", label: "All expeditions (placeholder)" }
   ];
+  var newExpedition = [
+    { id: "empty", label: "1. Empty (nothing picked)" },
+    { id: "one-peak", label: "2. One peak" },
+    { id: "two-peaks", label: "3. Two peaks" },
+    { id: "three-peaks", label: "4. Three peaks" },
+    { id: "name-edited", label: "5. Name edited" },
+    { id: "date-picker", label: "6. Date picker open (stand-in)" },
+    { id: "date-chosen", label: "6b. Date chosen" },
+    { id: "search", label: "7. Search (ucka)" },
+    { id: "no-results", label: "8. No results" },
+    { id: "no-location", label: "9. Location unknown" },
+    { id: "keyboard-open", label: "10. Keyboard open" },
+    { id: "many-selected", label: "11. Six peaks picked" },
+    { id: "same-name", label: "12. Two peaks, same name" }
+  ];
   var pages = {
-    home: { label: "Home", versions: [{ file: "home/home-v1.html", states: home }, { file: "home/home-v2.html", states: home }, { file: "home/home-v3.html", states: home }, { file: "home/home-v4.html", states: home }] }
+    home: { label: "Home", versions: [{ file: "home/home-v1.html", states: home }, { file: "home/home-v2.html", states: home }, { file: "home/home-v3.html", states: home }, { file: "home/home-v4.html", states: home }] },
+    newExpedition: { label: "New expedition", versions: [{ file: "new-expedition/new-expedition-v1.html", states: newExpedition }] }
   };
 
   var tabsEl = document.getElementById("tabs");

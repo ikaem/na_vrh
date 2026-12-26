@@ -307,3 +307,238 @@ ul { list-style: none; }
   color: var(--color-on-warm-soft);
   font-size: var(--fs-sm);
 }
+
+
+/* =====================================================================
+   Added in ticket 2.2 (New expedition). Additions only: nothing above
+   this line changed. Reusable by later screens (for example the
+   single-select picker used by Add peak).
+   ===================================================================== */
+
+/* ---------- Fixed-height screen: only one region scrolls ----------
+   Use together with .screen. The header and the action bar stay in place,
+   and the region marked .scroll-region scrolls. */
+.screen--fixed {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.screen--fixed .screen__body { min-height: 0; gap: var(--space-3); padding-top: var(--space-2); }
+.scroll-region { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+/* ---------- Text field (label above, optional hint below) ---------- */
+.field { display: flex; flex-direction: column; gap: var(--space-1); }
+.field__label { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
+.field__input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--color-text-muted);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+}
+.field__input::placeholder { color: var(--color-text-muted); font-weight: var(--fw-regular); opacity: 1; }
+.field__input:focus,
+.field__input.is-focus { outline: 0; border-color: var(--color-focus); box-shadow: 0 0 0 2px var(--color-focus); }
+.field__hint { font-size: var(--fs-sm); color: var(--color-text-muted); }
+
+/* ---------- Date chip row: one chip is selected ----------
+   The selected chip has a check, a heavier border and a tonal fill,
+   so it never depends on color alone. */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Two by two: four chips never fit on one line at 360 px */
+.chips--grid { display: grid; grid-template-columns: 1fr 1fr; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: 0 10px;
+  border: 1.5px solid var(--color-text-muted);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chip .icon { width: 18px; height: 18px; }
+.chip[aria-pressed="true"] {
+  border: 2.5px solid var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-on-accent-soft);
+}
+
+/* One-line summary that stands in for the Name and When fields while the keyboard is up */
+.summary-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-1) var(--space-4);
+  border: 1.5px solid var(--color-text-muted);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.summary-row__main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.summary-row__name { font-weight: var(--fw-semibold); line-height: var(--lh-tight); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.summary-row__sub { font-size: var(--fs-sm); color: var(--color-text-muted); }
+
+/* ---------- Search field ---------- */
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding: 0 var(--space-1) 0 var(--space-4);
+  border: 1.5px solid var(--color-text-muted);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+.search:focus-within,
+.search.is-focus { border-color: var(--color-focus); box-shadow: 0 0 0 2px var(--color-focus); }
+.search__input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+}
+.search__input::placeholder { color: var(--color-text-muted); opacity: 1; }
+.search__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* ---------- Selectable peak row (multi-select) ----------
+   Selected = filled check box + tonal row + bold name. Not selected = empty box.
+   Name and elevation on the left, distance on the right when the location is known. */
+.pick-list { display: flex; flex-direction: column; }
+.pick-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 60px;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pick-list > :first-child .pick-row { border-top: 0; }
+.pick-row__box { flex: none; color: var(--color-text-muted); }
+.pick-row__box .icon { width: 28px; height: 28px; }
+.pick-row__box .icon-on { display: none; }
+.pick-row__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pick-row__name { font-weight: var(--fw-semibold); line-height: var(--lh-tight); }
+.pick-row__elev { color: var(--color-text-muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.pick-row__dist { flex: none; color: var(--color-text-muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pick-row[aria-checked="true"] { background: var(--color-accent-soft); }
+.pick-row[aria-checked="true"] .pick-row__box { color: var(--color-accent); }
+.pick-row[aria-checked="true"] .pick-row__box .icon-off { display: none; }
+.pick-row[aria-checked="true"] .pick-row__box .icon-on { display: block; }
+.pick-row[aria-checked="true"] .pick-row__name { font-weight: var(--fw-bold); }
+.pick-row[aria-checked="true"] .pick-row__elev,
+.pick-row[aria-checked="true"] .pick-row__dist { color: var(--color-on-accent-soft); }
+
+/* One-line caption above a list (sort order, result count) */
+.list-caption { font-size: var(--fs-sm); color: var(--color-text-muted); padding: 0 var(--space-1); }
+
+/* Message inside a list region (no results) */
+.list-empty { padding: var(--space-8) var(--space-4); text-align: center; color: var(--color-text-muted); }
+.list-empty .icon { width: 40px; height: 40px; margin-bottom: var(--space-2); }
+.list-empty__title { color: var(--color-text); font-weight: var(--fw-semibold); }
+
+/* ---------- Bottom action bar: stays in place, holds the primary button ---------- */
+.action-bar {
+  flex: none;
+  margin: 0 calc(-1 * var(--space-4));
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+/* Disabled buttons (Create with nothing picked): quieter, still readable (4.7:1) */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--color-divider);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* ---------- Mockup-only stand-ins (not real components) ---------- */
+/* Keyboard placeholder block. The screen above it is shortened by --kb-h. */
+.screen--keyboard { height: calc(100vh - var(--kb-h, 300px)); height: calc(100dvh - var(--kb-h, 300px)); }
+.keyboard-mock {
+  width: 100%;
+  max-width: 430px;
+  height: var(--kb-h, 300px);
+  margin: 0 auto;
+  padding: var(--space-2) 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #d3d6da;
+  color: #2b2f2c;
+  font-size: var(--fs-sm);
+}
+.keyboard-mock__tag { text-align: center; font-weight: var(--fw-semibold); }
+.keyboard-mock__row { flex: 1; display: flex; gap: 5px; justify-content: center; }
+.keyboard-mock__key { flex: 1; max-width: 36px; border-radius: 6px; background: #ffffff; box-shadow: 0 1px 0 rgba(0,0,0,0.25); }
+.keyboard-mock__key--wide { flex: 1.5; max-width: 52px; background: #aeb3ba; }
+.keyboard-mock__key--space { flex: 5; max-width: none; }
+
+/* Stand-in for the system date dialog: a bottom sheet with a month grid */
+.sheet-backdrop { position: fixed; inset: 0; display: flex; align-items: flex-end; justify-content: center; background: rgba(43, 47, 44, 0.45); }
+.sheet { width: 100%; max-width: 430px; padding: var(--space-2) 4px var(--space-3); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--color-surface); }
+.sheet__head { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-1); }
+.sheet__title { font-size: var(--fs-lg); font-weight: var(--fw-semibold); }
+.sheet__actions { display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-2) var(--space-2) 0; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cal__dow { display: flex; align-items: center; justify-content: center; height: 36px; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
+.cal__day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.cal__day--today { box-shadow: inset 0 0 0 2px var(--color-text-muted); }
+.cal__day[aria-pressed="true"] { background: var(--color-accent); color: var(--color-on-accent); font-weight: var(--fw-bold); }
