@@ -66,9 +66,24 @@
     { id: "many-selected", label: "11. Six peaks picked" },
     { id: "same-name", label: "12. Two peaks, same name" }
   ];
+  var detect = [
+    { id: "confirm", label: "D1. Confirm (2 peaks left)" },
+    { id: "confirm-last", label: "D1b. Confirm (1 peak left)" },
+    { id: "permission", label: "D2. Permission" },
+    { id: "permission-denied", label: "D3. Permission denied" },
+    { id: "finding", label: "D4. Finding location" },
+    { id: "finding-slow", label: "D4b. Finding, slow" },
+    { id: "collecting", label: "D5. Collecting" },
+    { id: "found", label: "D6. Found" },
+    { id: "reached", label: "D7. Reached" },
+    { id: "reached-last", label: "D7b. Reached, last peak" },
+    { id: "not-found", label: "D8. Not found" },
+    { id: "no-fix", label: "D9. No fix" }
+  ];
   var pages = {
     home: { label: "Home", versions: [{ file: "home/home-v1.html", states: home }, { file: "home/home-v2.html", states: home }, { file: "home/home-v3.html", states: home }, { file: "home/home-v4.html", states: home }] },
-    newExpedition: { label: "New expedition", versions: [{ file: "new-expedition/new-expedition-v1.html", states: newExpedition }] }
+    newExpedition: { label: "New expedition", versions: [{ file: "new-expedition/new-expedition-v1.html", states: newExpedition }] },
+    detect: { label: "Detect", versions: [{ file: "detect/detect-v1.html", states: detect }] }
   };
 
   var tabsEl = document.getElementById("tabs");
