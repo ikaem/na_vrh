@@ -158,7 +158,7 @@ Several routes can be started at the same time, including in v1. Starting an exp
 
 **One expedition in progress at a time.** Starting another expedition opens a confirmation that says the current one will end (for example "Velebit traverse ends with 1 peak not reached"). The user can cancel. If confirmed, the current expedition ends and the new one starts.
 
-**Ending an expedition.** An expedition ends in three ways: automatically when every route is completed; when another expedition is started (after the confirmation above); or with an **End expedition** action, a quiet action in focus mode. The end time is stored (`closed_at`, section 10). An ended expedition is completed (every route reached) or partly completed (at least one route not reached).
+**Ending an expedition.** An expedition ends in three ways: automatically when every route is completed; when another expedition is started (after the confirmation above); or with an **End expedition** action, a quiet action in focus mode and on the expedition screen. It asks for a confirmation first, naming the peaks that will be marked not reached. The end time is stored (`closed_at`, section 10). An ended expedition is completed (every route reached) or partly completed (at least one route not reached).
 
 **Not reached** is derived: it is a route that is not completed in an ended expedition. It is not a route state. The expedition keeps the peak in its record, marked as not reached.
 

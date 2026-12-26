@@ -1,6 +1,6 @@
 # na_vrh - Screens (design spec)
 
-Status: in progress. Three screens are defined so far (Home, New expedition, Detect). The first two are drawn (Detect is next, ticket 2.3): Home (`home-v4`, ticket 2.1) and New expedition (`new-expedition-v1`, ticket 2.2), each approved. We decide piece by piece, record the decision here, and draw the HTML mockups later in this folder (one folder per screen, numbered iterations, and an `index.html` showcase at phone width). No tickets are written for the design work yet.
+Status: in progress. Four screens are defined so far (Home, New expedition, Detect, Expedition). The first two are drawn (Detect is ticket 2.3 and Expedition is ticket 2.4): Home (`home-v4`, ticket 2.1) and New expedition (`new-expedition-v1`, ticket 2.2), each approved. We decide piece by piece, record the decision here, and draw the HTML mockups later in this folder (one folder per screen, numbered iterations, and an `index.html` showcase at phone width). No tickets are written for the design work yet.
 
 This file describes what each screen shows and how it behaves. Product behavior and the data model live in [../SPEC.md](../SPEC.md), which stays the source of truth. A decision here that changes behavior or data is listed under "Spec changes these decisions imply" and applied to SPEC.md.
 
@@ -50,7 +50,7 @@ The agreed plan: the user researches design first, then design tickets are writt
 |---|---|---|
 | 1 | Home: now and next | Defined and drawn (`home-v4`) |
 | 2 | New expedition (includes the peak picker) | Defined and drawn (`new-expedition-v1`) |
-| 3 | Expedition screen: what a card or row opens. It adapts to one peak (a plain climb) or several | Not started |
+| 3 | Expedition screen: what a card or row opens. It adapts to one peak (a plain climb) or several, and to the expedition's status | Defined, ticket 2.4 |
 | 4 | Route (peak) screen, opened from a peak row of a multi-peak expedition: planned, started, completed, not reached | Not started |
 | 5 | Start: the confirmation sheet (with the "ends the current expedition" warning). Part of the Home follow-ups | Not started |
 | 6 | Detect: one screen that steps through states: confirmation, location permission, finding a fix, collecting ("stand still about 10 seconds") | Defined, ticket 2.3 |
@@ -193,6 +193,37 @@ Screens 6 and 7 of the inventory. Opened from the Detect button on Home (focus m
 - **The screen stays awake** during D4 and D5.
 - **Start is not part of this screen** and never blocks on location. See "Cross-cutting decisions".
 
+## 4. Expedition screen
+
+Screen 3 of the inventory. What a card or row opens, from Home, All expeditions and History. It answers "what is this trip and where does it stand" and holds the few actions on a trip.
+
+**One screen that adapts,** in two ways:
+- **By peak count.** A single-peak expedition with nothing extra looks like a plain climb: no peak list, just the peak (the "Expedition UI rule" in SPEC.md section 3).
+- **By status:** planned, in progress, completed, or partly completed.
+
+**Layout**
+
+| Part | Content |
+|---|---|
+| Top bar | Back, the expedition name, and a "more" menu |
+| Summary | Status and dates, for example "Planned Sun 20 Dec", "In progress, 2 h 10 min" (live, hours and minutes), "Completed 19 Dec" |
+| Peaks | One row per peak with a marker (planned, on the way, reached with the time and duration, not reached). A multi-peak row has a chevron, drawn without a link, because the Route screen is not designed yet. An **Add peak** row sits at the bottom of active expeditions (only a button, the single-select picker is a later screen) |
+| Main action | **Start** (planned) or **Detect** (in progress), with the same confirmations as on Home, acting in place. Ended expeditions have none |
+| Quiet actions | **End expedition** (in progress, asks first), **Leave as not reached** (ended with not reached peaks, one action for the whole expedition) |
+| "More" menu | Rename, Change date (planned only), Delete expedition |
+
+**Not reached peaks** (ended expeditions) each have their own **Mark as reached** button on the row, acting in place by opening a sheet to enter the time. This can be adjusted later if it turns out to be wrong.
+
+**Confirmations:** **End expedition** asks first and names the peaks that will be marked not reached, for example "Sveto brdo and Dinara will be marked not reached". **Delete expedition** always asks first and says that its peaks, times and photos are removed. Active expeditions can be deleted too.
+
+**Decisions**
+- **Start and Detect are here too,** and behave exactly as on Home.
+- **Photos and notes are not in the mockup.** They belong to the photos epic, and the layout can make room later.
+- **Moving a route between expeditions** is left out of the MVP (it stays in SPEC.md section 8).
+- **Removing a peak** belongs on the Route screen, later. This screen only has Add peak.
+- **Home focus mode.** It already shows the expedition in progress, so the in-progress version of this screen is reached from All expeditions. Whether Home's focus card links here is decided when Home v5 is planned.
+- **The Mark as reached sheet** is drawn in a simple version. The default time and the duration stay open questions.
+
 ## Cross-cutting decisions
 
 Behavior shared by several screens. The spec has the full text: SPEC.md sections 3, 6.4 and 6A.
@@ -249,6 +280,7 @@ Applied to [../SPEC.md](../SPEC.md) (draft v0.6), the cross-cutting decisions:
 - **Marking a peak as reached by hand:** which time does the form offer by default, and is the duration left empty or calculated?
 - **"Not correct" after a peak is found:** choosing another peak is future work.
 - **Detect timeout:** 60 seconds for finding a fix is a placeholder, to be tuned on a real phone.
+- **Mark as reached sheet:** which time does it offer by default, and is the duration left empty or calculated? (Same as the question above, now drawn in ticket 2.4.)
 - **Where Done leads after a Detect:** Home for now. Reconsider once the expedition screen exists.
 - **A peak added to an expedition that is already in progress.** Start starts all routes together, so a route added later has no start. Does it start immediately, with the expedition's start time and fix, or stay planned until the user starts it? (Also recorded as open question 8 in SPEC.md.)
 - **New expedition in focus mode.** Now it is only on All expeditions, and starting another ends the current one after a confirmation. Should a small "+" stay in the top bar?
