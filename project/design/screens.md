@@ -1,6 +1,6 @@
 # na_vrh - Screens (design spec)
 
-Status: in progress. Two screens are defined so far (Home, New expedition). Both are drawn: Home (`home-v4`, ticket 2.1) and New expedition (`new-expedition-v1`, ticket 2.2), each approved. We decide piece by piece, record the decision here, and draw the HTML mockups later in this folder (one folder per screen, numbered iterations, and an `index.html` showcase at phone width). No tickets are written for the design work yet.
+Status: in progress. Three screens are defined so far (Home, New expedition, Detect). The first two are drawn (Detect is next, ticket 2.3): Home (`home-v4`, ticket 2.1) and New expedition (`new-expedition-v1`, ticket 2.2), each approved. We decide piece by piece, record the decision here, and draw the HTML mockups later in this folder (one folder per screen, numbered iterations, and an `index.html` showcase at phone width). No tickets are written for the design work yet.
 
 This file describes what each screen shows and how it behaves. Product behavior and the data model live in [../SPEC.md](../SPEC.md), which stays the source of truth. A decision here that changes behavior or data is listed under "Spec changes these decisions imply" and applied to SPEC.md.
 
@@ -52,9 +52,9 @@ The agreed plan: the user researches design first, then design tickets are writt
 | 2 | New expedition (includes the peak picker) | Defined and drawn (`new-expedition-v1`) |
 | 3 | Expedition screen: what a card or row opens. It adapts to one peak (a plain climb) or several | Not started |
 | 4 | Route (peak) screen, opened from a peak row of a multi-peak expedition: planned, started, completed, not reached | Not started |
-| 5 | Start: the confirmation (with the "ends the current expedition" warning) | Not started |
-| 6 | Detect: the confirmation, which is also the "getting ready" screen (stand still about 10 seconds), plus location permission and finding a fix | Not started |
-| 7 | Detect: the result (a peak found and confirmed with a small "Not correct", nothing within tolerance, no fix) | Not started |
+| 5 | Start: the confirmation sheet (with the "ends the current expedition" warning). Part of the Home follow-ups | Not started |
+| 6 | Detect: one screen that steps through states: confirmation, location permission, finding a fix, collecting ("stand still about 10 seconds") | Defined, ticket 2.3 |
+| 7 | Detect: the result states on the same screen (a peak found and confirmed with a small "Not correct", reached, nothing within tolerance, no fix) | Defined, ticket 2.3 |
 | 8 | History: all expeditions and ascents, with search | Not started |
 | 9 | Add a past climb (manual entry) | Not started |
 | 10 | Edit forms (expedition, climb) | Not started |
@@ -166,6 +166,33 @@ Normal mode                            Focus mode
 - No regional names (such as "Velebit traverse"): the peak data has no mountain range. The user can type one.
 - This is a small pure function from a list of peak names to a name, so it gets unit tests first when implemented.
 
+## 3. Detect
+
+Screens 6 and 7 of the inventory. Opened from the Detect button on Home (focus mode), after which this screen takes over.
+
+**One full screen that steps through states, not several screens.** The user has to stay on it for about 10 seconds, and a sheet would be easy to dismiss by accident. Everything on it works offline.
+
+| Id | State | What the user sees |
+|---|---|---|
+| D1 | `confirm` | "Detect your summit?" The expedition name and how many peaks are left, and a note that no signal is needed. Buttons: **Detect** (primary) and Cancel |
+| D2 | `permission` | Shown only when precise location is off. Why precise location is needed. Buttons: Allow, and Cancel |
+| D3 | `permission-denied` | Location denied, or only approximate location granted. Detect cannot work without precise location. Button: Open settings, and Cancel |
+| D4 | `finding` | "Finding your location..." with the accuracy shown improving, and Cancel |
+| D5 | `collecting` | "Stand still for about 10 seconds", a progress ring and the readings counted, and Cancel |
+| D6 | `found` | Peak name, elevation and how far away it is. Buttons: **Confirm** (primary) and a small "Not correct" |
+| D7 | `reached` | A quiet confirmation with the time and the progress ("2 of 3 reached"). Button: Done. After the last peak it says the expedition is complete |
+| D8 | `not-found` | "You are 85 m from Sljeme", with the tolerance used. The expedition keeps running. Buttons: Try again and Close |
+| D9 | `no-fix` | "Couldn't get a good location" after the timeout, with a short tip (a clear view of the sky). Buttons: Try again and Close |
+
+**Decisions**
+- **Cancel while finding or collecting discards everything.** Nothing is stored. Only a finished collection that is resolved counts as an attempt.
+- **The fix timeout is a placeholder of 60 seconds,** to be tuned on a real phone.
+- **"Not correct" is drawn as a small link only,** with nothing behind it. Choosing another peak is future work.
+- **After Done (D7),** the user goes back to Home, in focus mode, or to the expedition screen once it exists. To be reconsidered then.
+- **Failed attempts (D8 and D9) show nothing about stored readings.**
+- **The screen stays awake** during D4 and D5.
+- **Start is not part of this screen** and never blocks on location. See "Cross-cutting decisions".
+
 ## Cross-cutting decisions
 
 Behavior shared by several screens. The spec has the full text: SPEC.md sections 3, 6.4 and 6A.
@@ -176,13 +203,14 @@ Behavior shared by several screens. The spec has the full text: SPEC.md sections
 4. **The not reached reminder** is a quiet line inside the app, on Home in normal mode only. No system notification, because the app must not be annoying. It goes away when the user dismisses it for that expedition ("Leave as not reached"), when every peak has been marked reached, or after N days (default 7).
 5. **Active and ended.** Home and All expeditions show active expeditions (planned or in progress). History shows ended ones, completed or partly completed.
 6. **Detect checks the nearest unreached peak** of the expedition in progress. The user confirms the peak found. A small "Not correct" option lets them choose another peak (future work, not drawn yet).
-7. **Start and Detect ask first.** The Detect confirmation is also the "getting ready" screen, telling the user to stand still for about 10 seconds.
+7. **Start and Detect ask first.** The Detect confirmation is the first state of the Detect screen, which then steps through getting ready (stand still for about 10 seconds) and the result.
+   - **Start never blocks on location.** It asks for the location and takes a start fix if it can. If permission is denied or there is no fix, the expedition starts anyway, without a start fix.
 8. **Taps:** Start and Detect act in place. Tapping a card or a row opens the expedition screen, which adapts to one peak (a plain climb) or several. A peak row in a multi-peak expedition opens that peak's own screen.
 
 ## Mockup follow-ups
 
 The Home mockup (`home-v4`) was drawn before the decisions above. A later design ticket needs to add:
-- the **Start** and **Detect** confirmations (screens 5 and 6), including the "ends the current expedition" warning in the Start confirmation;
+- the **Start** confirmation sheet (screen 5), including the "ends the current expedition" warning (the Detect confirmation is part of ticket 2.3, the Detect flow);
 - the quiet **End expedition** action in focus mode;
 - the **not reached reminder line** in normal mode, and a state that shows it;
 - the **Not reached** screen the line opens (screen 15b).
@@ -220,6 +248,8 @@ Applied to [../SPEC.md](../SPEC.md) (draft v0.6), the cross-cutting decisions:
 - **How long the not reached reminder stays:** 7 days is a proposal. Is it right?
 - **Marking a peak as reached by hand:** which time does the form offer by default, and is the duration left empty or calculated?
 - **"Not correct" after a peak is found:** choosing another peak is future work.
+- **Detect timeout:** 60 seconds for finding a fix is a placeholder, to be tuned on a real phone.
+- **Where Done leads after a Detect:** Home for now. Reconsider once the expedition screen exists.
 - **A peak added to an expedition that is already in progress.** Start starts all routes together, so a route added later has no start. Does it start immediately, with the expedition's start time and fix, or stay planned until the user starts it? (Also recorded as open question 8 in SPEC.md.)
 - **New expedition in focus mode.** Now it is only on All expeditions, and starting another ends the current one after a confirmation. Should a small "+" stay in the top bar?
 - **What "and N more" does:** expand in place, or open the expedition.

@@ -44,7 +44,7 @@ Creating an expedition picks one or more peaks and creates a route for each. A r
 1. **Plan:** from Home, the user chooses **New expedition**. On one screen they pick one or more peaks from the peak list (section 5), optionally set a planned date (a calendar day; the default is no date), and can edit the suggested name (see "Default name" below). Creating it makes an expedition with one route per peak, and returns to Home. Can be done at home.
 2. **Add more peaks (optional):** later, the user adds another peak to the same expedition (**Add peak**).
 3. **Photos (any time):** photos can be added to the expedition or to one of its routes from the moment it is planned, even before any top is reached (see section 9).
-4. **Start (optional):** at the trailhead, the user presses **Start** on the expedition. A confirmation opens first, so it never starts by accident. Once confirmed, it starts all the expedition's routes together, with the same start time and the same GPS fix (see 6A). Start never depends on the planned date. If another expedition is in progress, the same confirmation says that it will end (see 6A).
+4. **Start (optional):** at the trailhead, the user presses **Start** on the expedition. A confirmation opens first, so it never starts by accident. Once confirmed, it starts all the expedition's routes together, with the same start time and the same GPS fix (see 6A). Start never depends on the planned date. If another expedition is in progress, the same confirmation says that it will end (see 6A). Start never blocks on location: it asks for the location and takes a fix if it can, but if permission is denied or there is no fix, the expedition starts anyway without a start fix.
 5. **Detect:** on the summit, the user taps **Detect** on the expedition. A confirmation opens first. It is also the "getting ready" screen: it tells the user to stand still for about 10 seconds.
 6. **Collect:** app waits for a good GPS fix, then collects readings (see 6).
 7. **Resolve:** the app computes a position and compares it with the expedition's unreached peaks, using the tolerance (see 6.4).
@@ -112,6 +112,9 @@ Several routes can be started at the same time, including in v1. Starting an exp
 **6.1 Preconditions**
 - Wait for a usable fix before collecting (initial target: accuracy under about 20 m). Show "Finding your location..." meanwhile.
 - If location permission is denied or only approximate location is granted, explain that precise location is required.
+- If no usable fix arrives within a timeout (a placeholder of 60 seconds, to be tuned on a real phone), stop and tell the user, with a Try again option.
+- Keep the screen awake while finding a fix and collecting readings.
+- Cancelling while finding a fix or collecting discards everything. Nothing is stored. Only a finished collection that is resolved (found or not within tolerance) counts as an attempt (see section 15, item 4).
 
 **6.2 Reading collection**
 - Collect multiple readings over a short window (e.g. 5 to 10 readings, roughly 10 seconds; "hold still").
@@ -350,7 +353,7 @@ Rules for the pipeline and the job:
 
 1. Averaging vs triangulation: test both on real hikes, then decide.
 2. Which peak name to display (`name`, `name:hr`, `alt_name`)?
-3. Default tolerance value, and the accuracy threshold to start collecting.
+3. Default tolerance value, the accuracy threshold to start collecting, and the timeout for finding a fix (placeholder 60 seconds).
 4. Retention of failed attempts and their raw readings.
 5. Export and import (see section 12 for the current leaning):
    - Is the export a manually saved file, or an automatic backup to the cloud?
