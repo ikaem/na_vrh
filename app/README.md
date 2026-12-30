@@ -115,6 +115,26 @@ To add a route:
 2. Add a `GoRoute` for it in `createAppRouter` (`lib/src/app_router.dart`), using the constant as its `path`.
 3. Pass IDs in the path, not whole objects. The screen reads the id from `state.pathParameters`, which is already decoded, and loads its data from the database.
 
+## Design system
+
+The design tokens live in `lib/src/core/theme/` and mirror [`project/design/shared/tokens.css`](../project/design/shared/tokens.css). If the approved look changes, change both.
+
+| File | Holds |
+|---|---|
+| `app_palette.dart` | the colors, as a `ThemeExtension` |
+| `app_dimensions.dart` | spacing, corner radii and sizes |
+| `app_theme.dart` | `AppTheme.light`: the color scheme and type scale |
+
+**Widgets never hard-code a color or a size.**
+
+- Colors come from the `ColorScheme` where there is a standard slot (`Theme.of(context).colorScheme.primary` for the accent), and from `context.palette` for the rest (`warm`, `panel`, `accentSoft`). Do not mix the two for the same color in one widget.
+- Sizes come from `AppSpacing`, `AppRadius` and `AppSizes`.
+- Text styles come from `Theme.of(context).textTheme`.
+
+**Contrast is tested.** The app is used outdoors, so text must reach 4.5 to 1 against its background (3 to 1 for the focus ring). `test/src/core/theme/app_palette_test.dart` checks each pair the design uses, and that its ratio has not moved by more than 0.02. When a test fails, change the color, not the test. If the approved look itself changes, update `tokens.css`, the palette and the recorded ratios together. If a widget puts text on a new pair of colors, add that pair to the test.
+
+**Dark theme:** not chosen. Adding one later means a second `AppPalette` and a second `ThemeData`, with no widget changes, which is why the palette is a `ThemeExtension`.
+
 ## Project structure and conventions
 
 ```
@@ -127,7 +147,8 @@ app/
 │       ├── app_router.dart       # route table and router provider
 │       ├── not_found_screen.dart # router error page
 │       ├── core/                 # shared helpers with no feature knowledge
-│       │   └── routing/          # route path constants and builders
+│       │   ├── routing/          # route path constants and builders
+│       │   └── theme/            # palette, dimensions and ThemeData
 │       ├── data/
 │       │   └── database/         # Drift database, tables, migrations
 │       └── features/
