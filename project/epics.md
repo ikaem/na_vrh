@@ -68,13 +68,25 @@ Epic numbers changed when Design was added as epic 2: the epics that were number
     Depends on: 14.
 
 16. **Design system in Flutter** (design/shared/, design/screens.md)
-    The approved look as a Flutter theme and shared widgets, built once so the screen epics reuse them: the colors, type and spacing from `tokens.css`, and the shared components from `components.css` (buttons, cards, list rows, peak markers, status chip, form fields, date chips, sheet and dialog, action bar, top bar entries). Replaces the placeholder Home screen's default look. Needs the design tickets 2.1 to 2.6 to be done, so every component is known.
+    The approved look as a Flutter theme and shared widgets, built once so the screen epics reuse them. Tickets (in `project/tickets/epic_16/`, in this order):
+    - 16.1 Design tokens and app theme (the palette as a `ThemeExtension`, dimensions, the `TextTheme`, contrast tests).
+    - 16.2 Buttons (primary, secondary, compact, text, quiet, and the round icon button).
+    - 16.3 Icons (the 29 mockup SVGs through `flutter_svg`, `AppIcon`).
+    - 16.4 Cards, tiles and status indicators (card, icon and date tiles, state marker, status chip, progress segments, hint).
+    - 16.5 Lists and rows (list row, peak row, add row, month header, list caption and message).
+    - 16.6 Form controls (text field, search field, choice chip, pick row).
+    - 16.7 Overlays and pickers (action bar, sheet, confirmation dialog, menu, themed date and time pickers).
+    - 16.8 Screen structure (screen frame, top bar, labeled top bar entries, status and empty block).
+    - 16.9 Progress and time displays (duration text, elapsed time, progress ring, activity indicator, the big New expedition action).
+    - 16.10 Widget catalog (a debug-only screen with every widget, and a smoke test at 360 px and a large font size).
+
+    The placeholder Home screen keeps its default look until the screen epics build the real screens. It needs the design tickets 2.1 to 2.6 to be done, so every component is known (they are).
     Depends on: 1, and on 2 for the components it builds.
 
 ## Suggested order
 
 Design (2) is done for the screens a working app needs, ahead of the epics that build them. More design tickets (the todo list) come later.
 
-First usable version: 1 (done), 16, 3, 4 (alphabetical first), 5, 8 (part A), 7, then the first slice of 9. That reaches "plan a peak, start, detect it, see it in History".
+First usable version: 1 (done), 16 (tickets 16.1 to 16.10 in order, the catalog last as a check), 3, 4 (alphabetical first), 5, 8 (part A), 7, then the first slice of 9. That reaches "plan a peak, start, detect it, see it in History".
 
 Then 8 (part B), 6, 10, 11, 12, 13 and 14 in any order, with 15 last. The post-MVP items in the todo (test mode, the not reached reminder, the rest of History, localization) are scheduled after the first usable version.
