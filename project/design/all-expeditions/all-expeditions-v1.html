@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>na_vrh - All expeditions v1</title>
+<link rel="stylesheet" href="../shared/tokens.css" />
+<link rel="stylesheet" href="../shared/components.css" />
+</head>
+<body>
+
+<!-- Icon sprite (inline SVG, no network) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3 19l6-10 3.5 5.5L15 11l6 8z"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17v.01"/></symbol>
+</svg>
+
+<div class="screen screen--fixed" data-state="empty">
+  <header class="topbar">
+    <div class="topbar__lead">
+      <a class="icon-btn" href="../home/home-v4.html" aria-label="Back to Home"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <h1 class="topbar__title">All expeditions</h1>
+    </div>
+  </header>
+  <main class="screen__body">
+    <div class="empty">
+      <div class="empty__icon"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></div>
+      <h2 class="empty__title">No active expeditions</h2>
+      <p class="empty__text">Plan your next climb.</p>
+    </div>
+  </main>
+  <div class="action-bar"><a class="btn btn--primary" href="../new-expedition/new-expedition-v1.html#empty"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New expedition</a></div>
+</div>
+
+<div class="screen screen--fixed" data-state="planned">
+  <header class="topbar">
+    <div class="topbar__lead">
+      <a class="icon-btn" href="../home/home-v4.html" aria-label="Back to Home"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <h1 class="topbar__title">All expeditions</h1>
+    </div>
+  </header>
+  <main class="screen__body">
+    <h2 class="list-caption" id="planned-planned">Planned</h2>
+    <div class="card card--flush card--scroll">
+      <ul class="scroll-region" aria-labelledby="planned-planned">
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Sljeme <span class="list-row__elev">1033 m</span></span><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Today</span></a>
+          <a class="btn btn--compact" href="#start-confirm" aria-label="Start Sljeme">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned"><span class="list-row__name">Sv. Jure and Klek</span><span class="list-row__sub">Sun 20 Dec</span><span class="list-row__sub">2 peaks</span></a>
+          <a class="btn btn--compact" href="#planned" aria-label="Start Sv. Jure and Klek">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Veliki Risnjak <span class="list-row__elev">1528 m</span></span><span class="list-row__sub">Sat 9 Jan</span></a>
+          <a class="btn btn--compact" href="#planned" aria-label="Start Veliki Risnjak">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Dinara <span class="list-row__elev">1831 m</span></span><span class="list-row__sub">No date</span></a>
+          <a class="btn btn--compact" href="#planned" aria-label="Start Dinara">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned"><span class="list-row__name">Vaganski vrh and 2 more</span><span class="list-row__sub">No date</span><span class="list-row__sub">3 peaks</span></a>
+          <a class="btn btn--compact" href="#planned" aria-label="Start Vaganski vrh and 2 more">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Vojak (Učka) <span class="list-row__elev">1401 m</span></span><span class="list-row__sub">Planned for 12 Dec</span><span class="status-chip status-chip--small status-chip--partly"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Past date</span></a>
+          <a class="btn btn--compact" href="#planned" aria-label="Start Vojak (Učka)">Start</a>
+        </li>
+      </ul>
+    </div>
+  </main>
+  <div class="action-bar"><a class="btn btn--primary" href="../new-expedition/new-expedition-v1.html#empty"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New expedition</a></div>
+</div>
+
+<div class="screen screen--fixed" data-state="in-progress">
+  <header class="topbar">
+    <div class="topbar__lead">
+      <a class="icon-btn" href="../home/home-v4.html" aria-label="Back to Home"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <h1 class="topbar__title">All expeditions</h1>
+    </div>
+  </header>
+  <main class="screen__body">
+    <section aria-label="In progress">
+      <div class="card running">
+        <div class="running__row">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#in-progress"><span class="list-row__name">Velebit traverse</span><span class="marker marker--started"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg>In progress, 2 h 10 min</span></a>
+          <a class="btn btn--compact" href="#in-progress">Detect</a>
+        </div>
+        <div class="segments"><div class="segments__bar" aria-hidden="true"><span class="segments__seg segments__seg--done"></span><span class="segments__seg"></span><span class="segments__seg"></span></div><span class="segments__label">1 of 3 reached</span></div>
+      </div>
+    </section>
+    <h2 class="list-caption" id="planned-in-progress">Planned</h2>
+    <div class="card card--flush card--scroll">
+      <ul class="scroll-region" aria-labelledby="planned-in-progress">
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Sljeme <span class="list-row__elev">1033 m</span></span><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Today</span></a>
+          <a class="btn btn--compact" href="#start-confirm-ends-current" aria-label="Start Sljeme">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned"><span class="list-row__name">Sv. Jure and Klek</span><span class="list-row__sub">Sun 20 Dec</span><span class="list-row__sub">2 peaks</span></a>
+          <a class="btn btn--compact" href="#in-progress" aria-label="Start Sv. Jure and Klek">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Veliki Risnjak <span class="list-row__elev">1528 m</span></span><span class="list-row__sub">Sat 9 Jan</span></a>
+          <a class="btn btn--compact" href="#in-progress" aria-label="Start Veliki Risnjak">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Dinara <span class="list-row__elev">1831 m</span></span><span class="list-row__sub">No date</span></a>
+          <a class="btn btn--compact" href="#in-progress" aria-label="Start Dinara">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned"><span class="list-row__name">Vaganski vrh and 2 more</span><span class="list-row__sub">No date</span><span class="list-row__sub">3 peaks</span></a>
+          <a class="btn btn--compact" href="#in-progress" aria-label="Start Vaganski vrh and 2 more">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Vojak (Učka) <span class="list-row__elev">1401 m</span></span><span class="list-row__sub">Planned for 12 Dec</span><span class="status-chip status-chip--small status-chip--partly"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Past date</span></a>
+          <a class="btn btn--compact" href="#in-progress" aria-label="Start Vojak (Učka)">Start</a>
+        </li>
+      </ul>
+    </div>
+  </main>
+  <div class="action-bar"><a class="btn btn--primary" href="../new-expedition/new-expedition-v1.html#empty"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New expedition</a></div>
+</div>
+
+<div class="screen screen--fixed" data-state="many">
+  <header class="topbar">
+    <div class="topbar__lead">
+      <a class="icon-btn" href="../home/home-v4.html" aria-label="Back to Home"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <h1 class="topbar__title">All expeditions</h1>
+    </div>
+  </header>
+  <main class="screen__body">
+    <section aria-label="In progress">
+      <div class="card running">
+        <div class="running__row">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#in-progress"><span class="list-row__name">Velebit traverse</span><span class="marker marker--started"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg>In progress, 2 h 10 min</span></a>
+          <a class="btn btn--compact" href="#many">Detect</a>
+        </div>
+        <div class="segments"><div class="segments__bar" aria-hidden="true"><span class="segments__seg segments__seg--done"></span><span class="segments__seg"></span><span class="segments__seg"></span></div><span class="segments__label">1 of 3 reached</span></div>
+      </div>
+    </section>
+    <h2 class="list-caption" id="planned-many">Planned</h2>
+    <div class="card card--flush card--scroll">
+      <ul class="scroll-region" aria-labelledby="planned-many">
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Sljeme <span class="list-row__elev">1033 m</span></span><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Today</span></a>
+          <a class="btn btn--compact" href="#start-confirm-ends-current" aria-label="Start Sljeme">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned"><span class="list-row__name">Sv. Jure and Klek</span><span class="list-row__sub">Sun 20 Dec</span><span class="list-row__sub">2 peaks</span></a>
+          <a class="btn btn--compact" href="#many" aria-label="Start Sv. Jure and Klek">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Japetić <span class="list-row__elev">879 m</span></span><span class="list-row__sub">Sun 27 Dec</span></a>
+          <a class="btn btn--compact" href="#many" aria-label="Start Japetić">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Ivanščica <span class="list-row__elev">1061 m</span></span><span class="list-row__sub">Sat 2 Jan</span></a>
+          <a class="btn btn--compact" href="#many" aria-label="Start Ivanščica">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Veliki Risnjak <span class="list-row__elev">1528 m</span></span><span class="list-row__sub">Sat 9 Jan</span></a>
+          <a class="btn btn--compact" href="#many" aria-label="Start Veliki Risnjak">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Sveta Gera <span class="list-row__elev">1178 m</span></span><span class="list-row__sub">Sat 16 Jan</span></a>
+          <a class="btn btn--compact" href="#many" aria-label="Start Sveta Gera">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Bjelolasica <span class="list-row__elev">1534 m</span></span><span class="list-row__sub">Sat 6 Feb</span></a>
+          <a class="btn btn--compact" href="#many" aria-label="Start Bjelolasica">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned"><span class="list-row__name">Velebit and Biokovo grand traverse</span><span class="list-row__sub">Sat 20 Feb</span><span class="list-row__sub">6 peaks</span></a>
+          <a class="btn btn--compact" href="#many" aria-label="Start Velebit and Biokovo grand traverse">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Dinara <span class="list-row__elev">1831 m</span></span><span class="list-row__sub">No date</span></a>
+          <a class="btn btn--compact" href="#many" aria-label="Start Dinara">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned"><span class="list-row__name">Vaganski vrh and 2 more</span><span class="list-row__sub">No date</span><span class="list-row__sub">3 peaks</span></a>
+          <a class="btn btn--compact" href="#many" aria-label="Start Vaganski vrh and 2 more">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Snježnik <span class="list-row__elev">1506 m</span></span><span class="list-row__sub">No date</span></a>
+          <a class="btn btn--compact" href="#many" aria-label="Start Snježnik">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Vojak (Učka) <span class="list-row__elev">1401 m</span></span><span class="list-row__sub">Planned for 12 Dec</span><span class="status-chip status-chip--small status-chip--partly"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Past date</span></a>
+          <a class="btn btn--compact" href="#many" aria-label="Start Vojak (Učka)">Start</a>
+        </li>
+      </ul>
+    </div>
+  </main>
+  <div class="action-bar"><a class="btn btn--primary" href="../new-expedition/new-expedition-v1.html#empty"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New expedition</a></div>
+</div>
+
+<div class="screen screen--fixed" data-state="start-confirm">
+  <header class="topbar">
+    <div class="topbar__lead">
+      <a class="icon-btn" href="../home/home-v4.html" aria-label="Back to Home"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <h1 class="topbar__title">All expeditions</h1>
+    </div>
+  </header>
+  <main class="screen__body">
+    <h2 class="list-caption" id="planned-start-confirm">Planned</h2>
+    <div class="card card--flush card--scroll">
+      <ul class="scroll-region" aria-labelledby="planned-start-confirm">
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Sljeme <span class="list-row__elev">1033 m</span></span><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Today</span></a>
+          <a class="btn btn--compact" href="#start-confirm" aria-label="Start Sljeme">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned"><span class="list-row__name">Sv. Jure and Klek</span><span class="list-row__sub">Sun 20 Dec</span><span class="list-row__sub">2 peaks</span></a>
+          <a class="btn btn--compact" href="#start-confirm" aria-label="Start Sv. Jure and Klek">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Veliki Risnjak <span class="list-row__elev">1528 m</span></span><span class="list-row__sub">Sat 9 Jan</span></a>
+          <a class="btn btn--compact" href="#start-confirm" aria-label="Start Veliki Risnjak">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Dinara <span class="list-row__elev">1831 m</span></span><span class="list-row__sub">No date</span></a>
+          <a class="btn btn--compact" href="#start-confirm" aria-label="Start Dinara">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned"><span class="list-row__name">Vaganski vrh and 2 more</span><span class="list-row__sub">No date</span><span class="list-row__sub">3 peaks</span></a>
+          <a class="btn btn--compact" href="#start-confirm" aria-label="Start Vaganski vrh and 2 more">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Vojak (Učka) <span class="list-row__elev">1401 m</span></span><span class="list-row__sub">Planned for 12 Dec</span><span class="status-chip status-chip--small status-chip--partly"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Past date</span></a>
+          <a class="btn btn--compact" href="#start-confirm" aria-label="Start Vojak (Učka)">Start</a>
+        </li>
+      </ul>
+    </div>
+  </main>
+  <div class="action-bar"><a class="btn btn--primary" href="../new-expedition/new-expedition-v1.html#empty"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New expedition</a></div>
+  <div class="sheet-backdrop">
+    <div class="sheet sheet--form" role="dialog" aria-modal="true" aria-labelledby="sheet-plain">
+      <h2 class="dialog__title" id="sheet-plain">Start Sljeme?</h2>
+      <div class="stack">
+        <a class="btn btn--primary" href="../home/home-v4.html#in-progress-single">Start</a>
+        <a class="btn btn--secondary btn--xl" href="#planned">Cancel</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen screen--fixed" data-state="start-confirm-ends-current">
+  <header class="topbar">
+    <div class="topbar__lead">
+      <a class="icon-btn" href="../home/home-v4.html" aria-label="Back to Home"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <h1 class="topbar__title">All expeditions</h1>
+    </div>
+  </header>
+  <main class="screen__body">
+    <section aria-label="In progress">
+      <div class="card running">
+        <div class="running__row">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#in-progress"><span class="list-row__name">Velebit traverse</span><span class="marker marker--started"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg>In progress, 2 h 10 min</span></a>
+          <a class="btn btn--compact" href="#start-confirm-ends-current">Detect</a>
+        </div>
+        <div class="segments"><div class="segments__bar" aria-hidden="true"><span class="segments__seg segments__seg--done"></span><span class="segments__seg"></span><span class="segments__seg"></span></div><span class="segments__label">1 of 3 reached</span></div>
+      </div>
+    </section>
+    <h2 class="list-caption" id="planned-start-confirm-ends-current">Planned</h2>
+    <div class="card card--flush card--scroll">
+      <ul class="scroll-region" aria-labelledby="planned-start-confirm-ends-current">
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Sljeme <span class="list-row__elev">1033 m</span></span><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Today</span></a>
+          <a class="btn btn--compact" href="#start-confirm-ends-current" aria-label="Start Sljeme">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned"><span class="list-row__name">Sv. Jure and Klek</span><span class="list-row__sub">Sun 20 Dec</span><span class="list-row__sub">2 peaks</span></a>
+          <a class="btn btn--compact" href="#start-confirm-ends-current" aria-label="Start Sv. Jure and Klek">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Veliki Risnjak <span class="list-row__elev">1528 m</span></span><span class="list-row__sub">Sat 9 Jan</span></a>
+          <a class="btn btn--compact" href="#start-confirm-ends-current" aria-label="Start Veliki Risnjak">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Dinara <span class="list-row__elev">1831 m</span></span><span class="list-row__sub">No date</span></a>
+          <a class="btn btn--compact" href="#start-confirm-ends-current" aria-label="Start Dinara">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned"><span class="list-row__name">Vaganski vrh and 2 more</span><span class="list-row__sub">No date</span><span class="list-row__sub">3 peaks</span></a>
+          <a class="btn btn--compact" href="#start-confirm-ends-current" aria-label="Start Vaganski vrh and 2 more">Start</a>
+        </li>
+        <li class="list-row list-row--expedition">
+          <a class="list-row__main list-row__link" href="../expedition/expedition-v1.html#planned-single"><span class="list-row__name">Vojak (Učka) <span class="list-row__elev">1401 m</span></span><span class="list-row__sub">Planned for 12 Dec</span><span class="status-chip status-chip--small status-chip--partly"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Past date</span></a>
+          <a class="btn btn--compact" href="#start-confirm-ends-current" aria-label="Start Vojak (Učka)">Start</a>
+        </li>
+      </ul>
+    </div>
+  </main>
+  <div class="action-bar"><a class="btn btn--primary" href="../new-expedition/new-expedition-v1.html#empty"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New expedition</a></div>
+  <div class="sheet-backdrop">
+    <div class="sheet sheet--form" role="dialog" aria-modal="true" aria-labelledby="sheet-ends">
+      <h2 class="dialog__title" id="sheet-ends">Start Sljeme?</h2>
+      <div class="hint hint--warning"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><p>Velebit traverse ends with 2 peaks not reached.</p></div>
+      <div class="stack">
+        <a class="btn btn--primary" href="../home/home-v4.html#in-progress-single">Start</a>
+        <a class="btn btn--secondary btn--xl" href="#in-progress">Cancel</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Show the state named in the URL hash (all-expeditions-v1.html#in-progress).
+  var DEFAULT_STATE = "planned";
+  function show() {
+    var state = location.hash.slice(1) || DEFAULT_STATE;
+    document.querySelectorAll("[data-state]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-state") !== state;
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>

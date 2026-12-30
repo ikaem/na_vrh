@@ -775,3 +775,38 @@ ul { list-style: none; }
 
 /* ---------- Rename in place ---------- */
 .rename { display: flex; flex-direction: column; gap: var(--space-3); flex: none; }
+
+/* =====================================================================
+   Added in ticket 2.5 (All expeditions). Additions only: nothing above
+   this line changed.
+   ===================================================================== */
+
+/* Back button and title, kept together on the left of the top bar */
+.topbar__lead { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+
+/* A card that takes only the height it needs, then lets its .scroll-region scroll.
+   Use inside .screen--fixed. */
+.card--scroll { flex: 0 1 auto; min-height: 0; }
+
+/* ---------- Expedition row: .list-row without a date tile ----------
+   The date is written out, so the text gets the room and Start is narrower. */
+.list-row--expedition { padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); }
+.list-row--expedition .btn--compact { min-width: 76px; padding: 0 var(--space-3); }
+/* The row text as a link to the expedition */
+.list-row__link { align-items: flex-start; justify-content: center; min-height: var(--tap-min); color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+
+/* Small status chip inside a row (Today, Past date) */
+.status-chip--small { padding: 1px var(--space-2); }
+.status-chip--small .icon { width: 16px; height: 16px; }
+
+/* ---------- In progress row: name, elapsed time, Detect, progress ---------- */
+.running { gap: var(--space-3); flex: none; padding: var(--space-3) var(--space-3) var(--space-4) var(--space-4); }
+.running__row { display: flex; align-items: center; gap: var(--space-3); }
+.running__row .btn--compact { min-width: 76px; padding: 0 var(--space-3); }
+.running .marker { white-space: nowrap; }
+.running .segments { padding-right: var(--space-1); }
+
+/* ---------- Warning variant of .hint ----------
+   A triangle icon, a border and the sentence itself carry the meaning, not only the color. */
+.hint--warning { align-items: flex-start; border: 1.5px solid var(--color-warm); background: var(--color-warm-soft); color: var(--color-on-warm-soft); font-weight: var(--fw-semibold); }
+.hint--warning .icon { color: var(--color-on-warm-soft); }

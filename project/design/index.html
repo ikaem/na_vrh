@@ -95,11 +95,20 @@
     { id: "confirm-delete", label: "12. Confirm Delete" },
     { id: "rename", label: "13. Rename" }
   ];
+  var allExpeditions = [
+    { id: "empty", label: "1. Empty" },
+    { id: "planned", label: "2. Only planned" },
+    { id: "in-progress", label: "3. In progress and planned" },
+    { id: "many", label: "4. Many rows (scrolls)" },
+    { id: "start-confirm", label: "5. Start sheet" },
+    { id: "start-confirm-ends-current", label: "6. Start sheet, ends current" }
+  ];
   var pages = {
     home: { label: "Home", versions: [{ file: "home/home-v1.html", states: home }, { file: "home/home-v2.html", states: home }, { file: "home/home-v3.html", states: home }, { file: "home/home-v4.html", states: home }] },
     newExpedition: { label: "New expedition", versions: [{ file: "new-expedition/new-expedition-v1.html", states: newExpedition }] },
     detect: { label: "Detect", versions: [{ file: "detect/detect-v1.html", states: detect }] },
-    expedition: { label: "Expedition", versions: [{ file: "expedition/expedition-v1.html", states: expedition }] }
+    expedition: { label: "Expedition", versions: [{ file: "expedition/expedition-v1.html", states: expedition }] },
+    allExpeditions: { label: "All expeditions", versions: [{ file: "all-expeditions/all-expeditions-v1.html", states: allExpeditions }] }
   };
 
   var tabsEl = document.getElementById("tabs");
