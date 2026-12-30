@@ -1,6 +1,6 @@
 # na_vrh - Epics
 
-Derived from [SPEC.md](./SPEC.md). Section numbers refer to that file. Tickets live in `project/tickets/`: epic 1 is done, epic 2 (design, in `project/tickets/epic_2/`) is in progress, and tickets for the other epics are not written yet.
+Derived from [SPEC.md](./SPEC.md). Section numbers refer to that file. Tickets live in `project/tickets/`: epic 1 is done, epic 2 (design, in `project/tickets/epic_2/`) is done for the screens a working app needs, and tickets for the other epics are not written yet.
 
 Epic numbers changed when Design was added as epic 2: the epics that were numbered 2 to 14 are now 3 to 15. Epic 16 was added later and is numbered last to avoid renumbering again. The "Suggested order" says when to do it.
 
@@ -10,7 +10,7 @@ Epic numbers changed when Design was added as epic 2: the epics that were number
    Flutter project, folder structure, navigation setup, a Makefile for common commands (run, test, build), Riverpod and Drift setup, linting, a basic CI job that runs tests, and schema v1 with the migration setup.
 
 2. **Design** (design/screens.md)
-   The screens of the app, drawn as HTML mockups before the epics that build them. It starts with the shared style and components, then one ticket per screen, built and reviewed one piece at a time (the process is in `project/design/screens.md`). Tickets: 2.1 Home (done), 2.2 New expedition (done), 2.3 Detect flow, 2.4 Expedition screen, 2.5 All expeditions and the Start sheet, 2.6 History and Home v5. They run one at a time, in that order, because they share the same CSS. That covers the screens a working app needs. The rest (Settings, Add a past climb, edit forms, the not reached reminder and Not reached screen, export, photos, error states, icon and splash) are in the todo and are planned later.
+   The screens of the app, drawn as HTML mockups before the epics that build them. It starts with the shared style and components, then one ticket per screen, built and reviewed one piece at a time (the process is in `project/design/screens.md`). Tickets, all done: 2.1 Home, 2.2 New expedition, 2.3 Detect flow, 2.4 Expedition screen, 2.5 All expeditions and the Start sheet, 2.6 History, Home v5 and a small fix to All expeditions. That covers the screens a working app needs. The rest (Settings, Add a past climb, edit forms, the not reached reminder and Not reached screen, export, photos, error states, icon and splash) are in the todo and are planned later.
    Depends on: nothing. The epics that build screens use the approved mockups.
 
 3. **Peak data pipeline** (sec 4, 14)
@@ -73,7 +73,7 @@ Epic numbers changed when Design was added as epic 2: the epics that were number
 
 ## Suggested order
 
-Design (2) is done screen by screen, ahead of the epics that build those screens.
+Design (2) is done for the screens a working app needs, ahead of the epics that build them. More design tickets (the todo list) come later.
 
 First usable version: 1 (done), 16, 3, 4 (alphabetical first), 5, 8 (part A), 7, then the first slice of 9. That reaches "plan a peak, start, detect it, see it in History".
 
