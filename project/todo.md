@@ -24,7 +24,7 @@ Items that are not scheduled into an epic yet. Moved here from [SPEC.md](./SPEC.
 - [ ] Localization (translating the app into other languages). Not thought through yet, only captured. Questions for when it is picked up: which languages, whether the app follows the phone's language or has its own setting, how peak names are shown (the data has several name tags, see SPEC.md section 15 item 2), and how wording such as "and 2 more" is handled per language. The app's text is English for now.
 
 - [ ] Statistics on the history screen (totals, unique peaks, highest peak).
-- [ ] Pause button for timed routes, to separate moving time from total time.
+- [ ] Pause button for timed routes, to separate moving time from total time. Low priority. Use case: when resting, the user pauses the climb in the app, so breaks don't count. Not thought through yet: whether it pauses the whole expedition (all its routes share one start), how the elapsed time and the durations on the Expedition screen show it (they currently say "include breaks"), and what Detect does while paused.
 - [ ] Notifications, e.g. a reminder for a route started many hours ago. Not wanted for the "not reached" reminder: the app must not be annoying, so that reminder is a quiet line inside the app. System notifications only if a clear need appears.
 - [ ] Showing the start location (stored in v1, display is not designed yet).
 - [ ] Photo captions.
