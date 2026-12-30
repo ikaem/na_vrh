@@ -51,6 +51,12 @@
     { id: "many-peaks-in-progress", label: "Many peaks, in progress" },
     { id: "all-expeditions", label: "All expeditions (placeholder)" }
   ];
+  var homeV5 = home.filter(function (s) { return s.id !== "all-expeditions"; });
+  var history_ = [
+    { id: "empty", label: "1. Empty" },
+    { id: "list", label: "2. List" },
+    { id: "many", label: "3. Many rows (scrolls)" }
+  ];
   var newExpedition = [
     { id: "empty", label: "1. Empty (nothing picked)" },
     { id: "one-peak", label: "2. One peak" },
@@ -104,11 +110,12 @@
     { id: "start-confirm-ends-current", label: "6. Start sheet, ends current" }
   ];
   var pages = {
-    home: { label: "Home", versions: [{ file: "home/home-v1.html", states: home }, { file: "home/home-v2.html", states: home }, { file: "home/home-v3.html", states: home }, { file: "home/home-v4.html", states: home }] },
+    home: { label: "Home", versions: [{ file: "home/home-v1.html", states: home }, { file: "home/home-v2.html", states: home }, { file: "home/home-v3.html", states: home }, { file: "home/home-v4.html", states: home }, { file: "home/home-v5.html", states: homeV5 }] },
     newExpedition: { label: "New expedition", versions: [{ file: "new-expedition/new-expedition-v1.html", states: newExpedition }] },
     detect: { label: "Detect", versions: [{ file: "detect/detect-v1.html", states: detect }] },
     expedition: { label: "Expedition", versions: [{ file: "expedition/expedition-v1.html", states: expedition }] },
-    allExpeditions: { label: "All expeditions", versions: [{ file: "all-expeditions/all-expeditions-v1.html", states: allExpeditions }] }
+    allExpeditions: { label: "All expeditions", versions: [{ file: "all-expeditions/all-expeditions-v1.html", states: allExpeditions }, { file: "all-expeditions/all-expeditions-v2.html", states: allExpeditions }] },
+    history: { label: "History", versions: [{ file: "history/history-v1.html", states: history_ }] }
   };
 
   var tabsEl = document.getElementById("tabs");

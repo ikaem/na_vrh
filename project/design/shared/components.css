@@ -810,3 +810,39 @@ ul { list-style: none; }
    A triangle icon, a border and the sentence itself carry the meaning, not only the color. */
 .hint--warning { align-items: flex-start; border: 1.5px solid var(--color-warm); background: var(--color-warm-soft); color: var(--color-on-warm-soft); font-weight: var(--fw-semibold); }
 .hint--warning .icon { color: var(--color-on-warm-soft); }
+
+/* =====================================================================
+   Added in ticket 2.6 (History, Home v5). Additions only: nothing above
+   this line changed.
+   ===================================================================== */
+
+/* ---------- Top bar entries: an icon with a small label under it ---------- */
+.topbar__actions { display: flex; flex: none; gap: var(--space-2); }
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 60px;
+  min-height: 56px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+/* ---------- History: month header and row ----------
+   The row is a link: .list-row.list-row--history with .list-row__main inside. */
+.history-scroll { padding-bottom: var(--space-4); }
+.month-header { padding: 0 var(--space-1) var(--space-2); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text-muted); }
+* + .month-header { margin-top: var(--space-5); }
+.history-list > li + li > .list-row { border-top: 1px solid var(--color-divider); }
+.list-row--history { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.list-row--history > .icon { color: var(--color-text-muted); }
+.history-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin-top: var(--space-1); }
