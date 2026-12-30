@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>na_vrh - History v1</title>
+<link rel="stylesheet" href="../shared/tokens.css" />
+<link rel="stylesheet" href="../shared/components.css" />
+</head>
+<body>
+
+<!-- Icon sprite (inline SVG, no network) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5" style="stroke:var(--check-color,#ffffff)" stroke-width="2.5"/></symbol>
+  <symbol id="i-check-open" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3 19l6-10 3.5 5.5L15 11l6 8z"/></symbol>
+</svg>
+
+<div class="screen screen--fixed" data-state="empty">
+  <header class="topbar">
+    <div class="topbar__lead">
+      <a class="icon-btn" href="../home/home-v5.html" aria-label="Back to Home"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <h1 class="topbar__title">History</h1>
+    </div>
+  </header>
+  <main class="screen__body">
+    <div class="empty">
+      <div class="empty__icon"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></div>
+      <h2 class="empty__title">No past climbs yet</h2>
+      <p class="empty__text">Plan a climb. Once it has ended, you will find it here.</p>
+      <a class="btn btn--text" href="../home/home-v5.html">Back to Home</a>
+    </div>
+  </main>
+</div>
+
+<div class="screen screen--fixed" data-state="list">
+  <header class="topbar">
+    <div class="topbar__lead">
+      <a class="icon-btn" href="../home/home-v5.html" aria-label="Back to Home"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <h1 class="topbar__title">History</h1>
+    </div>
+  </header>
+  <main class="screen__body">
+    <div class="scroll-region history-scroll">
+      <h2 class="month-header" id="list-december">December 2026</h2>
+      <div class="card card--flush">
+        <ul class="history-list" aria-labelledby="list-december">
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#completed">
+            <span class="list-row__main"><span class="list-row__name">Velebit traverse</span><span class="list-row__sub">Sat 12 Dec · 3 of 3 peaks reached</span><span class="history-status"><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#completed">
+            <span class="list-row__main"><span class="list-row__name">Sljeme <span class="list-row__elev">1033 m</span></span><span class="list-row__sub">Sun 6 Dec</span><span class="history-status"><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+        </ul>
+      </div>
+      <h2 class="month-header" id="list-november">November 2026</h2>
+      <div class="card card--flush">
+        <ul class="history-list" aria-labelledby="list-november">
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#partly-completed">
+            <span class="list-row__main"><span class="list-row__name">Dinara and 1 more</span><span class="list-row__sub">Sat 28 Nov · 1 of 2 peaks reached</span><span class="history-status"><span class="status-chip status-chip--small status-chip--partly"><svg class="icon" aria-hidden="true"><use href="#i-check-open"/></svg>Partly completed</span><span class="list-row__sub">1 not reached</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#completed">
+            <span class="list-row__main"><span class="list-row__name">Vojak (Učka) <span class="list-row__elev">1401 m</span></span><span class="list-row__sub">Sun 15 Nov</span><span class="history-status"><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span><span class="status-chip status-chip--small status-chip--planned">Manual</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="screen screen--fixed" data-state="many">
+  <header class="topbar">
+    <div class="topbar__lead">
+      <a class="icon-btn" href="../home/home-v5.html" aria-label="Back to Home"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <h1 class="topbar__title">History</h1>
+    </div>
+  </header>
+  <main class="screen__body">
+    <div class="scroll-region history-scroll">
+      <h2 class="month-header" id="many-december">December 2026</h2>
+      <div class="card card--flush">
+        <ul class="history-list" aria-labelledby="many-december">
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#completed">
+            <span class="list-row__main"><span class="list-row__name">Velebit traverse</span><span class="list-row__sub">Sat 12 Dec · 3 of 3 peaks reached</span><span class="history-status"><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#completed">
+            <span class="list-row__main"><span class="list-row__name">Sljeme <span class="list-row__elev">1033 m</span></span><span class="list-row__sub">Sun 6 Dec</span><span class="history-status"><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+        </ul>
+      </div>
+      <h2 class="month-header" id="many-november">November 2026</h2>
+      <div class="card card--flush">
+        <ul class="history-list" aria-labelledby="many-november">
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#partly-completed">
+            <span class="list-row__main"><span class="list-row__name">Dinara and 1 more</span><span class="list-row__sub">Sat 28 Nov · 1 of 2 peaks reached</span><span class="history-status"><span class="status-chip status-chip--small status-chip--partly"><svg class="icon" aria-hidden="true"><use href="#i-check-open"/></svg>Partly completed</span><span class="list-row__sub">1 not reached</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#completed">
+            <span class="list-row__main"><span class="list-row__name">Vojak (Učka) <span class="list-row__elev">1401 m</span></span><span class="list-row__sub">Sun 15 Nov</span><span class="history-status"><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span><span class="status-chip status-chip--small status-chip--planned">Manual</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#completed">
+            <span class="list-row__main"><span class="list-row__name">Japetić <span class="list-row__elev">879 m</span></span><span class="list-row__sub">Sun 1 Nov</span><span class="history-status"><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+        </ul>
+      </div>
+      <h2 class="month-header" id="many-october">October 2026</h2>
+      <div class="card card--flush">
+        <ul class="history-list" aria-labelledby="many-october">
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#partly-completed">
+            <span class="list-row__main"><span class="list-row__name">Velebit and Biokovo grand traverse</span><span class="list-row__sub">Sat 24 Oct · 4 of 6 peaks reached</span><span class="history-status"><span class="status-chip status-chip--small status-chip--partly"><svg class="icon" aria-hidden="true"><use href="#i-check-open"/></svg>Partly completed</span><span class="list-row__sub">2 not reached</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#completed">
+            <span class="list-row__main"><span class="list-row__name">Veliki Risnjak <span class="list-row__elev">1528 m</span></span><span class="list-row__sub">Sun 11 Oct</span><span class="history-status"><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#completed">
+            <span class="list-row__main"><span class="list-row__name">Sv. Jure and Klek</span><span class="list-row__sub">Sat 3 Oct · 2 of 2 peaks reached</span><span class="history-status"><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+        </ul>
+      </div>
+      <h2 class="month-header" id="many-september">September 2026</h2>
+      <div class="card card--flush">
+        <ul class="history-list" aria-labelledby="many-september">
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#completed">
+            <span class="list-row__main"><span class="list-row__name">Ivanščica <span class="list-row__elev">1061 m</span></span><span class="list-row__sub">Sun 27 Sep</span><span class="history-status"><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#completed">
+            <span class="list-row__main"><span class="list-row__name">Snježnik <span class="list-row__elev">1506 m</span></span><span class="list-row__sub">Sat 19 Sep</span><span class="history-status"><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span><span class="status-chip status-chip--small status-chip--planned">Manual</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#partly-completed">
+            <span class="list-row__main"><span class="list-row__name">Vaganski vrh and 2 more</span><span class="list-row__sub">Sat 5 Sep · 2 of 3 peaks reached</span><span class="history-status"><span class="status-chip status-chip--small status-chip--partly"><svg class="icon" aria-hidden="true"><use href="#i-check-open"/></svg>Partly completed</span><span class="list-row__sub">1 not reached</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+        </ul>
+      </div>
+      <h2 class="month-header" id="many-august">August 2026</h2>
+      <div class="card card--flush">
+        <ul class="history-list" aria-labelledby="many-august">
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#completed">
+            <span class="list-row__main"><span class="list-row__name">Sveta Gera <span class="list-row__elev">1178 m</span></span><span class="list-row__sub">Sun 23 Aug</span><span class="history-status"><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+          <li><a class="list-row list-row--history" href="../expedition/expedition-v1.html#completed">
+            <span class="list-row__main"><span class="list-row__name">Bjelolasica <span class="list-row__elev">1534 m</span></span><span class="list-row__sub">Sat 8 Aug</span><span class="history-status"><span class="status-chip status-chip--small status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span></span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Show the state named in the URL hash (history-v1.html#list).
+  var DEFAULT_STATE = "list";
+  function show() {
+    var state = location.hash.slice(1) || DEFAULT_STATE;
+    document.querySelectorAll("[data-state]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-state") !== state;
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>

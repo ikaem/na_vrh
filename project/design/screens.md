@@ -53,7 +53,7 @@ The agreed plan: the user researches design first, then design tickets are writt
 | 2 | New expedition (includes the peak picker) | Defined and drawn (`new-expedition-v1`) |
 | 3 | Expedition screen: what a card or row opens. It adapts to one peak (a plain climb) or several, and to the expedition's status | Defined, ticket 2.4 |
 | 4 | Route (peak) screen, opened from a peak row of a multi-peak expedition: planned, started, completed, not reached | Not started |
-| 5 | Start: the confirmation sheet, in two variants (plain, and with the "ends the current expedition" warning). Drawn with All expeditions | Defined, ticket 2.5 |
+| 5 | Start: the confirmation sheet, in two variants (plain, and with a quiet hint that the current expedition ends). Drawn with All expeditions | Defined, ticket 2.5 (the hint is toned down in v2, ticket 2.6) |
 | 6 | Detect: one screen that steps through states: confirmation, location permission, finding a fix, collecting ("stand still about 10 seconds") | Defined, ticket 2.3 |
 | 7 | Detect: the result states on the same screen (a peak found and confirmed with a small "Not correct", reached, nothing within tolerance, no fix) | Defined, ticket 2.3 |
 | 8 | History: first version is a plain list of ended expeditions (search, stats and per-peak views come later) | Defined, ticket 2.6 |
@@ -240,7 +240,7 @@ Screen 15a of the inventory. Opened from the top-right icon on Home and from its
 
 **Behavior**
 - Tapping a row opens the Expedition screen. Start and Detect act in place, with the same confirmations as on Home. The list scrolls and the bottom bar does not.
-- **Start sheet, two variants, both drawn with this screen.** The plain one asks "Start Sljeme?". The other adds the warning that the expedition in progress ends, for example "Velebit traverse ends with 1 peak not reached". The warning variant can only appear here, because Home shows only the expedition in progress in focus mode. It never appears on Home. In both, Cancel is as easy to hit as Start.
+- **Start sheet, two variants, both drawn with this screen.** The plain one asks "Start Sljeme?". The other adds a quiet neutral hint (a plain info icon and regular text, no warning styling, because not reaching a peak is normal) saying that the expedition in progress ends, for example "Velebit traverse ends with 1 peak not reached". The warning variant can only appear here, because Home shows only the expedition in progress in focus mode. It never appears on Home. In both, Cancel is as easy to hit as Start.
 - After the user confirms Start, the app goes back to Home, which is now in focus mode on the new expedition.
 - The row buttons (Start, Detect) use a compact, quieter style, so that New expedition is the only primary button.
 - **No search or filter,** because the list is short. This can change if it turns out to be needed.
