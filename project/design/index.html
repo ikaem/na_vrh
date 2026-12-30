@@ -80,10 +80,26 @@
     { id: "not-found", label: "D8. Not found" },
     { id: "no-fix", label: "D9. No fix" }
   ];
+  var expedition = [
+    { id: "planned", label: "1. Planned" },
+    { id: "planned-no-date", label: "2. Planned, no date" },
+    { id: "planned-single", label: "3. Planned, single peak" },
+    { id: "in-progress", label: "4. In progress" },
+    { id: "in-progress-single", label: "5. In progress, single peak" },
+    { id: "completed", label: "6. Completed" },
+    { id: "partly-completed", label: "7. Partly completed" },
+    { id: "mark-reached", label: "8. Mark as reached sheet" },
+    { id: "menu", label: "9. More menu (planned)" },
+    { id: "menu-in-progress", label: "10. More menu (in progress)" },
+    { id: "confirm-end", label: "11. Confirm End expedition" },
+    { id: "confirm-delete", label: "12. Confirm Delete" },
+    { id: "rename", label: "13. Rename" }
+  ];
   var pages = {
     home: { label: "Home", versions: [{ file: "home/home-v1.html", states: home }, { file: "home/home-v2.html", states: home }, { file: "home/home-v3.html", states: home }, { file: "home/home-v4.html", states: home }] },
     newExpedition: { label: "New expedition", versions: [{ file: "new-expedition/new-expedition-v1.html", states: newExpedition }] },
-    detect: { label: "Detect", versions: [{ file: "detect/detect-v1.html", states: detect }] }
+    detect: { label: "Detect", versions: [{ file: "detect/detect-v1.html", states: detect }] },
+    expedition: { label: "Expedition", versions: [{ file: "expedition/expedition-v1.html", states: expedition }] }
   };
 
   var tabsEl = document.getElementById("tabs");

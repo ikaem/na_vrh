@@ -640,3 +640,138 @@ ul { list-style: none; }
   text-align: left;
 }
 .hint .icon { color: var(--color-accent); }
+
+
+/* =====================================================================
+   Added in ticket 2.4 (Expedition screen). Additions only: nothing above
+   this line changed. Reusable by later screens (Route, All expeditions,
+   History).
+   ===================================================================== */
+
+/* ---------- Top bar for a detail screen: back, name, more ----------
+   Use together with .topbar. The name takes the free space and may wrap. */
+.topbar--detail .topbar__title { flex: 1; min-width: 0; font-size: var(--fs-lg); overflow-wrap: anywhere; }
+.topbar__spacer { flex: 1; }
+
+/* Footer of a .screen--fixed, which has no bottom padding of its own */
+.screen__footer--pad { flex: none; padding-bottom: var(--space-4); }
+
+/* ---------- Status chip ----------
+   A word plus an icon whose shape differs per status, so no meaning depends on color.
+   Calm colors on purpose: partly completed is not a warning. */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px var(--space-3) 4px var(--space-2);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+.status-chip .icon { width: 18px; height: 18px; }
+.status-chip--planned { border-color: var(--color-text-muted); background: var(--color-surface); color: var(--color-text-muted); }
+.status-chip--progress { background: var(--color-warm-soft); color: var(--color-on-warm-soft); }
+.status-chip--completed { background: var(--color-accent-soft); color: var(--color-on-accent-soft); }
+.status-chip--partly { background: var(--color-divider); color: var(--color-text); }
+
+/* ---------- Summary block: status, date, elapsed time, progress ---------- */
+.trip-summary { display: flex; flex-direction: column; gap: var(--space-3); flex: none; }
+.trip-summary--center { align-items: center; }
+.trip-summary__line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.trip-summary__date { font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+
+/* ---------- Peak row with a status ----------
+   Extends .peak-row: not reached, second line, chevron, optional button underneath. */
+.card--list { gap: 0; padding: var(--space-1) var(--space-4); }
+.peak-row--missed { flex-wrap: wrap; }
+.peak-row--missed .peak-row__icon { color: var(--color-text-muted); }
+.marker--missed { color: var(--color-text-muted); }
+.peak-row__meta { color: var(--color-text-muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.peak-row__chevron { align-self: center; color: var(--color-text-muted); }
+/* 38px = icon (26) + row gap (12), so the button lines up with the name */
+.peak-row__action { flex-basis: 100%; padding-left: 38px; }
+
+/* Add a peak: the last row of an active peak list */
+.add-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--color-divider);
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  text-align: left;
+  cursor: pointer;
+}
+.add-row .icon { width: 26px; height: 26px; }
+
+/* ---------- Quiet action row: End expedition, Leave as not reached ----------
+   Holds .btn.btn--quiet.btn--block, which is already 48px tall. */
+.quiet-actions { display: flex; flex-direction: column; gap: var(--space-2); flex: none; }
+
+/* ---------- "More" menu: a popover under the top bar ----------
+   The parent .screen needs .screen--anchor. */
+.screen--anchor { position: relative; }
+.menu-backdrop { position: fixed; inset: 0; background: rgba(43, 47, 44, 0.25); }
+.menu {
+  position: absolute;
+  top: 68px;
+  right: var(--space-4);
+  min-width: 240px;
+  padding: var(--space-2) 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px rgba(43, 47, 44, 0.18);
+}
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* Delete is set apart by a divider, a bin icon, bold text and its wording */
+.menu__item--delete { margin-top: var(--space-2); border-top: 1px solid var(--color-border); font-weight: var(--fw-bold); }
+
+/* ---------- Confirmation dialog ----------
+   Reuses .sheet-backdrop. Buttons sit in a .stack, both full width and 60px. */
+.sheet-backdrop--center { align-items: center; padding: var(--space-4); }
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 360px;
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.dialog__title { font-size: var(--fs-xl); font-weight: var(--fw-bold); line-height: var(--lh-tight); }
+.dialog__text { margin-bottom: var(--space-2); }
+
+/* ---------- Bottom sheet with a form ----------
+   Modifier for .sheet (from ticket 2.2). */
+.sheet--form { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5) var(--space-4) var(--space-4); }
+/* Time entry stand-in: a .field__input with a clock at the end */
+.field__control { position: relative; display: block; }
+.field__control .field__input { padding-right: 52px; font-variant-numeric: tabular-nums; }
+.field__control .icon { position: absolute; right: var(--space-4); top: 50%; transform: translateY(-50%); color: var(--color-text-muted); }
+
+/* ---------- Rename in place ---------- */
+.rename { display: flex; flex-direction: column; gap: var(--space-3); flex: none; }
