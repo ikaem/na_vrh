@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>na_vrh - Expedition v1</title>
+<link rel="stylesheet" href="../shared/tokens.css" />
+<link rel="stylesheet" href="../shared/components.css" />
+</head>
+<body>
+
+<!-- Icon sprite (inline SVG, no network) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5" style="stroke:var(--check-color,#ffffff)" stroke-width="2.5"/></symbol>
+  <symbol id="i-check-open" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+  <symbol id="i-missed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3.5 3.57"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3 19l6-10 3.5 5.5L15 11l6 8z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></symbol>
+</svg>
+
+<!-- Mock data: today is Sat 19 Dec. All names, heights, times and durations are made up.
+     Every state is opened by the URL hash (expedition-v1.html#in-progress). -->
+<div class="screen screen--fixed screen--anchor" data-state="planned">
+  <header class="topbar topbar--detail">
+    <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <h1 class="topbar__title">Velebit traverse</h1>
+    <a class="icon-btn" href="#menu" aria-label="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <section class="trip-summary" aria-label="Summary"><div class="trip-summary__line"><span class="status-chip status-chip--planned"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg>Planned</span><span class="trip-summary__date">Sun 20 Dec</span></div></section>
+    <div class="scroll-region">
+    <div class="card card--list">
+    <ul class="peak-list">
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Vaganski vrh</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1757 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Sveto brdo</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1753 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Dinara</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1831 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li><button class="add-row" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add peak</button></li>
+    </ul></div>
+    
+    </div>
+  </main>
+  <footer class="screen__footer screen__footer--pad stack">
+    <a class="btn btn--primary" href="#planned">Start</a>
+  </footer>
+</div>
+
+<div class="screen screen--fixed screen--anchor" data-state="planned-no-date">
+  <header class="topbar topbar--detail">
+    <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <h1 class="topbar__title">Velebit traverse</h1>
+    <a class="icon-btn" href="#planned-no-date" aria-label="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <section class="trip-summary" aria-label="Summary"><div class="trip-summary__line"><span class="status-chip status-chip--planned"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg>Planned</span><span class="trip-summary__date">No date</span></div></section>
+    <div class="scroll-region">
+    <div class="card card--list">
+    <ul class="peak-list">
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Vaganski vrh</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1757 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Sveto brdo</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1753 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Dinara</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1831 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li><button class="add-row" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add peak</button></li>
+    </ul></div>
+    
+    </div>
+  </main>
+  <footer class="screen__footer screen__footer--pad stack">
+    <a class="btn btn--primary" href="#planned-no-date">Start</a>
+  </footer>
+</div>
+
+<div class="screen screen--fixed screen--anchor" data-state="planned-single">
+  <header class="topbar topbar--detail">
+    <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <span class="topbar__spacer"></span>
+    <a class="icon-btn" href="#planned-single" aria-label="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></a>
+  </header>
+  <main class="screen__body screen__body--center scroll-region">
+    <div class="status">
+      <span class="status__icon"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></span>
+      <h1 class="status__title">Sljeme</h1>
+      <p class="status__sub">1033 m</p>
+    </div>
+    <section class="trip-summary trip-summary--center" aria-label="Summary"><div class="trip-summary__line"><span class="status-chip status-chip--planned"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg>Planned</span><span class="trip-summary__date">Sun 20 Dec</span></div></section>
+  </main>
+  <footer class="screen__footer screen__footer--pad stack">
+    <a class="btn btn--primary" href="#planned-single">Start</a>
+  </footer>
+</div>
+
+<div class="screen screen--fixed screen--anchor" data-state="in-progress">
+  <header class="topbar topbar--detail">
+    <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <h1 class="topbar__title">Velebit traverse</h1>
+    <a class="icon-btn" href="#menu-in-progress" aria-label="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <section class="trip-summary" aria-label="Summary"><div class="trip-summary__line"><span class="status-chip status-chip--progress"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg>In progress</span><span class="trip-summary__date">Started 08:20</span></div><div class="elapsed"><span class="elapsed__value">2 h 10 min</span><span class="elapsed__label">Elapsed</span></div><div class="segments"><div class="segments__bar" aria-hidden="true"><span class="segments__seg segments__seg--done"></span><span class="segments__seg"></span><span class="segments__seg"></span></div><span class="segments__label">1 of 3 reached</span></div></section>
+    <div class="scroll-region">
+    <div class="card card--list">
+    <ul class="peak-list">
+      <li class="peak-row peak-row--reached">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Vaganski vrh</span><span class="marker marker--reached">Reached 08:35</span><span class="peak-row__meta">After 15 min</span></span>
+        <span class="peak-row__elev">1757 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--started">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Sveto brdo</span><span class="marker marker--started">On the way</span></span>
+        <span class="peak-row__elev">1753 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--started">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Dinara</span><span class="marker marker--started">On the way</span></span>
+        <span class="peak-row__elev">1831 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li><button class="add-row" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add peak</button></li>
+    </ul></div>
+    <p class="list-caption">Times count from the start and include breaks.</p>
+    
+    </div>
+  </main>
+  <footer class="screen__footer screen__footer--pad stack">
+    <a class="btn btn--primary" href="#in-progress">Detect</a>
+    <div class="quiet-actions"><a class="btn btn--quiet btn--block" href="#confirm-end">End expedition</a></div>
+  </footer>
+</div>
+
+<div class="screen screen--fixed screen--anchor" data-state="in-progress-single">
+  <header class="topbar topbar--detail">
+    <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <span class="topbar__spacer"></span>
+    <a class="icon-btn" href="#in-progress-single" aria-label="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></a>
+  </header>
+  <main class="screen__body screen__body--center scroll-region">
+    <div class="status">
+      <span class="status__icon"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></span>
+      <h1 class="status__title">Sljeme</h1>
+      <p class="status__sub">1033 m</p>
+    </div>
+    <section class="trip-summary trip-summary--center" aria-label="Summary"><div class="trip-summary__line"><span class="status-chip status-chip--progress"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg>In progress</span><span class="trip-summary__date">Started 09:05</span></div><div class="elapsed"><span class="elapsed__value">0 h 48 min</span><span class="elapsed__label">Elapsed</span></div></section>
+    <span class="marker marker--started"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg>On the way</span>
+  </main>
+  <footer class="screen__footer screen__footer--pad stack">
+    <a class="btn btn--primary" href="#in-progress-single">Detect</a>
+    <div class="quiet-actions"><a class="btn btn--quiet btn--block" href="#in-progress-single">End expedition</a></div>
+  </footer>
+</div>
+
+<div class="screen screen--fixed screen--anchor" data-state="completed">
+  <header class="topbar topbar--detail">
+    <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <h1 class="topbar__title">Velebit traverse</h1>
+    <a class="icon-btn" href="#completed" aria-label="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <section class="trip-summary" aria-label="Summary"><div class="trip-summary__line"><span class="status-chip status-chip--completed"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Completed</span><span class="trip-summary__date">Sat 19 Dec</span></div><div class="segments"><div class="segments__bar" aria-hidden="true"><span class="segments__seg segments__seg--done"></span><span class="segments__seg segments__seg--done"></span><span class="segments__seg segments__seg--done"></span></div><span class="segments__label">3 of 3 reached</span></div></section>
+    <div class="scroll-region">
+    <div class="card card--list">
+    <ul class="peak-list">
+      <li class="peak-row peak-row--reached">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Vaganski vrh</span><span class="marker marker--reached">Reached 08:35</span><span class="peak-row__meta">After 15 min</span></span>
+        <span class="peak-row__elev">1757 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--reached">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Sveto brdo</span><span class="marker marker--reached">Reached 10:42</span><span class="peak-row__meta">After 2 h 22 min</span></span>
+        <span class="peak-row__elev">1753 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--reached">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Dinara</span><span class="marker marker--reached">Reached 12:50</span><span class="peak-row__meta">After 4 h 30 min</span></span>
+        <span class="peak-row__elev">1831 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+    </ul></div>
+    <p class="list-caption">Times count from the start and include breaks.</p>
+    
+    </div>
+  </main>
+</div>
+
+<div class="screen screen--fixed screen--anchor" data-state="partly-completed">
+  <header class="topbar topbar--detail">
+    <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <h1 class="topbar__title">Velebit traverse</h1>
+    <a class="icon-btn" href="#partly-completed" aria-label="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <section class="trip-summary" aria-label="Summary"><div class="trip-summary__line"><span class="status-chip status-chip--partly"><svg class="icon" aria-hidden="true"><use href="#i-check-open"/></svg>Partly completed</span><span class="trip-summary__date">Sat 19 Dec</span></div><div class="segments"><div class="segments__bar" aria-hidden="true"><span class="segments__seg segments__seg--done"></span><span class="segments__seg segments__seg--done"></span><span class="segments__seg"></span></div><span class="segments__label">2 of 3 reached</span></div></section>
+    <div class="scroll-region">
+    <div class="card card--list">
+    <ul class="peak-list">
+      <li class="peak-row peak-row--reached">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Vaganski vrh</span><span class="marker marker--reached">Reached 08:35</span><span class="peak-row__meta">After 15 min</span></span>
+        <span class="peak-row__elev">1757 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--reached">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Sveto brdo</span><span class="marker marker--reached">Reached 10:42</span><span class="peak-row__meta">After 2 h 22 min</span></span>
+        <span class="peak-row__elev">1753 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--missed">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-missed"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Dinara</span><span class="marker marker--missed">Not reached</span></span>
+        <span class="peak-row__elev">1831 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+        <span class="peak-row__action"><a class="btn btn--compact btn--block" href="#mark-reached">Mark as reached</a></span>
+      </li>
+    </ul></div>
+    <p class="list-caption">Times count from the start and include breaks.</p>
+    <div class="quiet-actions"><button class="btn btn--quiet btn--block" type="button">Leave as not reached</button></div>
+    </div>
+  </main>
+</div>
+
+<div class="screen screen--fixed screen--anchor" data-state="mark-reached">
+  <header class="topbar topbar--detail">
+    <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <h1 class="topbar__title">Velebit traverse</h1>
+    <a class="icon-btn" href="#partly-completed" aria-label="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <section class="trip-summary" aria-label="Summary"><div class="trip-summary__line"><span class="status-chip status-chip--partly"><svg class="icon" aria-hidden="true"><use href="#i-check-open"/></svg>Partly completed</span><span class="trip-summary__date">Sat 19 Dec</span></div><div class="segments"><div class="segments__bar" aria-hidden="true"><span class="segments__seg segments__seg--done"></span><span class="segments__seg segments__seg--done"></span><span class="segments__seg"></span></div><span class="segments__label">2 of 3 reached</span></div></section>
+    <div class="scroll-region">
+    <div class="card card--list">
+    <ul class="peak-list">
+      <li class="peak-row peak-row--reached">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Vaganski vrh</span><span class="marker marker--reached">Reached 08:35</span><span class="peak-row__meta">After 15 min</span></span>
+        <span class="peak-row__elev">1757 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--reached">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Sveto brdo</span><span class="marker marker--reached">Reached 10:42</span><span class="peak-row__meta">After 2 h 22 min</span></span>
+        <span class="peak-row__elev">1753 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--missed">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-missed"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Dinara</span><span class="marker marker--missed">Not reached</span></span>
+        <span class="peak-row__elev">1831 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+        <span class="peak-row__action"><a class="btn btn--compact btn--block" href="#mark-reached">Mark as reached</a></span>
+      </li>
+    </ul></div>
+    <p class="list-caption">Times count from the start and include breaks.</p>
+    <div class="quiet-actions"><button class="btn btn--quiet btn--block" type="button">Leave as not reached</button></div>
+    </div>
+  </main>
+  <div class="sheet-backdrop">
+    <div class="sheet sheet--form" role="dialog" aria-modal="true" aria-labelledby="t-mark">
+      <div><h2 class="sheet__title" id="t-mark">Mark as reached</h2><p class="field__hint">Dinara, 1831 m, Sat 19 Dec</p></div>
+      <label class="field"><span class="field__label">Time reached</span>
+        <span class="field__control"><input class="field__input" type="text" value="12:50" readonly /><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span></label>
+      <div class="stack">
+        <a class="btn btn--primary" href="#partly-completed">Save</a>
+        <a class="btn btn--secondary btn--xl" href="#partly-completed">Cancel</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen screen--fixed screen--anchor" data-state="menu">
+  <header class="topbar topbar--detail">
+    <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <h1 class="topbar__title">Velebit traverse</h1>
+    <a class="icon-btn" href="#menu" aria-label="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <section class="trip-summary" aria-label="Summary"><div class="trip-summary__line"><span class="status-chip status-chip--planned"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg>Planned</span><span class="trip-summary__date">Sun 20 Dec</span></div></section>
+    <div class="scroll-region">
+    <div class="card card--list">
+    <ul class="peak-list">
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Vaganski vrh</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1757 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Sveto brdo</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1753 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Dinara</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1831 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li><button class="add-row" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add peak</button></li>
+    </ul></div>
+    
+    </div>
+  </main>
+  <footer class="screen__footer screen__footer--pad stack">
+    <a class="btn btn--primary" href="#planned">Start</a>
+  </footer>
+  <a class="menu-backdrop" href="#planned" aria-label="Close menu"></a>
+  <div class="menu" role="menu"><a href="#rename" class="menu__item" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Rename</a><button class="menu__item" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Change date</button><a class="menu__item menu__item--delete" href="#confirm-delete" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Delete expedition</a></div>
+</div>
+
+<div class="screen screen--fixed screen--anchor" data-state="menu-in-progress">
+  <header class="topbar topbar--detail">
+    <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <h1 class="topbar__title">Velebit traverse</h1>
+    <a class="icon-btn" href="#menu-in-progress" aria-label="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <section class="trip-summary" aria-label="Summary"><div class="trip-summary__line"><span class="status-chip status-chip--progress"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg>In progress</span><span class="trip-summary__date">Started 08:20</span></div><div class="elapsed"><span class="elapsed__value">2 h 10 min</span><span class="elapsed__label">Elapsed</span></div><div class="segments"><div class="segments__bar" aria-hidden="true"><span class="segments__seg segments__seg--done"></span><span class="segments__seg"></span><span class="segments__seg"></span></div><span class="segments__label">1 of 3 reached</span></div></section>
+    <div class="scroll-region">
+    <div class="card card--list">
+    <ul class="peak-list">
+      <li class="peak-row peak-row--reached">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Vaganski vrh</span><span class="marker marker--reached">Reached 08:35</span><span class="peak-row__meta">After 15 min</span></span>
+        <span class="peak-row__elev">1757 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--started">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Sveto brdo</span><span class="marker marker--started">On the way</span></span>
+        <span class="peak-row__elev">1753 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--started">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Dinara</span><span class="marker marker--started">On the way</span></span>
+        <span class="peak-row__elev">1831 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li><button class="add-row" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add peak</button></li>
+    </ul></div>
+    <p class="list-caption">Times count from the start and include breaks.</p>
+    
+    </div>
+  </main>
+  <footer class="screen__footer screen__footer--pad stack">
+    <a class="btn btn--primary" href="#in-progress">Detect</a>
+    <div class="quiet-actions"><a class="btn btn--quiet btn--block" href="#confirm-end">End expedition</a></div>
+  </footer>
+  <a class="menu-backdrop" href="#in-progress" aria-label="Close menu"></a>
+  <div class="menu" role="menu"><a href="#rename" class="menu__item" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Rename</a><a class="menu__item menu__item--delete" href="#confirm-delete" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Delete expedition</a></div>
+</div>
+
+<div class="screen screen--fixed screen--anchor" data-state="confirm-end">
+  <header class="topbar topbar--detail">
+    <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <h1 class="topbar__title">Velebit traverse</h1>
+    <a class="icon-btn" href="#menu-in-progress" aria-label="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <section class="trip-summary" aria-label="Summary"><div class="trip-summary__line"><span class="status-chip status-chip--progress"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg>In progress</span><span class="trip-summary__date">Started 08:20</span></div><div class="elapsed"><span class="elapsed__value">2 h 10 min</span><span class="elapsed__label">Elapsed</span></div><div class="segments"><div class="segments__bar" aria-hidden="true"><span class="segments__seg segments__seg--done"></span><span class="segments__seg"></span><span class="segments__seg"></span></div><span class="segments__label">1 of 3 reached</span></div></section>
+    <div class="scroll-region">
+    <div class="card card--list">
+    <ul class="peak-list">
+      <li class="peak-row peak-row--reached">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Vaganski vrh</span><span class="marker marker--reached">Reached 08:35</span><span class="peak-row__meta">After 15 min</span></span>
+        <span class="peak-row__elev">1757 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--started">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Sveto brdo</span><span class="marker marker--started">On the way</span></span>
+        <span class="peak-row__elev">1753 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--started">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-half"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Dinara</span><span class="marker marker--started">On the way</span></span>
+        <span class="peak-row__elev">1831 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li><button class="add-row" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add peak</button></li>
+    </ul></div>
+    <p class="list-caption">Times count from the start and include breaks.</p>
+    
+    </div>
+  </main>
+  <footer class="screen__footer screen__footer--pad stack">
+    <a class="btn btn--secondary btn--xl" href="#in-progress">Detect</a>
+    <div class="quiet-actions"><a class="btn btn--quiet btn--block" href="#confirm-end">End expedition</a></div>
+  </footer>
+  <div class="sheet-backdrop sheet-backdrop--center">
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="t-confirm-end">
+      <h2 class="dialog__title" id="t-confirm-end">End expedition?</h2>
+      <p class="dialog__text">Sveto brdo and Dinara will be marked not reached.</p>
+      <div class="stack">
+        <a class="btn btn--primary" href="#confirm-end">End expedition</a>
+        <a class="btn btn--secondary btn--xl" href="#in-progress">Cancel</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen screen--fixed screen--anchor" data-state="confirm-delete">
+  <header class="topbar topbar--detail">
+    <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <h1 class="topbar__title">Velebit traverse</h1>
+    <a class="icon-btn" href="#menu" aria-label="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></a>
+  </header>
+  <main class="screen__body">
+    <section class="trip-summary" aria-label="Summary"><div class="trip-summary__line"><span class="status-chip status-chip--planned"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg>Planned</span><span class="trip-summary__date">Sun 20 Dec</span></div></section>
+    <div class="scroll-region">
+    <div class="card card--list">
+    <ul class="peak-list">
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Vaganski vrh</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1757 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Sveto brdo</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1753 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Dinara</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1831 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li><button class="add-row" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add peak</button></li>
+    </ul></div>
+    
+    </div>
+  </main>
+  <footer class="screen__footer screen__footer--pad stack">
+    <a class="btn btn--secondary btn--xl" href="#planned">Start</a>
+  </footer>
+  <div class="sheet-backdrop sheet-backdrop--center">
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="t-confirm-delete">
+      <h2 class="dialog__title" id="t-confirm-delete">Delete Velebit traverse?</h2>
+      <p class="dialog__text">Its peaks (Vaganski vrh, Sveto brdo and Dinara), times and photos will be removed.</p>
+      <div class="stack">
+        <a class="btn btn--primary" href="#confirm-delete">Delete</a>
+        <a class="btn btn--secondary btn--xl" href="#planned">Cancel</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen screen--fixed screen--anchor" data-state="rename">
+  <header class="topbar topbar--detail">
+    <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+    <h1 class="topbar__title">Velebit traverse</h1>
+    
+  </header>
+  <main class="screen__body">
+    <div class="rename">
+      <label class="field"><span class="field__label">Name</span><input class="field__input is-focus" type="text" value="Velebit traverse" /></label>
+      <div class="stack">
+        <a class="btn btn--primary" href="#planned">Save</a>
+        <a class="btn btn--secondary btn--xl" href="#planned">Cancel</a>
+      </div>
+    </div>
+    <section class="trip-summary" aria-label="Summary"><div class="trip-summary__line"><span class="status-chip status-chip--planned"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg>Planned</span><span class="trip-summary__date">Sun 20 Dec</span></div></section>
+    <div class="scroll-region">
+    <div class="card card--list">
+    <ul class="peak-list">
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Vaganski vrh</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1757 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Sveto brdo</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1753 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li class="peak-row peak-row--planned">
+        <span class="peak-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg></span>
+        <span class="peak-row__main"><span class="peak-row__name">Dinara</span><span class="marker marker--planned">Planned</span></span>
+        <span class="peak-row__elev">1831 m</span>
+        <span class="peak-row__chevron"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+      </li>
+      <li><button class="add-row" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add peak</button></li>
+    </ul></div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // Show the state named in the URL hash (expedition-v1.html#in-progress).
+  var DEFAULT_STATE = "planned";
+  function show() {
+    var state = location.hash.slice(1) || DEFAULT_STATE;
+    document.querySelectorAll("[data-state]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-state") !== state;
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>
