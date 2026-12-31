@@ -135,6 +135,19 @@ The design tokens live in `lib/src/core/theme/` and mirror [`project/design/shar
 
 **Dark theme:** not chosen. Adding one later means a second `AppPalette` and a second `ThemeData`, with no widget changes, which is why the palette is a `ThemeExtension`.
 
+## Shared widgets
+
+The shared widgets live in `lib/src/core/widgets/`. A feature uses them instead of styling Material buttons itself. The list will grow with the other tickets of epic 16.
+
+- **`AppButton.primary`:** the one main action of a screen. Never two on a screen.
+- **`AppButton.secondary`:** the other action next to the primary one. Use `large: true` when it must be as easy to hit as the primary, such as Cancel in a confirmation.
+- **`AppButton.compact`:** an action inside a list row (`narrow: true` leaves more room for the row text).
+- **`AppButton.text`:** a link-like action, with a trailing chevron.
+- **`AppButton.quiet`:** a low-key action, such as End expedition, or Cancel while waiting.
+- **`AppIconButton`:** a round button with only an icon, such as Back or More actions. Its `tooltip` is what a screen reader reads.
+
+Primary and secondary fill the width, so put them in a column or a footer. In a `Row`, wrap them in `Expanded`, or the layout throws.
+
 ## Project structure and conventions
 
 ```
@@ -148,7 +161,8 @@ app/
 │       ├── not_found_screen.dart # router error page
 │       ├── core/                 # shared helpers with no feature knowledge
 │       │   ├── routing/          # route path constants and builders
-│       │   └── theme/            # palette, dimensions and ThemeData
+│       │   ├── theme/            # palette, dimensions and ThemeData
+│       │   └── widgets/          # shared widgets, such as the buttons
 │       ├── data/
 │       │   └── database/         # Drift database, tables, migrations
 │       └── features/
