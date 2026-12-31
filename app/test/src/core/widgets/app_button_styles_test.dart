@@ -190,6 +190,22 @@ void main() {
         expect(style.visualDensity, VisualDensity.standard);
       });
 
+      if (variant.underlined) {
+        test('underlines in the label color in each state', () {
+          // given
+          const enabled = <WidgetState>{};
+          const disabled = {WidgetState.disabled};
+
+          // when
+          final enabledStyle = style.textStyle!.resolve(enabled)!;
+          final disabledStyle = style.textStyle!.resolve(disabled)!;
+
+          // then
+          expect(enabledStyle.decorationColor, variant.normal.label);
+          expect(disabledStyle.decorationColor, variant.disabled.label);
+        });
+      }
+
       test('has the text style', () {
         // given
         final expected = variant.textStyle!;

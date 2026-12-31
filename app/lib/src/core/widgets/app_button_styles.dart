@@ -192,7 +192,12 @@ abstract final class AppButtonStyles {
         }
         return states.contains(WidgetState.disabled) ? disabledBorder : border;
       }),
-      textStyle: WidgetStatePropertyAll(textStyle),
+      // The underline of the quiet button must follow the label color, also
+      // when disabled. The theme's text styles carry their own underline color.
+      textStyle: WidgetStateProperty.resolveWith(
+        (states) =>
+            textStyle?.copyWith(decorationColor: foreground.resolve(states)),
+      ),
       minimumSize: WidgetStatePropertyAll(minimumSize),
       padding: WidgetStatePropertyAll(padding),
       shape: WidgetStatePropertyAll(shape),
