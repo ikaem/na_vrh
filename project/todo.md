@@ -21,6 +21,12 @@ Items that are not scheduled into an epic yet. Moved here from [SPEC.md](./SPEC.
 
 ## Later
 
+- [ ] Detect a peak that is not in the expedition, and offer to add it. Low priority. Use case: on a hike there is sometimes time for a quick detour to an unplanned peak, and the user wants it logged without planning it first. When Detect finds a peak that is not one of the expedition's unreached peaks, the result offers to add it to the expedition (as a reached peak). Not thought through yet. Questions for when it is picked up:
+  - This changes the decision that Detect only compares against the expedition's unreached peaks (SPEC.md section 3 and 6.4). Compare against the nearest of all peaks as a second step, only when nothing in the expedition is within tolerance? Or always against all, with the expedition's own peaks winning ties?
+  - Peak matching ambiguity returns (nearby tops, duplicate names, ridge summits), which the current design avoids on purpose. How is it handled, and does it need the "Not correct" flow (choosing another peak) to exist first?
+  - What does it do to the expedition: add a route that is already completed, with the detection's readings and no start time? How do its time and duration show on the Expedition screen?
+  - The Detect result screen needs a new state ("You are at X, not part of this expedition. Add it?"), and the same question for a single-peak expedition.
+  - Does the expedition's status change (for example a completed expedition gaining a peak)?
 - [ ] Localization (translating the app into other languages). Not thought through yet, only captured. Questions for when it is picked up: which languages, whether the app follows the phone's language or has its own setting, how peak names are shown (the data has several name tags, see SPEC.md section 15 item 2), and how wording such as "and 2 more" is handled per language. The app's text is English for now.
 
 - [ ] Statistics on the history screen (totals, unique peaks, highest peak).
